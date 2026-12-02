@@ -11,6 +11,7 @@ import { img, setImg, A, portraitUrls } from './assets.js';
 import { sfx, voice, prefetchVoices } from './audio.js';
 import * as H from './haptics.js';
 import { VIBE } from './config.js';
+import { Rail } from './rail.js';
 
 const rnd = (a) => a[Math.floor(Math.random() * a.length)];
 const nameOf = (id) => (id === 'you' ? 'You' : id === 'andre' ? 'Andre' : (ROSTER[id] && ROSTER[id].name) || ({ earl: 'Old Man Earl', moe: 'Moe', marcus: 'Marcus', tasha: 'Tasha', jojo: 'Jojo', table: 'The Table' }[id] || id));
@@ -22,6 +23,7 @@ export class TableUI {
     this.physics = app.physics;
     this.chips = new Map();
     this.speaking = null;
+    this.rail = new Rail($('#rail'), { videos: () => app.settings.videos !== false });
   }
 
   // ---------------------------------------------------------------- night
@@ -74,18 +76,14 @@ export class TableUI {
   }
 
   // ---------------------------------------------------------------- HUD
+  // Rival portraits live in the rail (rail.js); the old floating 3D-anchored chips are gone.
   buildChips() {
-    const box = $('#chips'); box.innerHTML = '';
+    $('#chips').innerHTML = '';
     this.chips.clear();
-    for (const p of this.table.players) {
-      if (p.you) continue;
-      const c = el('div', 'chip');
-      c.innerHTML = `<div class="chip-name">${esc(nameOf(p.id))}</div><div class="chip-cash"></div><div class="chip-status"></div>`;
-      c.onclick = () => this.profile(p.id);
-      box.appendChild(c);
-      this.chips.set(p.id, c);
-    }
+    this.rail.build(this.table.players.filter((p) => !p.you), nameOf, (id) => this.profile(id));
+    this._needMeasure = true;
   }
+  onResize() { this._needMeasure = true; }
 
   profile(id) {
     const R = ROSTER[id]; if (!R) return;
@@ -99,39 +97,23 @@ export class TableUI {
   }
 
   layoutChips() {
-    if (!this.table) return;
-    let i = 0, maxY = 0;
-    const W = window.innerWidth;
-    for (const [id, c] of this.chips) {
-      const s = this.stage.rivalScreen(id);
-      if (!s) continue;
-      const x = Math.max(30, Math.min(W - 30, s.x));
-      const y = s.y + (i++ % 2 ? 18 : -6); // stagger so neighbours don't overlap
-      c.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, 0)`;
-      c._top = s.top; c._x = x;
-      maxY = Math.max(maxY, y + 40);
-    }
-    if (maxY && Math.abs(maxY - (this._bubTop || 0)) > 4) {
-      this._bubTop = maxY;
-      document.documentElement.style.setProperty('--bubble-top', Math.round(maxY + 12) + 'px');
-    }
+    if (!this.table || !this._needMeasure) return;
+    this._needMeasure = false;
+    const bottom = this.rail.measure();
+    if (bottom) document.documentElement.style.setProperty('--bubble-top', Math.round(bottom + 10) + 'px');
   }
 
   updateHUD() {
     const t = this.table; if (!t) return;
     for (const p of t.players) {
       if (p.you) continue;
-      const c = this.chips.get(p.id); if (!c) continue;
-      c.querySelector('.chip-cash').textContent = money(p.cash) + (p.items.length ? ` +${p.items.length}` : '');
       let st = '';
       if (p.out) st = 'TAPPED';
       else if (p.folded) st = 'FOLD';
       else if (p.allIn) st = 'ALL IN';
       else if (p.hand) st = p.hand.label;
       else if (p.bet) st = 'BET ' + money(p.bet);
-      c.querySelector('.chip-status').textContent = st;
-      c.classList.toggle('folded', !!p.folded || !!p.out);
-      c.classList.toggle('allin', !!p.allIn && !p.folded);
+      this.rail.update(p.id, { cash: money(p.cash) + (p.items.length ? ` +${p.items.length}` : ''), status: st, active: this.active === p, folded: p.folded, out: p.out, allin: p.allIn && !p.folded });
       this.stage.setRivalState(p.id, p.out ? 'out' : p.folded ? 'folded' : this.active === p ? 'active' : 'idle');
     }
     const you = t.you;
@@ -150,7 +132,6 @@ export class TableUI {
 
   setActive(p) {
     this.active = p;
-    this.chips.forEach((c, id) => c.classList.toggle('active', !!p && p.id === id));
     $('#you-box').classList.toggle('active', !!p && p.you);
     this.updateHUD();
   }
@@ -167,10 +148,11 @@ export class TableUI {
     else setImg(face, isYou ? this.app.heroPortrait() : portraitUrls(who));
     b.querySelector('.bubble-name').textContent = isYou ? 'ANDRE' : nameOf(who).toUpperCase();
     b.querySelector('.bubble-text').textContent = line.t;
-    const c = this.chips.get(who);
+    const c = this.rail.tiles.get(who);
     const W = window.innerWidth;
-    if (c && c._x != null) {
-      b.style.setProperty('--tail', Math.max(24, Math.min(W - 24, c._x)) + 'px');
+    b.classList.remove('tail');
+    if (c && c.x != null) {
+      b.style.setProperty('--tail', Math.max(24, Math.min(W - 24, c.x)) + 'px');
       b.classList.add('tail');
     }
     if (this.app.settings.subtitles === false) b.querySelector('.bubble-text').textContent = '';
@@ -400,8 +382,10 @@ export class TableUI {
     if (p.you) return this.yourThrow(shootOff, tries);
     ticker(`${esc(nameOf(p.id))} ${tries > 1 ? 'rolls again' : shootOff ? 'shoots off' : 'is rolling'}…`);
     this.physics.park(); this.app.diceVisible = false;
-    // rattle in their fist
-    for (let i = 0; i < 4; i++) { sfx('rattle', 6, { pan: this.stage.seatX(p.id) / 4 }); await sleep(90 + Math.random() * 60); }
+    // rattle in their fist, with their full-body throw still up while they shake
+    const fast = this.app.settings.fastRivals;
+    const card = (tries > 1 && Math.random() < 0.6) ? null : this.rail.throwCard(p.id, `${esc(nameOf(p.id).toUpperCase())}<small>${shootOff ? 'SHOOT OFF' : tries > 1 ? 'AGAIN' : 'ROLLING'}</small>`, fast ? 650 : 1000);
+    for (let i = 0; i < (card ? (fast ? 5 : 7) : 4); i++) { sfx('rattle', 6, { pan: this.stage.seatX(p.id) / 4 }); await sleep(90 + Math.random() * 60); }
     const T = p.temp || { aggression: 0.5 };
     const energy = 0.35 + Math.random() * 0.4 + T.aggression * 0.2 + (p.tilt || 0) * 0.2;
     this.app.timeScale = this.app.settings.fastRivals ? 1.7 : 1;
@@ -488,18 +472,24 @@ export class TableUI {
     const yourCash = (result.payouts.find((q) => q.id === 'you') || {}).cash || 0;
     for (const w of result.winners) this.stage.flyCash(w === 'you' ? 'you' : w, Math.min(18, 4 + Math.floor(pv / 60)));
     sfx('cash');
+    setTimeout(() => this.updateHUD(), 700); // cash lands on the winner's tile as the bills fly
     if (youWon) {
       this.stats.won += yourCash;
       for (const it of result.items) if (it.to === 'you' && it.from !== 'you') this.stats.wonItems.push(it.id);
       H.vibrate(VIBE.potWin); sfx('win');
       ticker(`You take <b>${money(yourCash)}</b>${result.items.length ? ' + ' + result.items.map((i) => esc(ITEMS[i.id].name)).join(', ') : ''}`);
       const loser = result.losers.find((id) => id !== 'you');
+      this.react(result.losers.filter((id) => id !== 'you'), 'lose');
+      if (pv >= 300) sfx('cheer');
       await Promise.all([stamp(result.split ? 'push' : 'payday', { ms: 1100 }), this.say('andre', pickLine('andre', 'win'), { short: true })]);
       if (loser && Math.random() < 0.6) await this.bark(loser, 'lose');
       if (pv >= 600 && !result.split) this.app.offerPolaroid && this.app.offerPolaroid(pv, result);
     } else {
       const w = result.winners[0];
       this.stage.setRivalState(w, 'win');
+      for (const id of result.winners) if (id !== 'you') this.rail.setMode(id, 'win');
+      this.react(result.losers.filter((id) => id !== 'you' && !result.winners.includes(id)), 'lose', 1);
+      sfx(youIn ? 'groan' : 'cheer');
       ticker(`${esc(nameOf(w))} takes the pot: <b>${money(pv)}</b>`);
       if (youIn) { H.vibrate(VIBE.potLose); sfx('lose'); this.stats.lost += t.you.contrib; }
       for (const it of result.lostItems) toast(`Your <b>${esc(ITEMS[it.id].name)}</b> goes to ${esc(nameOf(w))}`, { icon: [A.item(it.id)], cls: 'bad' });
@@ -508,6 +498,12 @@ export class TableUI {
     }
     this.updateHUD();
     await sleep(400);
+  }
+
+  // play a one-shot reaction on up to `max` rivals (keeps video decoders in check)
+  react(ids, mode, max = 2) {
+    const live = ids.filter((id) => this.rail.tiles.has(id));
+    for (const id of live.sort(() => Math.random() - 0.5).slice(0, max)) this.rail.setMode(id, mode);
   }
 
   async raid({ split, potValue, lostItems }) {
@@ -528,6 +524,7 @@ export class TableUI {
 
   async tappedOut(p) {
     this.stage.setRivalState(p.id, 'out');
+    this.rail.setMode(p.id, 'lose', { hold: 4000 });
     H.vibrate(VIBE.stamp);
     await Promise.all([stamp('tappedout', { ms: 900, small: true }), this.bark(p.id, 'broke')]);
     this.updateHUD();

@@ -1,0 +1,46 @@
+DEAD MONEY: PLAYABLE CORE READY (2026-12-03)
+Site root: /home/claude/ceelo/site/ (static; every URL is relative, so it works under a jsDelivr <base href> on the HF Space and on GitHub Pages)
+
+PLAYABLE NOW
+1. Hold-shake-release throw (js/shake.js, main.js, physics.js, haptics.js)
+   - Hold the HOLD button. Shake energy comes from devicemotion peaks. On iOS, DeviceMotion and DeviceOrientation permission is requested on the first press.
+   - While you shake: a synthesised rattle plays, navigator.vibrate fires on each peak, and the shaking-hand image shows (it tilts with your aim).
+   - On release, three cannon-es dice are thrown with force and spin taken from the shake energy. Tilting the phone (gamma relative to its angle at press) aims the throw; on desktop you drag to aim.
+   - Impacts vibrate the phone, and a recorded dice-landing clip for the location's surface plays on the first hit.
+   - Desktop: holding builds energy over time and pointer wiggle adds to it. The spacebar also works.
+   - A die resting at an angle counts as COCKED and is re-rolled.
+2. Cee-lo rules with shoot-offs (js/rules.js, game.js). `node test/rules.test.mjs` passes for all 216 combinations.
+3. A table of 3–5 rivals:
+   - A NEW rival rail (js/rail.js) shows a portrait tile per rival. Each tile loops the rival's idle video and plays a one-shot win or lose video at payout, and the winner's tile scales up. A tile falls back to the poster jpg, then the portrait, then an initial.
+   - When a rival rolls, their full-body _throw still slides in.
+   - There are also 3D crowd cut-outs, antes, a pot, betting (CHECK/CALL/RAISE/FOLD/ALL IN with a raise cap) and trash talk with voiced lines.
+   - Talk-back choices can tilt rivals or start a scuffle.
+   - Rivals who run out of money tap out, and police raids can happen.
+4. Item antes: the POCKETS button during betting, and the item cards when you can't cover the ante. Rivals ante items too, and items change hands with the pot.
+5. Story: chapter scenes, then Night 1 (3 rivals), the daytime hub (pawn shop), then Night 2 (4 rivals). Then Deuce's collection: pay in full, pawn first, pay part, or don't pay (vig x1.5 plus a strike). Too many strikes gives the bad ending, which sends you back to the chapter checkpoint. Paying moves you on to chapter 2.
+   - Payphone loans add vig to Pops' tab.
+   - Quick Game mode: a random location, 3–5 rivals, cash out whenever you like.
+6. HUD and menus:
+   - Pager HUD showing cash, the next debt and 911 pages.
+   - Title, pause menu, settings (sensitivity, calibration, tilt, haptics, camera, quality, replays, fast rivals, subtitles, rival video portraits, radio filter, dice skin, volumes) and How to Play.
+   - Story autosaves after every beat (localStorage), and CONTINUE resumes it.
+7. Performance: auto quality (high, then med, then low, stepping back up when frames are fast), safe-area insets, and a service worker (dm-v2).
+
+TESTED (headless Chromium, 390x844)
+- test/e2e.py quick 3: 0 console errors, 0 404s. Covered betting, talk-back, the rival throw still, reaction videos, the player's throw and a 5-rival table.
+- test/e2e.py story 4: 0 errors, 0 404s. Covered 2 nights (3 and 4 rivals), an item ante, the hub, the collection, the vig, and the bad ending back to the checkpoint.
+- test/paypath.py: paid Deuce in full, then reached chapter 2 (RED LIGHT). 0 errors.
+- test/mobile.py (touch + synthetic devicemotion and deviceorientation): energy reached about 0.92, 10 vibrate calls on peaks, more on impacts, and tilt aim worked.
+- test/menus.py: settings, How to Play, and pause menu. 0 errors.
+- node test/table.sim.mjs: 2,845 simulated rounds with no stalls.
+- node test/physics.sim.mjs: dice settle, cocked dice are detected, and the face distribution is reasonable.
+
+MISSING ASSETS / NO 404s
+- js/data/manifest.js is a snapshot of every file under site/assets and site/audio (1,801 files). Code never requests a file that isn't in it, and anything missing falls back to a synthesised sound, a still, or the next candidate.
+- AFTER ADDING ASSETS run: python3 site/tools/make_manifest.py. Until you do, new files are ignored. Add ?nomanifest to the URL to bypass the snapshot.
+- Recorded sfx (assets/sfx: cash, pager, siren, crowd cheer/groan, surface landings) and location ambience beds (assets/ambience/<loc>.mp3) are now wired in.
+
+NEXT (not core)
+- Check real-device fps on the S24. With "Rival video portraits" on, five 480p videos decode at once; turn it off if frames drop.
+- Story chapters 3–4 and the good ending are scripted but were only partly played through in tests.
+- Landscape layout hides the rival rail.

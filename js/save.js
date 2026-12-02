@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS = {
   subtitles: true,
   fastRivals: true,       // speed up rival throws
   replays: true,
+  videos: true,           // rival idle / win / lose video portraits
   tiltAim: true,
   radio: true,
 };

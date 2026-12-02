@@ -1,11 +1,37 @@
 // Asset loading with graceful fallbacks. Every URL is relative (works under <base href> on jsDelivr/HF/Pages).
 // Assets are still being produced by workers, so anything can be missing: callers pass candidate lists.
+import { MANIFEST } from './data/manifest.js';
 const cache = new Map();   // url -> Promise<HTMLImageElement|null>
 const known = new Map();   // url -> true/false once resolved
 
+// data/manifest.js snapshots which files exist so missing ones are never requested (no 404 noise).
+// ?nomanifest in the URL turns it off (then every candidate is tried on demand).
+const FILES = new Set();
+try {
+  if (!/[?&]nomanifest/.test(location.search)) for (const [d, s] of Object.entries(MANIFEST || {})) for (const f of s.split('|')) FILES.add(d + '/' + f);
+} catch (_) {}
+export const hasManifest = FILES.size > 0;
+// false only when we know for sure the file is not there
+export function exists(url) {
+  if (!url || !hasManifest) return !!url;
+  const u = url.split(/[?#]/)[0];
+  if (!/^(assets|audio)\//.test(u)) return true;
+  return FILES.has(u);
+}
+// Story/data ids are paths under assets/ with no extension ('chars/earl', 'story/raid'): pick the file that exists.
+export function resolve(id) {
+  if (!id || /^(data:|blob:|https?:)/.test(id)) return id;
+  if (/\.(jpg|png|mp4|mp3|webp|json)$/i.test(id)) return id;
+  const base = id.startsWith('assets/') ? id : 'assets/' + id;
+  for (const e of ['.jpg', '.png']) if (FILES.has(base + e)) return base + e;
+  return base + '.jpg';
+}
+
 export function loadImage(url) {
+  url = resolve(url);
   if (!url) return Promise.resolve(null);
   if (cache.has(url)) return cache.get(url);
+  if (!exists(url)) { const p = Promise.resolve(null); cache.set(url, p); known.set(url, false); return p; }
   const p = new Promise((resolve) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -22,7 +48,7 @@ export function loadImage(url) {
 export async function firstImage(urls) {
   for (const u of [].concat(urls)) {
     const img = await loadImage(u);
-    if (img) return u;
+    if (img) return resolve(u);
   }
   return null;
 }
@@ -54,7 +80,7 @@ export function video(src, { loop = true, poster = null, fallbackImgs = [], cls 
   wrap.className = 'vid ' + cls;
   const im = img([poster || src.replace(/\.mp4$/, '.jpg'), ...fallbackImgs], 'vid-poster');
   wrap.appendChild(im);
-  if (liveVideos.size >= max) return wrap;
+  if (liveVideos.size >= max || !exists(src)) return wrap;
   const v = document.createElement('video');
   v.muted = true; v.playsInline = true; v.loop = loop; v.preload = 'metadata';
   v.crossOrigin = 'anonymous';
@@ -73,7 +99,7 @@ export function releaseVideos(root) {
 
 // Warm the cache for a list of urls without blocking (lazy per-night loading).
 export function prefetch(urls, concurrency = 4) {
-  const q = [...urls];
+  const q = urls.map(resolve).filter(exists);
   const next = () => { const u = q.shift(); if (u) loadImage(u).then(next); };
   for (let i = 0; i < concurrency; i++) next();
 }

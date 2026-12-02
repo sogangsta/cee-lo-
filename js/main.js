@@ -3,7 +3,7 @@ import { Stage } from './scene.js';
 import { DicePhysics } from './physics.js';
 import { ShakeInput } from './shake.js';
 import * as H from './haptics.js';
-import { unlockAudio, sfx, setVolumes, ambience, stopAmbience, music, stopMusic, setRadio, voice } from './audio.js';
+import { unlockAudio, sfx, setVolumes, ambience, stopAmbience, music, stopMusic, setRadio, voice, landing, setSurface, prefetchSurface } from './audio.js';
 import { TableUI } from './tableui.js';
 import { LOCATIONS, LOCATION_IDS } from './data/locations.js';
 import { RIVALS, CREDITORS as CRED_IDS, ROSTER } from './data/roster.js';
@@ -94,6 +94,7 @@ class App {
     const hudOn = !$('#hud').classList.contains('off');
     this.stage.resize(w, h, hudOn ? { top: top.bottom, bottom: h - reserve } : { top: 0, bottom: h });
     this.layoutPager();
+    this.tableUI && this.tableUI.onResize();
   }
 
   layoutPager() {
@@ -153,6 +154,7 @@ class App {
   onImpact({ v, kind, index }) {
     const now = performance.now();
     sfx(kind === 'dice' ? 'dice' : kind === 'wall' ? 'wall' : 'ground', v, { pan: clamp(this.physics.dice[index].position.x / 4, -1, 1) });
+    if (kind === 'ground' && !this._landed && v > 3) { this._landed = true; landing(v); }
     if (kind === 'wall') H.vibrate(VIBE.impactWall);
     else H.impact(kind === 'dice' ? v * 0.6 : v, now);
     if (v > 6) this.stage.impactKick = Math.min(1, this.stage.impactKick + v / 30);
@@ -206,7 +208,7 @@ class App {
   }
 
   // ---------------------------------------------------------------- replays
-  startRecording() { this.rec = []; this.recording = true; }
+  startRecording() { this.rec = []; this.recording = true; this._landed = false; }
   recordFrame() {
     const f = new Float32Array(21);
     this.physics.dice.forEach((b, i) => {
@@ -327,7 +329,8 @@ class App {
     this.stage.setLocation(loc, { weather, time });
     prefetch([`assets/loc/${loc.id}_floor.jpg`]);
     stopAmbience();
-    ambience(loc.mood, { rain: weather === 'rain' });
+    setSurface(loc.id); prefetchSurface();
+    ambience(loc.mood, { rain: weather === 'rain', loc: loc.id });
     if (LOC_MUSIC[loc.id] && this.settings.vol.music > 0) music(LOC_MUSIC[loc.id], { radio: this.settings.radio });
     await this.presentScene({ img: urls.map((u) => u), lines: narr ? [{ ...narr, who: 'andre' }] : [], chapter: `${night ? 'NIGHT ' + night + ' · ' : ''}${(title || loc.name).toUpperCase()}${weather !== 'clear' ? ' · ' + weather.toUpperCase() : ''}` });
   }
@@ -503,6 +506,7 @@ class App {
     row('Slow-mo replays', check(s.replays, (v) => { s.replays = v; }));
     row('Fast rival throws', check(s.fastRivals, (v) => { s.fastRivals = v; }));
     row('Subtitles', check(s.subtitles, (v) => { s.subtitles = v; }));
+    row('Rival video portraits', check(s.videos !== false, (v) => { s.videos = v; }));
     row('Car-radio filter', check(s.radio, (v) => { s.radio = v; setRadio(v); }));
     const prof = loadProfile();
     const sets = [['classic', 'Classic ivory'], ['casino', 'Casino red'], ['bone', 'Bone'], ['jade', 'Jade'], ['jail', 'Jailhouse soap'], ['evidence', 'Evidence bag']];

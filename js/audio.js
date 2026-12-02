@@ -1,7 +1,8 @@
 // Sound: WebAudio buses (sfx / voice / music / ambience), sample files with synthesized fallbacks.
 // Sample files are optional: audio/sfx/<name>.mp3, audio/amb/<mood>.mp3, assets/voice/<key>.mp3, assets/music/<id>.mp3
 // (names listed in data/audio.js). Anything missing is synthesized or skipped silently.
-import { SFX_FILES } from './data/audio.js';
+import { SFX_FILES, SURFACE } from './data/audio.js';
+import { exists } from './assets.js';
 
 let ctx = null, master, bus = {};
 const vols = { master: 0.9, sfx: 0.9, voice: 1, music: 0.5, amb: 0.6 };
@@ -47,6 +48,7 @@ function applyVolumes() {
 function loadBuffer(url) {
   if (!ctx) return Promise.resolve(null);
   if (buffers.has(url)) return buffers.get(url);
+  if (!exists(url)) { const n = Promise.resolve(null); buffers.set(url, n); return n; }
   const p = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null))
     .then((ab) => (ab ? new Promise((res) => ctx.decodeAudioData(ab, res, () => res(null))) : null))
     .catch(() => null);
@@ -142,8 +144,8 @@ const SYNTH = {
 // Play a named effect: sample file if present (decoded), else synth.
 export function sfx(name, v = 8, opts = {}) {
   if (!ctx || ctx.state !== 'running') return;
-  const files = SFX_FILES[name];
-  if (files && files.length) {
+  const files = (SFX_FILES[name] || []).filter(exists);
+  if (files.length) {
     const url = files[Math.floor(Math.random() * files.length)];
     const p = buffers.get(url);
     if (!p) loadBuffer(url);
@@ -160,7 +162,7 @@ export function sfx(name, v = 8, opts = {}) {
 // assets/voice/index.json (optional, written by the voice agent): ["deuce_talk_01", ...]. When present it is the
 // source of truth for which keys exist (no 404 storms); when absent each key is tried on demand.
 let voiceIndex; // undefined = not loaded, null = no index, Set = keys
-const voiceIndexP = fetch('assets/voice/index.json').then((r) => (r.ok ? r.json() : null)).then((j) => {
+const voiceIndexP = (!exists('assets/voice/index.json') ? Promise.resolve({ ok: false }) : fetch('assets/voice/index.json')).then((r) => (r.ok ? r.json() : null)).then((j) => {
   voiceIndex = Array.isArray(j) ? new Set(j) : (j && typeof j === 'object' ? new Set(Object.keys(j)) : null);
 }).catch(() => { voiceIndex = null; });
 
@@ -168,10 +170,11 @@ async function voiceBuffer(key) {
   if (!ctx || !key) return null;
   await Promise.race([voiceIndexP, new Promise((r) => setTimeout(r, 800))]);
   if (voiceIndex && !voiceIndex.has(key)) return null;
+  if (!exists(`assets/voice/${key}.mp3`)) return null;
   return Promise.race([loadBuffer(`assets/voice/${key}.mp3`), new Promise((r) => setTimeout(() => r(null), 1200))]);
 }
 export function prefetchVoices(keys) {
-  voiceIndexP.then(() => { if (voiceIndex) keys.filter((k) => voiceIndex.has(k)).slice(0, 80).forEach((k) => loadBuffer(`assets/voice/${k}.mp3`)); });
+  voiceIndexP.then(() => { keys.filter((k) => (voiceIndex ? voiceIndex.has(k) : true) && exists(`assets/voice/${k}.mp3`)).slice(0, 80).forEach((k) => loadBuffer(`assets/voice/${k}.mp3`)); });
 }
 let currentVoice = null;
 // Plays assets/voice/<key>.mp3. Returns null if there is no recording, else {done: Promise, stop()}.
@@ -201,7 +204,18 @@ const MOODS = {
   barber: { lp: 420, gain: 0.25, events: ['buzz'] }, motel: { lp: 500, gain: 0.25, events: ['car', 'buzz'] },
   carwash: { lp: 1200, gain: 0.25, events: ['drip'] }, rooftop: { lp: 700, gain: 0.3, events: ['heli', 'car'] },
 };
-export function ambience(mood, { rain = false } = {}) {
+// The recorded dice-landing clip for this location's surface (once per throw).
+let surface = 'asphalt';
+export function setSurface(locId) { surface = SURFACE[locId] || 'asphalt'; }
+export function landing(v = 8) {
+  if (!ctx || ctx.state !== 'running') return;
+  const files = [1, 2].map((n) => `assets/sfx/dice_${surface}_${n}.mp3`).filter(exists);
+  if (!files.length) return;
+  loadBuffer(files[Math.floor(Math.random() * files.length)]).then((b) => b && playBuffer(b, { gain: Math.min(0.9, 0.35 + v / 20), rate: 0.95 + Math.random() * 0.1 }));
+}
+export function prefetchSurface() { [1, 2].forEach((n) => loadBuffer(`assets/sfx/dice_${surface}_${n}.mp3`)); }
+
+export function ambience(mood, { rain = false, loc = null } = {}) {
   if (!ctx) return;
   stopAmbience();
   const M = MOODS[mood] || MOODS.street;
@@ -210,7 +224,8 @@ export function ambience(mood, { rain = false } = {}) {
   out.gain.linearRampToValueAtTime(1, ctx.currentTime + 2);
   nodes.out = out;
   // try a recorded bed first, else a brown-noise city hum
-  loadBuffer(`audio/amb/${mood}.mp3`).then((b) => {
+  const bed = loc && exists(`assets/ambience/${loc}.mp3`) ? `assets/ambience/${loc}.mp3` : `audio/amb/${mood}.mp3`;
+  loadBuffer(bed).then((b) => {
     if (nodes.dead) return;
     if (b) {
       const s = ctx.createBufferSource(); s.buffer = b; s.loop = true;
@@ -255,7 +270,7 @@ export function stopAmbience() {
 // ---------------- music (car radio) ----------------
 export function music(id, { radio = true } = {}) {
   stopMusic();
-  if (!id) return;
+  if (!id || !exists(`assets/music/${id}.mp3`)) return;
   const el = new Audio();
   el.crossOrigin = 'anonymous'; el.loop = true; el.preload = 'auto';
   el.src = `assets/music/${id}.mp3`;
