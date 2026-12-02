@@ -1,0 +1,1127 @@
+{
+ "andre": {
+  "blend": [
+   [
+    "am_michael",
+    0.55
+   ],
+   [
+    "am_liam",
+    0.45
+   ]
+  ],
+  "speed": 0.94,
+  "pitch": -0.6,
+  "vibrato": false
+ },
+ "table": {
+  "blend": [
+   [
+    "am_eric",
+    0.6
+   ],
+   [
+    "am_puck",
+    0.4
+   ]
+  ],
+  "speed": 1.04,
+  "pitch": -0.8,
+  "vibrato": false
+ },
+ "deuce": {
+  "blend": [
+   [
+    "am_onyx",
+    0.55
+   ],
+   [
+    "am_eric",
+    0.45
+   ]
+  ],
+  "speed": 0.92,
+  "pitch": -1.6,
+  "vibrato": false
+ },
+ "rook": {
+  "blend": [
+   [
+    "am_puck",
+    0.6
+   ],
+   [
+    "am_liam",
+    0.4
+   ]
+  ],
+  "speed": 1.07,
+  "pitch": 0.4,
+  "vibrato": false
+ },
+ "pops": {
+  "blend": [
+   [
+    "am_fenrir",
+    0.6
+   ],
+   [
+    "am_santa",
+    0.4
+   ]
+  ],
+  "speed": 0.93,
+  "pitch": -1.8,
+  "vibrato": false
+ },
+ "lau": {
+  "blend": [
+   [
+    "bm_george",
+    0.5
+   ],
+   [
+    "am_onyx",
+    0.5
+   ]
+  ],
+  "speed": 0.86,
+  "pitch": -1.4,
+  "vibrato": false
+ },
+ "kenny": {
+  "blend": [
+   [
+    "am_liam",
+    0.6
+   ],
+   [
+    "am_echo",
+    0.4
+   ]
+  ],
+  "speed": 1.05,
+  "pitch": -0.2,
+  "vibrato": false
+ },
+ "smokey": {
+  "blend": [
+   [
+    "am_santa",
+    0.55
+   ],
+   [
+    "am_onyx",
+    0.45
+   ]
+  ],
+  "speed": 0.88,
+  "pitch": -2.2,
+  "vibrato": false
+ },
+ "tray": {
+  "blend": [
+   [
+    "am_puck",
+    0.7
+   ],
+   [
+    "am_adam",
+    0.3
+   ]
+  ],
+  "speed": 1.1,
+  "pitch": 0.8,
+  "vibrato": false
+ },
+ "bigmo": {
+  "blend": [
+   [
+    "am_onyx",
+    0.7
+   ],
+   [
+    "am_adam",
+    0.3
+   ]
+  ],
+  "speed": 0.95,
+  "pitch": -2.6,
+  "vibrato": false
+ },
+ "chuy": {
+  "blend": [
+   [
+    "am_michael",
+    0.6
+   ],
+   [
+    "am_echo",
+    0.4
+   ]
+  ],
+  "speed": 0.9,
+  "pitch": -0.9,
+  "vibrato": false
+ },
+ "ree": {
+  "blend": [
+   [
+    "af_nicole",
+    0.5
+   ],
+   [
+    "af_kore",
+    0.5
+   ]
+  ],
+  "speed": 0.98,
+  "pitch": -0.7,
+  "vibrato": false
+ },
+ "professor": {
+  "blend": [
+   [
+    "bm_george",
+    0.6
+   ],
+   [
+    "am_michael",
+    0.4
+   ]
+  ],
+  "speed": 0.9,
+  "pitch": -1.0,
+  "vibrato": false
+ },
+ "sarge": {
+  "blend": [
+   [
+    "am_fenrir",
+    0.6
+   ],
+   [
+    "bm_lewis",
+    0.4
+   ]
+  ],
+  "speed": 0.9,
+  "pitch": -2.0,
+  "vibrato": false
+ },
+ "rico": {
+  "blend": [
+   [
+    "am_eric",
+    0.6
+   ],
+   [
+    "am_michael",
+    0.4
+   ]
+  ],
+  "speed": 1.0,
+  "pitch": -0.5,
+  "vibrato": false
+ },
+ "kat": {
+  "blend": [
+   [
+    "af_sky",
+    0.6
+   ],
+   [
+    "af_jessica",
+    0.4
+   ]
+  ],
+  "speed": 1.08,
+  "pitch": 0.4,
+  "vibrato": false
+ },
+ "ox": {
+  "blend": [
+   [
+    "am_onyx",
+    0.8
+   ],
+   [
+    "am_fenrir",
+    0.2
+   ]
+  ],
+  "speed": 0.86,
+  "pitch": -3.0,
+  "vibrato": false
+ },
+ "duke": {
+  "blend": [
+   [
+    "am_santa",
+    0.5
+   ],
+   [
+    "bm_george",
+    0.5
+   ]
+  ],
+  "speed": 0.85,
+  "pitch": -2.0,
+  "vibrato": true
+ },
+ "jin": {
+  "blend": [
+   [
+    "am_echo",
+    0.6
+   ],
+   [
+    "am_liam",
+    0.4
+   ]
+  ],
+  "speed": 1.0,
+  "pitch": -0.4,
+  "vibrato": false
+ },
+ "tank": {
+  "blend": [
+   [
+    "am_onyx",
+    0.56
+   ],
+   [
+    "am_fenrir",
+    0.44
+   ]
+  ],
+  "speed": 0.94,
+  "pitch": -2.6,
+  "vibrato": false
+ },
+ "lizard": {
+  "blend": [
+   [
+    "am_puck",
+    0.52
+   ],
+   [
+    "am_echo",
+    0.48
+   ]
+  ],
+  "speed": 1.01,
+  "pitch": -0.0,
+  "vibrato": false
+ },
+ "bonnie": {
+  "blend": [
+   [
+    "af_aoede",
+    0.66
+   ],
+   [
+    "af_nicole",
+    0.34
+   ]
+  ],
+  "speed": 0.95,
+  "pitch": -0.5,
+  "vibrato": false
+ },
+ "mulroney": {
+  "blend": [
+   [
+    "bm_lewis",
+    0.54
+   ],
+   [
+    "am_eric",
+    0.46
+   ]
+  ],
+  "speed": 0.85,
+  "pitch": -2.4,
+  "vibrato": false
+ },
+ "ortiz": {
+  "blend": [
+   [
+    "af_jessica",
+    0.63
+   ],
+   [
+    "af_sky",
+    0.37
+   ]
+  ],
+  "speed": 0.96,
+  "pitch": -0.5,
+  "vibrato": false
+ },
+ "ronnie": {
+  "blend": [
+   [
+    "am_fenrir",
+    0.55
+   ],
+   [
+    "am_echo",
+    0.45
+   ]
+  ],
+  "speed": 1.03,
+  "pitch": -1.4,
+  "vibrato": false
+ },
+ "contador": {
+  "blend": [
+   [
+    "bm_george",
+    0.59
+   ],
+   [
+    "am_adam",
+    0.41
+   ]
+  ],
+  "speed": 0.86,
+  "pitch": -1.4,
+  "vibrato": false
+ },
+ "nacho": {
+  "blend": [
+   [
+    "am_onyx",
+    0.51
+   ],
+   [
+    "am_liam",
+    0.49
+   ]
+  ],
+  "speed": 1.02,
+  "pitch": 0.1,
+  "vibrato": false
+ },
+ "marisol": {
+  "blend": [
+   [
+    "af_nova",
+    0.73
+   ],
+   [
+    "bf_emma",
+    0.27
+   ]
+  ],
+  "speed": 0.94,
+  "pitch": 0.7,
+  "vibrato": false
+ },
+ "sully": {
+  "blend": [
+   [
+    "bm_george",
+    0.61
+   ],
+   [
+    "am_puck",
+    0.39
+   ]
+  ],
+  "speed": 0.85,
+  "pitch": -2.2,
+  "vibrato": false
+ },
+ "hook": {
+  "blend": [
+   [
+    "am_michael",
+    0.73
+   ],
+   [
+    "bm_daniel",
+    0.27
+   ]
+  ],
+  "speed": 0.96,
+  "pitch": -0.1,
+  "vibrato": false
+ },
+ "teeny": {
+  "blend": [
+   [
+    "am_onyx",
+    0.54
+   ],
+   [
+    "am_santa",
+    0.46
+   ]
+  ],
+  "speed": 1.04,
+  "pitch": -1.3,
+  "vibrato": false
+ },
+ "vic": {
+  "blend": [
+   [
+    "am_onyx",
+    0.59
+   ],
+   [
+    "am_fenrir",
+    0.41
+   ]
+  ],
+  "speed": 0.9,
+  "pitch": -2.1,
+  "vibrato": false
+ },
+ "sparks": {
+  "blend": [
+   [
+    "am_onyx",
+    0.53
+   ],
+   [
+    "am_fenrir",
+    0.47
+   ]
+  ],
+  "speed": 0.99,
+  "pitch": 0.9,
+  "vibrato": false
+ },
+ "nina": {
+  "blend": [
+   [
+    "af_sarah",
+    0.61
+   ],
+   [
+    "af_river",
+    0.39
+   ]
+  ],
+  "speed": 0.96,
+  "pitch": 0.6,
+  "vibrato": false
+ },
+ "spider": {
+  "blend": [
+   [
+    "am_echo",
+    0.75
+   ],
+   [
+    "am_santa",
+    0.25
+   ]
+  ],
+  "speed": 1.04,
+  "pitch": 0.8,
+  "vibrato": false
+ },
+ "echo": {
+  "blend": [
+   [
+    "af_nova",
+    0.71
+   ],
+   [
+    "af_heart",
+    0.29
+   ]
+  ],
+  "speed": 1.05,
+  "pitch": -0.3,
+  "vibrato": false
+ },
+ "brick": {
+  "blend": [
+   [
+    "am_michael",
+    0.65
+   ],
+   [
+    "am_liam",
+    0.35
+   ]
+  ],
+  "speed": 1.07,
+  "pitch": -1.1,
+  "vibrato": false
+ },
+ "deacon": {
+  "blend": [
+   [
+    "am_eric",
+    0.58
+   ],
+   [
+    "bm_daniel",
+    0.42
+   ]
+  ],
+  "speed": 0.92,
+  "pitch": -1.8,
+  "vibrato": false
+ },
+ "mae": {
+  "blend": [
+   [
+    "af_kore",
+    0.5
+   ],
+   [
+    "af_sarah",
+    0.5
+   ]
+  ],
+  "speed": 0.9,
+  "pitch": -1.4,
+  "vibrato": true
+ },
+ "junior": {
+  "blend": [
+   [
+    "am_eric",
+    0.69
+   ],
+   [
+    "bm_lewis",
+    0.31
+   ]
+  ],
+  "speed": 1.08,
+  "pitch": 0.2,
+  "vibrato": false
+ },
+ "marty": {
+  "blend": [
+   [
+    "bm_george",
+    0.71
+   ],
+   [
+    "am_liam",
+    0.29
+   ]
+  ],
+  "speed": 0.88,
+  "pitch": -1.6,
+  "vibrato": false
+ },
+ "vanessa": {
+  "blend": [
+   [
+    "af_aoede",
+    0.74
+   ],
+   [
+    "af_sky",
+    0.26
+   ]
+  ],
+  "speed": 1.01,
+  "pitch": -0.2,
+  "vibrato": false
+ },
+ "hugo": {
+  "blend": [
+   [
+    "am_liam",
+    0.54
+   ],
+   [
+    "am_puck",
+    0.46
+   ]
+  ],
+  "speed": 1.03,
+  "pitch": -0.6,
+  "vibrato": false
+ },
+ "moe": {
+  "blend": [
+   [
+    "bm_george",
+    0.5
+   ],
+   [
+    "am_fenrir",
+    0.5
+   ]
+  ],
+  "speed": 0.92,
+  "pitch": -1.7,
+  "vibrato": false
+ },
+ "earl": {
+  "blend": [
+   [
+    "am_santa",
+    0.6
+   ],
+   [
+    "am_michael",
+    0.4
+   ]
+  ],
+  "speed": 0.84,
+  "pitch": -2.6,
+  "vibrato": true
+ },
+ "marcus": {
+  "blend": [
+   [
+    "am_liam",
+    0.7
+   ],
+   [
+    "am_puck",
+    0.3
+   ]
+  ],
+  "speed": 1.06,
+  "pitch": 1.0,
+  "vibrato": false
+ },
+ "tasha": {
+  "blend": [
+   [
+    "af_heart",
+    0.6
+   ],
+   [
+    "af_bella",
+    0.4
+   ]
+  ],
+  "speed": 0.98,
+  "pitch": -0.3,
+  "vibrato": false
+ },
+ "jojo": {
+  "blend": [
+   [
+    "am_puck",
+    0.55
+   ],
+   [
+    "am_michael",
+    0.45
+   ]
+  ],
+  "speed": 1.08,
+  "pitch": 0.2,
+  "vibrato": false
+ },
+ "kwon": {
+  "blend": [
+   [
+    "am_eric",
+    0.52
+   ],
+   [
+    "am_puck",
+    0.48
+   ]
+  ],
+  "speed": 0.86,
+  "pitch": -2.1,
+  "vibrato": false
+ },
+ "danny": {
+  "blend": [
+   [
+    "am_adam",
+    0.63
+   ],
+   [
+    "am_onyx",
+    0.37
+   ]
+  ],
+  "speed": 0.99,
+  "pitch": 0.5,
+  "vibrato": false
+ },
+ "sunny": {
+  "blend": [
+   [
+    "af_heart",
+    0.56
+   ],
+   [
+    "af_sarah",
+    0.44
+   ]
+  ],
+  "speed": 0.98,
+  "pitch": 0.7,
+  "vibrato": false
+ },
+ "bigpark": {
+  "blend": [
+   [
+    "am_onyx",
+    0.6
+   ],
+   [
+    "bm_lewis",
+    0.4
+   ]
+  ],
+  "speed": 1.0,
+  "pitch": -0.3,
+  "vibrato": false
+ },
+ "minji": {
+  "blend": [
+   [
+    "af_bella",
+    0.57
+   ],
+   [
+    "af_sky",
+    0.43
+   ]
+  ],
+  "speed": 0.96,
+  "pitch": -0.7,
+  "vibrato": false
+ },
+ "tui": {
+  "blend": [
+   [
+    "bm_lewis",
+    0.75
+   ],
+   [
+    "am_puck",
+    0.25
+   ]
+  ],
+  "speed": 0.89,
+  "pitch": -1.4,
+  "vibrato": false
+ },
+ "sefa": {
+  "blend": [
+   [
+    "am_liam",
+    0.61
+   ],
+   [
+    "am_santa",
+    0.39
+   ]
+  ],
+  "speed": 1.01,
+  "pitch": -0.9,
+  "vibrato": false
+ },
+ "leilani": {
+  "blend": [
+   [
+    "af_kore",
+    0.63
+   ],
+   [
+    "af_bella",
+    0.37
+   ]
+  ],
+  "speed": 1.05,
+  "pitch": 0.2,
+  "vibrato": false
+ },
+ "manu": {
+  "blend": [
+   [
+    "am_adam",
+    0.6
+   ],
+   [
+    "bm_daniel",
+    0.4
+   ]
+  ],
+  "speed": 1.06,
+  "pitch": 0.3,
+  "vibrato": false
+ },
+ "aunty": {
+  "blend": [
+   [
+    "bf_emma",
+    0.62
+   ],
+   [
+    "af_nova",
+    0.38
+   ]
+  ],
+  "speed": 0.89,
+  "pitch": -1.1,
+  "vibrato": false
+ },
+ "garo": {
+  "blend": [
+   [
+    "am_santa",
+    0.66
+   ],
+   [
+    "am_puck",
+    0.34
+   ]
+  ],
+  "speed": 0.9,
+  "pitch": -1.5,
+  "vibrato": false
+ },
+ "ani": {
+  "blend": [
+   [
+    "af_heart",
+    0.69
+   ],
+   [
+    "af_sarah",
+    0.31
+   ]
+  ],
+  "speed": 0.94,
+  "pitch": -0.3,
+  "vibrato": false
+ },
+ "sal": {
+  "blend": [
+   [
+    "bm_lewis",
+    0.7
+   ],
+   [
+    "am_santa",
+    0.3
+   ]
+  ],
+  "speed": 0.88,
+  "pitch": -2.6,
+  "vibrato": false
+ },
+ "trixie": {
+  "blend": [
+   [
+    "af_kore",
+    0.51
+   ],
+   [
+    "af_river",
+    0.49
+   ]
+  ],
+  "speed": 0.96,
+  "pitch": -0.3,
+  "vibrato": false
+ },
+ "dutch": {
+  "blend": [
+   [
+    "am_eric",
+    0.51
+   ],
+   [
+    "am_santa",
+    0.49
+   ]
+  ],
+  "speed": 0.88,
+  "pitch": -1.4,
+  "vibrato": false
+ },
+ "kidvegas": {
+  "blend": [
+   [
+    "am_puck",
+    0.52
+   ],
+   [
+    "am_santa",
+    0.48
+   ]
+  ],
+  "speed": 0.99,
+  "pitch": 0.8,
+  "vibrato": false
+ },
+ "champ": {
+  "blend": [
+   [
+    "am_michael",
+    0.55
+   ],
+   [
+    "bm_daniel",
+    0.45
+   ]
+  ],
+  "speed": 0.89,
+  "pitch": -1.6,
+  "vibrato": false
+ },
+ "rocco": {
+  "blend": [
+   [
+    "am_fenrir",
+    0.51
+   ],
+   [
+    "am_liam",
+    0.49
+   ]
+  ],
+  "speed": 1.05,
+  "pitch": -0.5,
+  "vibrato": false
+ },
+ "lula": {
+  "blend": [
+   [
+    "af_sarah",
+    0.72
+   ],
+   [
+    "af_nova",
+    0.28
+   ]
+  ],
+  "speed": 1.03,
+  "pitch": 0.2,
+  "vibrato": false
+ },
+ "tito": {
+  "blend": [
+   [
+    "am_liam",
+    0.51
+   ],
+   [
+    "am_santa",
+    0.49
+   ]
+  ],
+  "speed": 1.06,
+  "pitch": -0.2,
+  "vibrato": false
+ },
+ "vance": {
+  "blend": [
+   [
+    "bm_george",
+    0.6
+   ],
+   [
+    "bm_daniel",
+    0.4
+   ]
+  ],
+  "speed": 0.88,
+  "pitch": -1.2,
+  "vibrato": false
+ },
+ "gloria": {
+  "blend": [
+   [
+    "af_sarah",
+    0.58
+   ],
+   [
+    "af_heart",
+    0.42
+   ]
+  ],
+  "speed": 0.99,
+  "pitch": -0.7,
+  "vibrato": false
+ },
+ "bernice": {
+  "blend": [
+   [
+    "af_alloy",
+    0.61
+   ],
+   [
+    "af_heart",
+    0.39
+   ]
+  ],
+  "speed": 0.85,
+  "pitch": -1.6,
+  "vibrato": false
+ },
+ "dee": {
+  "blend": [
+   [
+    "af_alloy",
+    0.68
+   ],
+   [
+    "af_aoede",
+    0.32
+   ]
+  ],
+  "speed": 1.04,
+  "pitch": -0.4,
+  "vibrato": false
+ },
+ "kowalski": {
+  "blend": [
+   [
+    "am_puck",
+    0.65
+   ],
+   [
+    "am_santa",
+    0.35
+   ]
+  ],
+  "speed": 0.95,
+  "pitch": -1.1,
+  "vibrato": false
+ },
+ "reyes": {
+  "blend": [
+   [
+    "af_alloy",
+    0.52
+   ],
+   [
+    "bf_emma",
+    0.48
+   ]
+  ],
+  "speed": 1.05,
+  "pitch": 0.8,
+  "vibrato": false
+ },
+ "briggs": {
+  "blend": [
+   [
+    "am_eric",
+    0.53
+   ],
+   [
+    "am_echo",
+    0.47
+   ]
+  ],
+  "speed": 0.89,
+  "pitch": -1.5,
+  "vibrato": false
+ }
+}

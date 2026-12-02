@@ -1,0 +1,14 @@
+{
+  "name": "DEAD MONEY",
+  "short_name": "DEAD MONEY",
+  "description": "Street Cee-lo. Los Angeles, 1994.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0a0806",
+  "theme_color": "#0a0806",
+  "icons": [
+    { "src": "assets/ui/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

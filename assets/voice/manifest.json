@@ -1,0 +1,199 @@
+{
+"deuce_talk_01": {
+"file": "assets/voice/deuce_talk_01.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Ante up. My patience got a price, and you can't afford it.",
+"dur": 3.144,
+"gen": 2
+},
+"deuce_talk_02": {
+"file": "assets/voice/deuce_talk_02.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "I seen you shake dice before. Hands like a church usher.",
+"dur": 3.264,
+"gen": 2
+},
+"deuce_talk_03": {
+"file": "assets/voice/deuce_talk_03.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Rook, you still rolling with your mama's rent money?",
+"dur": 2.808,
+"gen": 2,
+"to": "rook"
+},
+"deuce_talk_04": {
+"file": "assets/voice/deuce_talk_04.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Look at Rook, sweating through that pretty jacket.",
+"dur": 2.64,
+"to": "rook"
+},
+"deuce_talk_05": {
+"file": "assets/voice/deuce_talk_05.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Every roll you make tonight, you rolling on my money.",
+"dur": 2.808,
+"to": "you"
+},
+"deuce_talk_06": {
+"file": "assets/voice/deuce_talk_06.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Nineteen years on this block. You ain't the first to owe me. Won't be the last.",
+"dur": 4.008
+},
+"deuce_talk_07": {
+"file": "assets/voice/deuce_talk_07.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Tray, sit still before somebody sits you still.",
+"dur": 2.832,
+"to": "tray"
+},
+"deuce_talk_08": {
+"file": "assets/voice/deuce_talk_08.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Quiet table. I like a quiet table. Means everybody knows.",
+"dur": 3.648
+},
+"deuce_talk_09": {
+"file": "assets/voice/deuce_talk_09.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Shake 'em like you mean it, or hand 'em over.",
+"dur": 2.328
+},
+"deuce_talk_10": {
+"file": "assets/voice/deuce_talk_10.mp3",
+"char": "deuce",
+"cat": "talk",
+"text": "Five hundred. I can read it right off your face.",
+"dur": 2.736,
+"to": "you"
+},
+"deuce_raise_01": {
+"file": "assets/voice/deuce_raise_01.mp3",
+"char": "deuce",
+"cat": "raise",
+"text": "Let's make it hurt.",
+"dur": 1.2
+},
+"deuce_raise_02": {
+"file": "assets/voice/deuce_raise_02.mp3",
+"char": "deuce",
+"cat": "raise",
+"text": "Raise. Keep up or get up.",
+"dur": 1.656
+},
+"deuce_raise_03": {
+"file": "assets/voice/deuce_raise_03.mp3",
+"char": "deuce",
+"cat": "raise",
+"text": "More. I'm feeling generous with your money.",
+"dur": 2.328
+},
+"deuce_call_01": {
+"file": "assets/voice/deuce_call_01.mp3",
+"char": "deuce",
+"cat": "call",
+"text": "I'm in.",
+"dur": 0.792
+},
+"deuce_call_02": {
+"file": "assets/voice/deuce_call_02.mp3",
+"char": "deuce",
+"cat": "call",
+"text": "Call. Show me something.",
+"dur": 1.704
+},
+"deuce_call_03": {
+"file": "assets/voice/deuce_call_03.mp3",
+"char": "deuce",
+"cat": "call",
+"text": "Yeah. I'll ride.",
+"dur": 1.272
+},
+"deuce_fold_01": {
+"file": "assets/voice/deuce_fold_01.mp3",
+"char": "deuce",
+"cat": "fold",
+"text": "Not this one. I got all night.",
+"dur": 1.944
+},
+"deuce_fold_02": {
+"file": "assets/voice/deuce_fold_02.mp3",
+"char": "deuce",
+"cat": "fold",
+"text": "Fold. Don't get comfortable.",
+"dur": 1.776
+},
+"deuce_fold_03": {
+"file": "assets/voice/deuce_fold_03.mp3",
+"char": "deuce",
+"cat": "fold",
+"text": "I'll sit. You keep digging.",
+"dur": 1.752
+},
+"deuce_win_01": {
+"file": "assets/voice/deuce_win_01.mp3",
+"char": "deuce",
+"cat": "win",
+"text": "That's how it's done on this block.",
+"dur": 1.872
+},
+"deuce_win_02": {
+"file": "assets/voice/deuce_win_02.mp3",
+"char": "deuce",
+"cat": "win",
+"text": "Pay the man. The man is me.",
+"dur": 1.752
+},
+"deuce_win_03": {
+"file": "assets/voice/deuce_win_03.mp3",
+"char": "deuce",
+"cat": "win",
+"text": "Told you. Patient money eats.",
+"dur": 1.872
+},
+"deuce_lose_01": {
+"file": "assets/voice/deuce_lose_01.mp3",
+"char": "deuce",
+"cat": "lose",
+"text": "Enjoy it. It's still on loan.",
+"dur": 1.92
+},
+"deuce_lose_02": {
+"file": "assets/voice/deuce_lose_02.mp3",
+"char": "deuce",
+"cat": "lose",
+"text": "Lucky. Don't make it a habit.",
+"dur": 1.752
+},
+"deuce_lose_03": {
+"file": "assets/voice/deuce_lose_03.mp3",
+"char": "deuce",
+"cat": "lose",
+"text": "That's mine. You just holding it for me.",
+"dur": 2.28
+},
+"deuce_broke_01": {
+"file": "assets/voice/deuce_broke_01.mp3",
+"char": "deuce",
+"cat": "broke",
+"text": "I'm out. Somebody's paying for that tomorrow.",
+"dur": 2.424
+},
+"deuce_broke_02": {
+"file": "assets/voice/deuce_broke_02.mp3",
+"char": "deuce",
+"cat": "broke",
+"text": "Tapped. Remember who sat at this table.",
+"dur": 2.304
+}
+}

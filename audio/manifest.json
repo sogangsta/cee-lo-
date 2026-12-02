@@ -1,0 +1,164 @@
+{
+ "welcome": {
+  "file": "audio/welcome.mp3",
+  "text": "Aight. Money on the ground. Let's roll.",
+  "dur": 2.328,
+  "gen": 2
+ },
+ "yourroll": {
+  "file": "audio/yourroll.mp3",
+  "text": "Your roll, shooter. Shake 'em up.",
+  "dur": 1.872,
+  "gen": 2
+ },
+ "456": {
+  "file": "audio/456.mp3",
+  "text": "Four, five, six! Head crack! Run that money!",
+  "dur": 2.832,
+  "gen": 2
+ },
+ "123": {
+  "file": "audio/123.mp3",
+  "text": "One, two, three. That's a loss. Pay up.",
+  "dur": 2.472,
+  "gen": 2
+ },
+ "trips": {
+  "file": "audio/trips.mp3",
+  "text": "Trips! Trips on the ground!",
+  "dur": 1.848,
+  "gen": 2
+ },
+ "point6": {
+  "file": "audio/point6.mp3",
+  "text": "Six! That's a big point.",
+  "dur": 1.656,
+  "gen": 2
+ },
+ "point5": {
+  "file": "audio/point5.mp3",
+  "text": "Point is five.",
+  "dur": 1.296,
+  "gen": 2
+ },
+ "point4": {
+  "file": "audio/point4.mp3",
+  "text": "Point is four.",
+  "dur": 1.272,
+  "gen": 2
+ },
+ "point3": {
+  "file": "audio/point3.mp3",
+  "text": "Point is three.",
+  "dur": 1.368,
+  "gen": 2
+ },
+ "point2": {
+  "file": "audio/point2.mp3",
+  "text": "Two. Weak point.",
+  "dur": 1.44,
+  "gen": 2
+ },
+ "ace": {
+  "file": "audio/ace.mp3",
+  "text": "Ace. You aced out.",
+  "dur": 1.392,
+  "gen": 2
+ },
+ "nothing": {
+  "file": "audio/nothing.mp3",
+  "text": "Nothin'. Roll again.",
+  "dur": 1.632,
+  "gen": 2
+ },
+ "cocked": {
+  "file": "audio/cocked.mp3",
+  "text": "Cocked dice. Do it over.",
+  "dur": 1.848,
+  "gen": 2
+ },
+ "shootoff": {
+  "file": "audio/shootoff.mp3",
+  "text": "Tie game. Shoot it off.",
+  "dur": 1.56,
+  "gen": 2
+ },
+ "win": {
+  "file": "audio/win.mp3",
+  "text": "Pot's yours. Pick it up.",
+  "dur": 1.608,
+  "gen": 2
+ },
+ "lose": {
+  "file": "audio/lose.mp3",
+  "text": "House eats. Run it back.",
+  "dur": 1.824,
+  "gen": 2
+ },
+ "broke": {
+  "file": "audio/broke.mp3",
+  "text": "You're tapped out. Get outta here.",
+  "dur": 2.016,
+  "gen": 2
+ },
+ "raise": {
+  "file": "audio/raise.mp3",
+  "text": "Somebody raised. You in or out?",
+  "dur": 1.992,
+  "gen": 2
+ },
+ "allin": {
+  "file": "audio/allin.mp3",
+  "text": "All in! Everything on the ground!",
+  "dur": 2.184,
+  "gen": 2
+ },
+ "pawned": {
+  "file": "audio/pawned.mp3",
+  "text": "That's pawned. It's theirs now.",
+  "dur": 2.112,
+  "gen": 2
+ },
+ "fiveoh": {
+  "file": "audio/fiveoh.mp3",
+  "text": "Five-oh! Scatter!",
+  "dur": 1.392,
+  "gen": 2
+ },
+ "caught": {
+  "file": "audio/caught.mp3",
+  "text": "Caught! Check his hands!",
+  "dur": 1.488,
+  "gen": 2
+ },
+ "jacked": {
+  "file": "audio/jacked.mp3",
+  "text": "Everybody down! It's a jack!",
+  "dur": 1.896,
+  "gen": 2
+ },
+ "sidebet": {
+  "file": "audio/sidebet.mp3",
+  "text": "Side action! Who's fading?",
+  "dur": 1.92,
+  "gen": 2
+ },
+ "loan": {
+  "file": "audio/loan.mp3",
+  "text": "Money's easy. Paying it back ain't.",
+  "dur": 2.112,
+  "gen": 2
+ },
+ "night_end": {
+  "file": "audio/night_end.mp3",
+  "text": "That's the night. Collector's here.",
+  "dur": 2.112,
+  "gen": 2
+ },
+ "shark_vig": {
+  "file": "audio/shark_vig.mp3",
+  "text": "You came up short. Interest don't sleep.",
+  "dur": 2.52,
+  "gen": 2
+ }
+}
