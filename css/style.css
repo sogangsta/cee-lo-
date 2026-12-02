@@ -61,7 +61,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 #pot-items { display: flex; justify-content: center; gap: 2px; height: 26px; }
 .pot-item { height: 26px; filter: drop-shadow(0 1px 2px #000); }
 #hud-btns { display: flex; flex-direction: column; gap: 6px; }
-#ticker { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--sat) + 104px); max-width: 94vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+#ticker { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--bottom-reserve) + 6px); max-width: 94vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font-size: 13px; padding: 3px 10px; background: rgba(10,8,6,0.72); color: var(--ink); border-radius: 2px; pointer-events: none; }
 #ticker:empty { display: none; }
 #ticker b { color: var(--sodium); }
@@ -70,10 +70,10 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 
 /* rival chips at their feet */
 #chips { position: absolute; inset: 0; pointer-events: none; }
-.chip { position: absolute; left: 0; top: 0; pointer-events: auto; text-align: center; padding: 2px 6px 3px; min-width: 62px;
+.chip { position: absolute; left: 0; top: 0; pointer-events: auto; text-align: center; padding: 1px 5px 2px; min-width: 54px; max-width: 86px;
   background: rgba(233,223,198,0.92); color: var(--paper-ink); border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.7); transition: opacity .3s, background .2s; }
 .chip::before { content: ''; position: absolute; left: 50%; top: -5px; width: 26px; height: 9px; margin-left: -13px; background: rgba(220,205,160,0.75); transform: rotate(-3deg); }
-.chip-name { font-family: var(--head); font-size: 15px; letter-spacing: 1px; line-height: 1; }
+.chip-name { font-family: var(--head); font-size: 14px; letter-spacing: 0.5px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chip-cash { font-size: 11px; font-weight: bold; }
 .chip-status { font-size: 10px; color: #7a1d14; font-weight: bold; min-height: 0; }
 .chip-status:empty { display: none; }
@@ -82,7 +82,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .chip.allin .chip-status { color: var(--red); }
 
 /* speech bubble */
-.bubble { position: absolute; left: 10px; right: 10px; top: calc(var(--sat) + 132px); display: flex; gap: 10px; align-items: center; padding: 8px 10px;
+.bubble { position: absolute; left: 10px; right: 10px; top: var(--bubble-top, 40%); display: flex; gap: 10px; align-items: center; padding: 8px 10px;
   background: var(--paper); color: var(--paper-ink); border-radius: 3px; box-shadow: 0 4px 14px rgba(0,0,0,0.8);
   opacity: 0; transform: translateY(-8px) rotate(-0.6deg); transition: opacity .18s, transform .18s; pointer-events: none; }
 .bubble.in { opacity: 1; transform: none; }
@@ -232,7 +232,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .calib #throwBtn { display: block !important; }
 
 /* toasts */
-#toasts { position: fixed; left: 0; right: 0; top: calc(var(--sat) + 190px); z-index: 70; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+#toasts { position: fixed; left: 0; right: 0; top: 52%; z-index: 70; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .toast { display: flex; align-items: center; gap: 8px; max-width: 90vw; padding: 6px 12px; background: var(--paper); color: var(--paper-ink); font-size: 13px; border-radius: 2px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.8); opacity: 0; transform: translateY(-10px) rotate(-1deg); transition: opacity .25s, transform .25s; }
 .toast.in { opacity: 1; transform: rotate(-1deg); }

@@ -60,7 +60,7 @@ async function runNight(app, save, b, D) {
   await app.locationIntro(loc, { title: b.title, weather, time, narr: lineOf(b.intro), night: save.nights });
   const res = await app.playTable({
     rivals: b.rivals, you: { cash: save.cash, items: save.items }, baseAnte: Math.round(b.ante * D.anteMul / 5) * 5 || 5,
-    rounds: b.rounds, raidChance: D.raid, aggro: D.rivalAggro, loc, weather, time, mode: 'story', grudges: save.grudges,
+    rounds: app.debugRounds || b.rounds, raidChance: D.raid, aggro: D.rivalAggro, loc, weather, time, mode: 'story', grudges: save.grudges,
     loan: (you, why) => offerLoan(app, save, you, why),
     title: b.title,
   });

@@ -26,6 +26,8 @@ class App {
     this.diceVisible = false;
     this.rec = []; this.recording = false; this.replaying = null;
     this.tilt = { gamma: null, base: 0, t: 0 };
+    const q = new URLSearchParams(location.search);
+    this.debugRounds = +q.get('rounds') || 0; // test hook: shorten story nights
   }
 
   async boot() {
@@ -199,8 +201,8 @@ class App {
 
   motionHint() {
     return this.shake.motionLive || (this.tilt.gamma != null)
-      ? 'HOLD · SHAKE THE PHONE · TILT TO AIM · LET GO'
-      : 'HOLD · WIGGLE TO SHAKE · DRAG TO AIM · LET GO  (or hold SPACE)';
+      ? 'HOLD · SHAKE PHONE · TILT TO AIM · LET GO'
+      : 'HOLD · WIGGLE · DRAG TO AIM · LET GO';
   }
 
   // ---------------------------------------------------------------- replays

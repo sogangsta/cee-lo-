@@ -30,6 +30,7 @@
 "cat": "talk",
 "text": "Look at Rook, sweating through that pretty jacket.",
 "dur": 2.64,
+"gen": 2,
 "to": "rook"
 },
 "deuce_talk_05": {
@@ -38,6 +39,7 @@
 "cat": "talk",
 "text": "Every roll you make tonight, you rolling on my money.",
 "dur": 2.808,
+"gen": 2,
 "to": "you"
 },
 "deuce_talk_06": {
@@ -45,14 +47,16 @@
 "char": "deuce",
 "cat": "talk",
 "text": "Nineteen years on this block. You ain't the first to owe me. Won't be the last.",
-"dur": 4.008
+"dur": 4.008,
+"gen": 2
 },
 "deuce_talk_07": {
 "file": "assets/voice/deuce_talk_07.mp3",
 "char": "deuce",
 "cat": "talk",
 "text": "Tray, sit still before somebody sits you still.",
-"dur": 2.832,
+"dur": 2.856,
+"gen": 2,
 "to": "tray"
 },
 "deuce_talk_08": {
@@ -60,14 +64,16 @@
 "char": "deuce",
 "cat": "talk",
 "text": "Quiet table. I like a quiet table. Means everybody knows.",
-"dur": 3.648
+"dur": 3.648,
+"gen": 2
 },
 "deuce_talk_09": {
 "file": "assets/voice/deuce_talk_09.mp3",
 "char": "deuce",
 "cat": "talk",
 "text": "Shake 'em like you mean it, or hand 'em over.",
-"dur": 2.328
+"dur": 2.328,
+"gen": 2
 },
 "deuce_talk_10": {
 "file": "assets/voice/deuce_talk_10.mp3",
@@ -75,6 +81,7 @@
 "cat": "talk",
 "text": "Five hundred. I can read it right off your face.",
 "dur": 2.736,
+"gen": 2,
 "to": "you"
 },
 "deuce_raise_01": {
@@ -82,118 +89,2912 @@
 "char": "deuce",
 "cat": "raise",
 "text": "Let's make it hurt.",
-"dur": 1.2
+"dur": 1.2,
+"gen": 2
 },
 "deuce_raise_02": {
 "file": "assets/voice/deuce_raise_02.mp3",
 "char": "deuce",
 "cat": "raise",
 "text": "Raise. Keep up or get up.",
-"dur": 1.656
+"dur": 1.656,
+"gen": 2
 },
 "deuce_raise_03": {
 "file": "assets/voice/deuce_raise_03.mp3",
 "char": "deuce",
 "cat": "raise",
 "text": "More. I'm feeling generous with your money.",
-"dur": 2.328
+"dur": 2.328,
+"gen": 2
 },
 "deuce_call_01": {
 "file": "assets/voice/deuce_call_01.mp3",
 "char": "deuce",
 "cat": "call",
 "text": "I'm in.",
-"dur": 0.792
+"dur": 0.792,
+"gen": 2
 },
 "deuce_call_02": {
 "file": "assets/voice/deuce_call_02.mp3",
 "char": "deuce",
 "cat": "call",
 "text": "Call. Show me something.",
-"dur": 1.704
+"dur": 1.68,
+"gen": 2
 },
 "deuce_call_03": {
 "file": "assets/voice/deuce_call_03.mp3",
 "char": "deuce",
 "cat": "call",
 "text": "Yeah. I'll ride.",
-"dur": 1.272
+"dur": 1.272,
+"gen": 2
 },
 "deuce_fold_01": {
 "file": "assets/voice/deuce_fold_01.mp3",
 "char": "deuce",
 "cat": "fold",
 "text": "Not this one. I got all night.",
-"dur": 1.944
+"dur": 1.944,
+"gen": 2
 },
 "deuce_fold_02": {
 "file": "assets/voice/deuce_fold_02.mp3",
 "char": "deuce",
 "cat": "fold",
 "text": "Fold. Don't get comfortable.",
-"dur": 1.776
+"dur": 1.776,
+"gen": 2
 },
 "deuce_fold_03": {
 "file": "assets/voice/deuce_fold_03.mp3",
 "char": "deuce",
 "cat": "fold",
 "text": "I'll sit. You keep digging.",
-"dur": 1.752
+"dur": 1.728,
+"gen": 2
 },
 "deuce_win_01": {
 "file": "assets/voice/deuce_win_01.mp3",
 "char": "deuce",
 "cat": "win",
 "text": "That's how it's done on this block.",
-"dur": 1.872
+"dur": 1.776,
+"gen": 2
 },
 "deuce_win_02": {
 "file": "assets/voice/deuce_win_02.mp3",
 "char": "deuce",
 "cat": "win",
 "text": "Pay the man. The man is me.",
-"dur": 1.752
+"dur": 1.752,
+"gen": 2
 },
 "deuce_win_03": {
 "file": "assets/voice/deuce_win_03.mp3",
 "char": "deuce",
 "cat": "win",
 "text": "Told you. Patient money eats.",
-"dur": 1.872
+"dur": 1.872,
+"gen": 2
 },
 "deuce_lose_01": {
 "file": "assets/voice/deuce_lose_01.mp3",
 "char": "deuce",
 "cat": "lose",
 "text": "Enjoy it. It's still on loan.",
-"dur": 1.92
+"dur": 1.92,
+"gen": 2
 },
 "deuce_lose_02": {
 "file": "assets/voice/deuce_lose_02.mp3",
 "char": "deuce",
 "cat": "lose",
 "text": "Lucky. Don't make it a habit.",
-"dur": 1.752
+"dur": 1.752,
+"gen": 2
 },
 "deuce_lose_03": {
 "file": "assets/voice/deuce_lose_03.mp3",
 "char": "deuce",
 "cat": "lose",
 "text": "That's mine. You just holding it for me.",
-"dur": 2.28
+"dur": 2.28,
+"gen": 2
 },
 "deuce_broke_01": {
 "file": "assets/voice/deuce_broke_01.mp3",
 "char": "deuce",
 "cat": "broke",
 "text": "I'm out. Somebody's paying for that tomorrow.",
-"dur": 2.424
+"dur": 2.424,
+"gen": 2
 },
 "deuce_broke_02": {
 "file": "assets/voice/deuce_broke_02.mp3",
 "char": "deuce",
 "cat": "broke",
 "text": "Tapped. Remember who sat at this table.",
-"dur": 2.304
+"dur": 2.304,
+"gen": 2
+},
+"deuce_fiveoh_01": {
+"file": "assets/voice/deuce_fiveoh_01.mp3",
+"char": "deuce",
+"cat": "fiveoh",
+"text": "Five-oh! Scatter, now!",
+"dur": 1.608,
+"gen": 2
+},
+"deuce_fiveoh_02": {
+"file": "assets/voice/deuce_fiveoh_02.mp3",
+"char": "deuce",
+"cat": "fiveoh",
+"text": "Lights! Grab what's yours and move!",
+"dur": 2.064,
+"gen": 2
+},
+"deuce_collect_01": {
+"file": "assets/voice/deuce_collect_01.mp3",
+"char": "deuce",
+"cat": "collect",
+"text": "Night's over. Where's my five hundred?",
+"dur": 2.256,
+"gen": 2
+},
+"deuce_collect_02": {
+"file": "assets/voice/deuce_collect_02.mp3",
+"char": "deuce",
+"cat": "collect",
+"text": "Hands where I can see 'em. Cash in 'em.",
+"dur": 2.232,
+"gen": 2
+},
+"deuce_paid_01": {
+"file": "assets/voice/deuce_paid_01.mp3",
+"char": "deuce",
+"cat": "paid",
+"text": "We square. Don't come back short.",
+"dur": 1.848,
+"gen": 2
+},
+"deuce_paid_02": {
+"file": "assets/voice/deuce_paid_02.mp3",
+"char": "deuce",
+"cat": "paid",
+"text": "Good. You can sleep on this side of town.",
+"dur": 2.328,
+"gen": 2
+},
+"deuce_short_01": {
+"file": "assets/voice/deuce_short_01.mp3",
+"char": "deuce",
+"cat": "short",
+"text": "Short. You know what short means.",
+"dur": 1.92,
+"gen": 2
+},
+"deuce_short_02": {
+"file": "assets/voice/deuce_short_02.mp3",
+"char": "deuce",
+"cat": "short",
+"text": "Next time I don't come alone.",
+"dur": 1.92,
+"gen": 2
+},
+"deuce_burned_01": {
+"file": "assets/voice/deuce_burned_01.mp3",
+"char": "deuce",
+"cat": "burned",
+"text": "Cute. Remember that when you're paying me.",
+"dur": 2.256,
+"gen": 2,
+"to": "you"
+},
+"deuce_burned_02": {
+"file": "assets/voice/deuce_burned_02.mp3",
+"char": "deuce",
+"cat": "burned",
+"text": "You think that stung? I been talked to by better.",
+"dur": 2.52,
+"gen": 2,
+"to": "you"
+},
+"deuce_scuffle_01": {
+"file": "assets/voice/deuce_scuffle_01.mp3",
+"char": "deuce",
+"cat": "scuffle",
+"text": "Put your hands down before I put them down for you.",
+"dur": 2.64,
+"gen": 2,
+"to": "you"
+},
+"deuce_scuffle_02": {
+"file": "assets/voice/deuce_scuffle_02.mp3",
+"char": "deuce",
+"cat": "scuffle",
+"text": "Somebody hold this boy before I do.",
+"dur": 2.304,
+"gen": 2
+},
+"deuce_sidebet_01": {
+"file": "assets/voice/deuce_sidebet_01.mp3",
+"char": "deuce",
+"cat": "sidebet",
+"text": "Fifty says you don't make a point. Side money.",
+"dur": 2.592,
+"gen": 2,
+"to": "you"
+},
+"rook_talk_01": {
+"file": "assets/voice/rook_talk_01.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "Hurry up, man. The night ain't getting younger.",
+"dur": 2.064,
+"gen": 2
+},
+"rook_talk_02": {
+"file": "assets/voice/rook_talk_02.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "Deuce, you old. Go home and rest them knees.",
+"dur": 2.16,
+"gen": 2,
+"to": "deuce"
+},
+"rook_talk_03": {
+"file": "assets/voice/rook_talk_03.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "Look at Deuce, counting with his lips moving.",
+"dur": 2.064,
+"gen": 2,
+"to": "deuce"
+},
+"rook_talk_04": {
+"file": "assets/voice/rook_talk_04.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "I came to take money, not make friends.",
+"dur": 1.92,
+"gen": 2
+},
+"rook_talk_05": {
+"file": "assets/voice/rook_talk_05.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "You shaking dice or saying prayers? Pick one.",
+"dur": 2.376,
+"gen": 2,
+"to": "you"
+},
+"rook_talk_06": {
+"file": "assets/voice/rook_talk_06.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "Kat, keep smacking that gum and I'm a take that too.",
+"dur": 2.472,
+"gen": 2,
+"to": "kat"
+},
+"rook_talk_07": {
+"file": "assets/voice/rook_talk_07.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "A thousand dollars, homie. I ain't forgot. Don't you forget.",
+"dur": 2.784,
+"gen": 2,
+"to": "you"
+},
+"rook_talk_08": {
+"file": "assets/voice/rook_talk_08.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "Whole table's scared. I can smell it.",
+"dur": 1.8,
+"gen": 2
+},
+"rook_talk_09": {
+"file": "assets/voice/rook_talk_09.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "Tray, you talk more than you win. Every time.",
+"dur": 2.208,
+"gen": 2,
+"to": "tray"
+},
+"rook_talk_10": {
+"file": "assets/voice/rook_talk_10.mp3",
+"char": "rook",
+"cat": "talk",
+"text": "Put real money down or step off the curb.",
+"dur": 2.016,
+"gen": 2
+},
+"rook_raise_01": {
+"file": "assets/voice/rook_raise_01.mp3",
+"char": "rook",
+"cat": "raise",
+"text": "Raise! Who's scared?",
+"dur": 1.128,
+"gen": 2
+},
+"rook_raise_02": {
+"file": "assets/voice/rook_raise_02.mp3",
+"char": "rook",
+"cat": "raise",
+"text": "Double it. Do something.",
+"dur": 1.32,
+"gen": 2
+},
+"rook_raise_03": {
+"file": "assets/voice/rook_raise_03.mp3",
+"char": "rook",
+"cat": "raise",
+"text": "Bump it. Let's get stupid.",
+"dur": 1.44,
+"gen": 2
+},
+"rook_call_01": {
+"file": "assets/voice/rook_call_01.mp3",
+"char": "rook",
+"cat": "call",
+"text": "Call. Whatever.",
+"dur": 1.008,
+"gen": 2
+},
+"rook_call_02": {
+"file": "assets/voice/rook_call_02.mp3",
+"char": "rook",
+"cat": "call",
+"text": "Yeah, yeah, I'm in.",
+"dur": 1.104,
+"gen": 2
+},
+"rook_call_03": {
+"file": "assets/voice/rook_call_03.mp3",
+"char": "rook",
+"cat": "call",
+"text": "Call. Throw already.",
+"dur": 1.152,
+"gen": 2
+},
+"rook_fold_01": {
+"file": "assets/voice/rook_fold_01.mp3",
+"char": "rook",
+"cat": "fold",
+"text": "Man, forget this hand.",
+"dur": 1.32,
+"gen": 2
+},
+"rook_fold_02": {
+"file": "assets/voice/rook_fold_02.mp3",
+"char": "rook",
+"cat": "fold",
+"text": "Fold. I'll get you next one.",
+"dur": 1.416,
+"gen": 2
+},
+"rook_fold_03": {
+"file": "assets/voice/rook_fold_03.mp3",
+"char": "rook",
+"cat": "fold",
+"text": "I'm out. Don't celebrate.",
+"dur": 1.344,
+"gen": 2
+},
+"rook_win_01": {
+"file": "assets/voice/rook_win_01.mp3",
+"char": "rook",
+"cat": "win",
+"text": "Pay me! Pay me right now!",
+"dur": 1.32,
+"gen": 2
+},
+"rook_win_02": {
+"file": "assets/voice/rook_win_02.mp3",
+"char": "rook",
+"cat": "win",
+"text": "That's what I'm talking about!",
+"dur": 1.44,
+"gen": 2
+},
+"rook_win_03": {
+"file": "assets/voice/rook_win_03.mp3",
+"char": "rook",
+"cat": "win",
+"text": "Read 'em and weep, all of you.",
+"dur": 1.368,
+"gen": 2
+},
+"rook_lose_01": {
+"file": "assets/voice/rook_lose_01.mp3",
+"char": "rook",
+"cat": "lose",
+"text": "That's garbage! Them dice is crooked!",
+"dur": 1.896,
+"gen": 2
+},
+"rook_lose_02": {
+"file": "assets/voice/rook_lose_02.mp3",
+"char": "rook",
+"cat": "lose",
+"text": "Nah. Nah! Run it back!",
+"dur": 1.2,
+"gen": 2
+},
+"rook_lose_03": {
+"file": "assets/voice/rook_lose_03.mp3",
+"char": "rook",
+"cat": "lose",
+"text": "You got lucky. That's all that was.",
+"dur": 1.68,
+"gen": 2
+},
+"rook_broke_01": {
+"file": "assets/voice/rook_broke_01.mp3",
+"char": "rook",
+"cat": "broke",
+"text": "This ain't over. Write my name down.",
+"dur": 1.752,
+"gen": 2
+},
+"rook_broke_02": {
+"file": "assets/voice/rook_broke_02.mp3",
+"char": "rook",
+"cat": "broke",
+"text": "I'm tapped. I'll be back with more.",
+"dur": 1.632,
+"gen": 2
+},
+"rook_fiveoh_01": {
+"file": "assets/voice/rook_fiveoh_01.mp3",
+"char": "rook",
+"cat": "fiveoh",
+"text": "Cops! Move, move, move!",
+"dur": 1.272,
+"gen": 2
+},
+"rook_fiveoh_02": {
+"file": "assets/voice/rook_fiveoh_02.mp3",
+"char": "rook",
+"cat": "fiveoh",
+"text": "Five-oh! I wasn't here!",
+"dur": 1.2,
+"gen": 2
+},
+"rook_collect_01": {
+"file": "assets/voice/rook_collect_01.mp3",
+"char": "rook",
+"cat": "collect",
+"text": "Time's up. A thousand. Count it out.",
+"dur": 1.728,
+"gen": 2
+},
+"rook_collect_02": {
+"file": "assets/voice/rook_collect_02.mp3",
+"char": "rook",
+"cat": "collect",
+"text": "Don't look at the floor. Look at me. Where's my money?",
+"dur": 2.424,
+"gen": 2
+},
+"rook_paid_01": {
+"file": "assets/voice/rook_paid_01.mp3",
+"char": "rook",
+"cat": "paid",
+"text": "Alright. You live another day.",
+"dur": 1.536,
+"gen": 2
+},
+"rook_paid_02": {
+"file": "assets/voice/rook_paid_02.mp3",
+"char": "rook",
+"cat": "paid",
+"text": "Square. Don't make me come find you.",
+"dur": 1.728,
+"gen": 2
+},
+"rook_short_01": {
+"file": "assets/voice/rook_short_01.mp3",
+"char": "rook",
+"cat": "short",
+"text": "Short? You want to be short? Okay.",
+"dur": 1.728,
+"gen": 2
+},
+"rook_short_02": {
+"file": "assets/voice/rook_short_02.mp3",
+"char": "rook",
+"cat": "short",
+"text": "I'm a remember this.",
+"dur": 1.248,
+"gen": 2
+},
+"rook_burned_01": {
+"file": "assets/voice/rook_burned_01.mp3",
+"char": "rook",
+"cat": "burned",
+"text": "Say that again! Say it!",
+"dur": 1.152,
+"gen": 2,
+"to": "you"
+},
+"rook_burned_02": {
+"file": "assets/voice/rook_burned_02.mp3",
+"char": "rook",
+"cat": "burned",
+"text": "You got jokes? I got your car keys in my head already.",
+"dur": 2.664,
+"gen": 2,
+"to": "you"
+},
+"rook_scuffle_01": {
+"file": "assets/voice/rook_scuffle_01.mp3",
+"char": "rook",
+"cat": "scuffle",
+"text": "Let's go then! Right here!",
+"dur": 1.272,
+"gen": 2,
+"to": "you"
+},
+"rook_scuffle_02": {
+"file": "assets/voice/rook_scuffle_02.mp3",
+"char": "rook",
+"cat": "scuffle",
+"text": "Get off me! Get off me, I'm good!",
+"dur": 1.632,
+"gen": 2
+},
+"rook_sidebet_01": {
+"file": "assets/voice/rook_sidebet_01.mp3",
+"char": "rook",
+"cat": "sidebet",
+"text": "Hundred says I out-roll you. You scared?",
+"dur": 1.968,
+"gen": 2,
+"to": "you"
+},
+"lau_talk_01": {
+"file": "assets/voice/lau_talk_01.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "Take your time. Interest does not.",
+"dur": 2.376,
+"gen": 2
+},
+"lau_talk_02": {
+"file": "assets/voice/lau_talk_02.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "Kenny, sit down. Let them lose politely.",
+"dur": 3.0,
+"gen": 2,
+"to": "kenny"
+},
+"lau_talk_03": {
+"file": "assets/voice/lau_talk_03.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "I own the building behind you. I enjoy the view.",
+"dur": 3.312,
+"gen": 2
+},
+"lau_talk_04": {
+"file": "assets/voice/lau_talk_04.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "You roll like a man reading his own obituary.",
+"dur": 3.504,
+"gen": 2,
+"to": "you"
+},
+"lau_talk_05": {
+"file": "assets/voice/lau_talk_05.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "Pops, still lending at those rates? Shameful. I'm impressed.",
+"dur": 3.864,
+"gen": 2,
+"to": "pops"
+},
+"lau_talk_06": {
+"file": "assets/voice/lau_talk_06.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "Twenty-five hundred. A small number. Small numbers grow.",
+"dur": 4.128,
+"gen": 2,
+"to": "you"
+},
+"lau_talk_07": {
+"file": "assets/voice/lau_talk_07.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "I don't gamble. I collect from people who do.",
+"dur": 2.976,
+"gen": 2
+},
+"lau_talk_08": {
+"file": "assets/voice/lau_talk_08.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "Rico, your shirt is louder than your money.",
+"dur": 3.0,
+"gen": 2,
+"to": "rico"
+},
+"lau_talk_09": {
+"file": "assets/voice/lau_talk_09.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "Quiet hands, young man. Your nerves are telling me everything.",
+"dur": 4.2,
+"gen": 2
+},
+"lau_talk_10": {
+"file": "assets/voice/lau_talk_10.mp3",
+"char": "lau",
+"cat": "talk",
+"text": "Every table I sit at becomes my table.",
+"dur": 3.168,
+"gen": 2
+},
+"lau_raise_01": {
+"file": "assets/voice/lau_raise_01.mp3",
+"char": "lau",
+"cat": "raise",
+"text": "Let us make this interesting.",
+"dur": 2.184,
+"gen": 2
+},
+"lau_raise_02": {
+"file": "assets/voice/lau_raise_02.mp3",
+"char": "lau",
+"cat": "raise",
+"text": "A little more. For your education.",
+"dur": 2.472,
+"gen": 2
+},
+"lau_raise_03": {
+"file": "assets/voice/lau_raise_03.mp3",
+"char": "lau",
+"cat": "raise",
+"text": "Raise. Consider it tuition.",
+"dur": 2.28,
+"gen": 2
+},
+"lau_call_01": {
+"file": "assets/voice/lau_call_01.mp3",
+"char": "lau",
+"cat": "call",
+"text": "I will see it.",
+"dur": 1.224,
+"gen": 2
+},
+"lau_call_02": {
+"file": "assets/voice/lau_call_02.mp3",
+"char": "lau",
+"cat": "call",
+"text": "Call.",
+"dur": 0.768,
+"gen": 2
+},
+"lau_call_03": {
+"file": "assets/voice/lau_call_03.mp3",
+"char": "lau",
+"cat": "call",
+"text": "Fine. Continue.",
+"dur": 1.728,
+"gen": 2
+},
+"lau_fold_01": {
+"file": "assets/voice/lau_fold_01.mp3",
+"char": "lau",
+"cat": "fold",
+"text": "Not tonight.",
+"dur": 1.104,
+"gen": 2
+},
+"lau_fold_02": {
+"file": "assets/voice/lau_fold_02.mp3",
+"char": "lau",
+"cat": "fold",
+"text": "I will let this one go. I remember the rest.",
+"dur": 3.072,
+"gen": 2
+},
+"lau_fold_03": {
+"file": "assets/voice/lau_fold_03.mp3",
+"char": "lau",
+"cat": "fold",
+"text": "Fold. Patience is cheaper.",
+"dur": 2.328,
+"gen": 2
+},
+"lau_win_01": {
+"file": "assets/voice/lau_win_01.mp3",
+"char": "lau",
+"cat": "win",
+"text": "As expected.",
+"dur": 1.536,
+"gen": 2
+},
+"lau_win_02": {
+"file": "assets/voice/lau_win_02.mp3",
+"char": "lau",
+"cat": "win",
+"text": "Thank you for your contribution.",
+"dur": 2.328,
+"gen": 2
+},
+"lau_win_03": {
+"file": "assets/voice/lau_win_03.mp3",
+"char": "lau",
+"cat": "win",
+"text": "The house always eats. I am the house.",
+"dur": 2.808,
+"gen": 2
+},
+"lau_lose_01": {
+"file": "assets/voice/lau_lose_01.mp3",
+"char": "lau",
+"cat": "lose",
+"text": "Enjoy it. Briefly.",
+"dur": 1.92,
+"gen": 2
+},
+"lau_lose_02": {
+"file": "assets/voice/lau_lose_02.mp3",
+"char": "lau",
+"cat": "lose",
+"text": "Interesting. Kenny, remember his face.",
+"dur": 2.88,
+"gen": 2
+},
+"lau_lose_03": {
+"file": "assets/voice/lau_lose_03.mp3",
+"char": "lau",
+"cat": "lose",
+"text": "A loan. Nothing more.",
+"dur": 1.872,
+"gen": 2
+},
+"lau_broke_01": {
+"file": "assets/voice/lau_broke_01.mp3",
+"char": "lau",
+"cat": "broke",
+"text": "I am leaving. Kenny will stay.",
+"dur": 2.304,
+"gen": 2
+},
+"lau_broke_02": {
+"file": "assets/voice/lau_broke_02.mp3",
+"char": "lau",
+"cat": "broke",
+"text": "Tapped out. How unfamiliar.",
+"dur": 2.256,
+"gen": 2
+},
+"lau_fiveoh_01": {
+"file": "assets/voice/lau_fiveoh_01.mp3",
+"char": "lau",
+"cat": "fiveoh",
+"text": "Police. Everyone walk. Do not run.",
+"dur": 2.52,
+"gen": 2
+},
+"lau_fiveoh_02": {
+"file": "assets/voice/lau_fiveoh_02.mp3",
+"char": "lau",
+"cat": "fiveoh",
+"text": "Leave the money. Leave now.",
+"dur": 1.968,
+"gen": 2
+},
+"lau_collect_01": {
+"file": "assets/voice/lau_collect_01.mp3",
+"char": "lau",
+"cat": "collect",
+"text": "Twenty-five hundred. Please don't make me ask twice.",
+"dur": 3.48,
+"gen": 2
+},
+"lau_collect_02": {
+"file": "assets/voice/lau_collect_02.mp3",
+"char": "lau",
+"cat": "collect",
+"text": "The night is finished. So is your credit.",
+"dur": 2.88,
+"gen": 2
+},
+"lau_paid_01": {
+"file": "assets/voice/lau_paid_01.mp3",
+"char": "lau",
+"cat": "paid",
+"text": "Paid in full. Our business is concluded.",
+"dur": 2.928,
+"gen": 2
+},
+"lau_paid_02": {
+"file": "assets/voice/lau_paid_02.mp3",
+"char": "lau",
+"cat": "paid",
+"text": "Good. We are no longer acquainted.",
+"dur": 2.376,
+"gen": 2
+},
+"lau_short_01": {
+"file": "assets/voice/lau_short_01.mp3",
+"char": "lau",
+"cat": "short",
+"text": "Short. Kenny will explain what happens next.",
+"dur": 2.952,
+"gen": 2
+},
+"lau_short_02": {
+"file": "assets/voice/lau_short_02.mp3",
+"char": "lau",
+"cat": "short",
+"text": "Then the number grows. As numbers do.",
+"dur": 2.784,
+"gen": 2
+},
+"lau_burned_01": {
+"file": "assets/voice/lau_burned_01.mp3",
+"char": "lau",
+"cat": "burned",
+"text": "Interesting. I will remember the exact words.",
+"dur": 3.216,
+"gen": 2,
+"to": "you"
+},
+"lau_burned_02": {
+"file": "assets/voice/lau_burned_02.mp3",
+"char": "lau",
+"cat": "burned",
+"text": "You are very brave tonight. Bravery has interest too.",
+"dur": 3.672,
+"gen": 2,
+"to": "you"
+},
+"lau_scuffle_01": {
+"file": "assets/voice/lau_scuffle_01.mp3",
+"char": "lau",
+"cat": "scuffle",
+"text": "Kenny. Not here. Not yet.",
+"dur": 2.112,
+"gen": 2
+},
+"lau_scuffle_02": {
+"file": "assets/voice/lau_scuffle_02.mp3",
+"char": "lau",
+"cat": "scuffle",
+"text": "Sit down, Andre. We are civilized men at this table.",
+"dur": 3.888,
+"gen": 2,
+"to": "you"
+},
+"lau_sidebet_01": {
+"file": "assets/voice/lau_sidebet_01.mp3",
+"char": "lau",
+"cat": "sidebet",
+"text": "A small wager between friends. Fifty on your point.",
+"dur": 3.744,
+"gen": 2,
+"to": "you"
+},
+"kenny_talk_01": {
+"file": "assets/voice/kenny_talk_01.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "Shake faster. I got somewhere to be.",
+"dur": 2.208,
+"gen": 2
+},
+"kenny_talk_02": {
+"file": "assets/voice/kenny_talk_02.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "Uncle, this one's nervous. Look at his hands.",
+"dur": 2.736,
+"gen": 2,
+"to": "lau"
+},
+"kenny_talk_03": {
+"file": "assets/voice/kenny_talk_03.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "Don't look at me. Look at the dice.",
+"dur": 1.896,
+"gen": 2
+},
+"kenny_talk_04": {
+"file": "assets/voice/kenny_talk_04.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "Jin, you deal cards for tourists. Sit down.",
+"dur": 2.784,
+"gen": 2,
+"to": "jin"
+},
+"kenny_talk_05": {
+"file": "assets/voice/kenny_talk_05.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "Everybody here owes somebody. You owe us.",
+"dur": 2.376,
+"gen": 2,
+"to": "you"
+},
+"kenny_talk_06": {
+"file": "assets/voice/kenny_talk_06.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "I don't talk much. I don't have to.",
+"dur": 1.896,
+"gen": 2
+},
+"kenny_talk_07": {
+"file": "assets/voice/kenny_talk_07.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "Big Mo, you're big. I'm not impressed.",
+"dur": 2.064,
+"gen": 2,
+"to": "bigmo"
+},
+"kenny_talk_08": {
+"file": "assets/voice/kenny_talk_08.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "Keep stalling. I'm counting.",
+"dur": 1.752,
+"gen": 2
+},
+"kenny_talk_09": {
+"file": "assets/voice/kenny_talk_09.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "You throw like you're asking permission.",
+"dur": 2.088,
+"gen": 2,
+"to": "you"
+},
+"kenny_talk_10": {
+"file": "assets/voice/kenny_talk_10.mp3",
+"char": "kenny",
+"cat": "talk",
+"text": "One more excuse and I stop being polite.",
+"dur": 2.544,
+"gen": 2
+},
+"kenny_raise_01": {
+"file": "assets/voice/kenny_raise_01.mp3",
+"char": "kenny",
+"cat": "raise",
+"text": "Raise.",
+"dur": 0.792,
+"gen": 2
+},
+"kenny_raise_02": {
+"file": "assets/voice/kenny_raise_02.mp3",
+"char": "kenny",
+"cat": "raise",
+"text": "Up it.",
+"dur": 0.768,
+"gen": 2
+},
+"kenny_raise_03": {
+"file": "assets/voice/kenny_raise_03.mp3",
+"char": "kenny",
+"cat": "raise",
+"text": "More.",
+"dur": 0.696,
+"gen": 2
+},
+"kenny_call_01": {
+"file": "assets/voice/kenny_call_01.mp3",
+"char": "kenny",
+"cat": "call",
+"text": "Call.",
+"dur": 0.72,
+"gen": 2
+},
+"kenny_call_02": {
+"file": "assets/voice/kenny_call_02.mp3",
+"char": "kenny",
+"cat": "call",
+"text": "Fine.",
+"dur": 0.744,
+"gen": 2
+},
+"kenny_call_03": {
+"file": "assets/voice/kenny_call_03.mp3",
+"char": "kenny",
+"cat": "call",
+"text": "In.",
+"dur": 0.696,
+"gen": 2
+},
+"kenny_fold_01": {
+"file": "assets/voice/kenny_fold_01.mp3",
+"char": "kenny",
+"cat": "fold",
+"text": "Fold.",
+"dur": 0.744,
+"gen": 2
+},
+"kenny_fold_02": {
+"file": "assets/voice/kenny_fold_02.mp3",
+"char": "kenny",
+"cat": "fold",
+"text": "Pass. For now.",
+"dur": 1.224,
+"gen": 2
+},
+"kenny_fold_03": {
+"file": "assets/voice/kenny_fold_03.mp3",
+"char": "kenny",
+"cat": "fold",
+"text": "Not worth it.",
+"dur": 1.128,
+"gen": 2
+},
+"kenny_win_01": {
+"file": "assets/voice/kenny_win_01.mp3",
+"char": "kenny",
+"cat": "win",
+"text": "Mine.",
+"dur": 0.768,
+"gen": 2
+},
+"kenny_win_02": {
+"file": "assets/voice/kenny_win_02.mp3",
+"char": "kenny",
+"cat": "win",
+"text": "Hand it over.",
+"dur": 1.08,
+"gen": 2
+},
+"kenny_win_03": {
+"file": "assets/voice/kenny_win_03.mp3",
+"char": "kenny",
+"cat": "win",
+"text": "Easy.",
+"dur": 0.816,
+"gen": 2
+},
+"kenny_lose_01": {
+"file": "assets/voice/kenny_lose_01.mp3",
+"char": "kenny",
+"cat": "lose",
+"text": "Enjoy it while it's yours.",
+"dur": 1.824,
+"gen": 2
+},
+"kenny_lose_02": {
+"file": "assets/voice/kenny_lose_02.mp3",
+"char": "kenny",
+"cat": "lose",
+"text": "Run that again.",
+"dur": 1.392,
+"gen": 2
+},
+"kenny_lose_03": {
+"file": "assets/voice/kenny_lose_03.mp3",
+"char": "kenny",
+"cat": "lose",
+"text": "Lucky.",
+"dur": 0.816,
+"gen": 2
+},
+"kenny_broke_01": {
+"file": "assets/voice/kenny_broke_01.mp3",
+"char": "kenny",
+"cat": "broke",
+"text": "Out. This isn't finished.",
+"dur": 1.68,
+"gen": 2
+},
+"kenny_broke_02": {
+"file": "assets/voice/kenny_broke_02.mp3",
+"char": "kenny",
+"cat": "broke",
+"text": "Tapped. Uncle will hear about this.",
+"dur": 1.992,
+"gen": 2
+},
+"kenny_fiveoh_01": {
+"file": "assets/voice/kenny_fiveoh_01.mp3",
+"char": "kenny",
+"cat": "fiveoh",
+"text": "Cops. Go.",
+"dur": 1.104,
+"gen": 2
+},
+"kenny_fiveoh_02": {
+"file": "assets/voice/kenny_fiveoh_02.mp3",
+"char": "kenny",
+"cat": "fiveoh",
+"text": "Split up. Now.",
+"dur": 1.224,
+"gen": 2
+},
+"kenny_burned_01": {
+"file": "assets/voice/kenny_burned_01.mp3",
+"char": "kenny",
+"cat": "burned",
+"text": "Keep talking.",
+"dur": 1.176,
+"gen": 2,
+"to": "you"
+},
+"kenny_burned_02": {
+"file": "assets/voice/kenny_burned_02.mp3",
+"char": "kenny",
+"cat": "burned",
+"text": "Noted.",
+"dur": 0.816,
+"gen": 2,
+"to": "you"
+},
+"kenny_scuffle_01": {
+"file": "assets/voice/kenny_scuffle_01.mp3",
+"char": "kenny",
+"cat": "scuffle",
+"text": "Outside. Now.",
+"dur": 1.296,
+"gen": 2,
+"to": "you"
+},
+"kenny_scuffle_02": {
+"file": "assets/voice/kenny_scuffle_02.mp3",
+"char": "kenny",
+"cat": "scuffle",
+"text": "Move.",
+"dur": 0.744,
+"gen": 2
+},
+"kenny_sidebet_01": {
+"file": "assets/voice/kenny_sidebet_01.mp3",
+"char": "kenny",
+"cat": "sidebet",
+"text": "Fifty. You lose.",
+"dur": 1.416,
+"gen": 2,
+"to": "you"
+},
+"pops_talk_01": {
+"file": "assets/voice/pops_talk_01.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Everybody at this table's got my number. Most of you got it twice.",
+"dur": 4.248,
+"gen": 2
+},
+"pops_talk_02": {
+"file": "assets/voice/pops_talk_02.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Five grand, sweetheart. Plus the feelings.",
+"dur": 2.592,
+"gen": 2,
+"to": "you"
+},
+"pops_talk_03": {
+"file": "assets/voice/pops_talk_03.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Lau, you and me, we the only grown-ups here.",
+"dur": 2.496,
+"gen": 2,
+"to": "lau"
+},
+"pops_talk_04": {
+"file": "assets/voice/pops_talk_04.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Rico, I got paper on that shirt. Sit up straight.",
+"dur": 3.048,
+"gen": 2,
+"to": "rico"
+},
+"pops_talk_05": {
+"file": "assets/voice/pops_talk_05.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Roll 'em. Every second you think, the meter's running.",
+"dur": 2.976,
+"gen": 2
+},
+"pops_talk_06": {
+"file": "assets/voice/pops_talk_06.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "I love a nervous man. A nervous man pays interest.",
+"dur": 3.552,
+"gen": 2
+},
+"pops_talk_07": {
+"file": "assets/voice/pops_talk_07.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Duke, you was losing to me when Nixon was president.",
+"dur": 3.168,
+"gen": 2,
+"to": "duke"
+},
+"pops_talk_08": {
+"file": "assets/voice/pops_talk_08.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Go 'head, shake. I'll wait. Waiting pays.",
+"dur": 2.352,
+"gen": 2
+},
+"pops_talk_09": {
+"file": "assets/voice/pops_talk_09.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Smile. Debt looks better on a happy face.",
+"dur": 2.64,
+"gen": 2,
+"to": "you"
+},
+"pops_talk_10": {
+"file": "assets/voice/pops_talk_10.mp3",
+"char": "pops",
+"cat": "talk",
+"text": "Whatever's left of you when this is done, I'll buy it cheap.",
+"dur": 3.336,
+"gen": 2
+},
+"pops_raise_01": {
+"file": "assets/voice/pops_raise_01.mp3",
+"char": "pops",
+"cat": "raise",
+"text": "Let's get the meter running.",
+"dur": 1.464,
+"gen": 2
+},
+"pops_raise_02": {
+"file": "assets/voice/pops_raise_02.mp3",
+"char": "pops",
+"cat": "raise",
+"text": "Raise. Money loves company.",
+"dur": 1.728,
+"gen": 2
+},
+"pops_raise_03": {
+"file": "assets/voice/pops_raise_03.mp3",
+"char": "pops",
+"cat": "raise",
+"text": "Up it, baby.",
+"dur": 1.008,
+"gen": 2
+},
+"pops_call_01": {
+"file": "assets/voice/pops_call_01.mp3",
+"char": "pops",
+"cat": "call",
+"text": "I'll see that.",
+"dur": 0.96,
+"gen": 2
+},
+"pops_call_02": {
+"file": "assets/voice/pops_call_02.mp3",
+"char": "pops",
+"cat": "call",
+"text": "Call. I'm a patient man.",
+"dur": 1.584,
+"gen": 2
+},
+"pops_call_03": {
+"file": "assets/voice/pops_call_03.mp3",
+"char": "pops",
+"cat": "call",
+"text": "Sure, I'm in.",
+"dur": 0.912,
+"gen": 2
+},
+"pops_fold_01": {
+"file": "assets/voice/pops_fold_01.mp3",
+"char": "pops",
+"cat": "fold",
+"text": "Ah, I'll let the kids play.",
+"dur": 1.512,
+"gen": 2
+},
+"pops_fold_02": {
+"file": "assets/voice/pops_fold_02.mp3",
+"char": "pops",
+"cat": "fold",
+"text": "Fold. Pops don't chase.",
+"dur": 1.68,
+"gen": 2
+},
+"pops_fold_03": {
+"file": "assets/voice/pops_fold_03.mp3",
+"char": "pops",
+"cat": "fold",
+"text": "I'm out. Interest never folds, though.",
+"dur": 2.256,
+"gen": 2
+},
+"pops_win_01": {
+"file": "assets/voice/pops_win_01.mp3",
+"char": "pops",
+"cat": "win",
+"text": "Pops always eats.",
+"dur": 1.344,
+"gen": 2
+},
+"pops_win_02": {
+"file": "assets/voice/pops_win_02.mp3",
+"char": "pops",
+"cat": "win",
+"text": "Come to papa.",
+"dur": 1.128,
+"gen": 2
+},
+"pops_win_03": {
+"file": "assets/voice/pops_win_03.mp3",
+"char": "pops",
+"cat": "win",
+"text": "Put it on the tab. Oh, wait. It's mine.",
+"dur": 2.448,
+"gen": 2
+},
+"pops_lose_01": {
+"file": "assets/voice/pops_lose_01.mp3",
+"char": "pops",
+"cat": "lose",
+"text": "Hm. I'll add it to what you owe.",
+"dur": 1.632,
+"gen": 2
+},
+"pops_lose_02": {
+"file": "assets/voice/pops_lose_02.mp3",
+"char": "pops",
+"cat": "lose",
+"text": "Cute. Real cute.",
+"dur": 1.32,
+"gen": 2
+},
+"pops_lose_03": {
+"file": "assets/voice/pops_lose_03.mp3",
+"char": "pops",
+"cat": "lose",
+"text": "That's just a loan, baby.",
+"dur": 1.608,
+"gen": 2
+},
+"pops_broke_01": {
+"file": "assets/voice/pops_broke_01.mp3",
+"char": "pops",
+"cat": "broke",
+"text": "Tapped? Me? Write it down. Never happens again.",
+"dur": 2.736,
+"gen": 2
+},
+"pops_broke_02": {
+"file": "assets/voice/pops_broke_02.mp3",
+"char": "pops",
+"cat": "broke",
+"text": "I'm out. Don't get used to it.",
+"dur": 1.728,
+"gen": 2
+},
+"pops_fiveoh_01": {
+"file": "assets/voice/pops_fiveoh_01.mp3",
+"char": "pops",
+"cat": "fiveoh",
+"text": "Five-oh! Pops was never here!",
+"dur": 1.896,
+"gen": 2
+},
+"pops_fiveoh_02": {
+"file": "assets/voice/pops_fiveoh_02.mp3",
+"char": "pops",
+"cat": "fiveoh",
+"text": "Lights! Every man for himself!",
+"dur": 1.848,
+"gen": 2
+},
+"pops_collect_01": {
+"file": "assets/voice/pops_collect_01.mp3",
+"char": "pops",
+"cat": "collect",
+"text": "Five thousand, plus the feelings. Let's see it.",
+"dur": 2.712,
+"gen": 2
+},
+"pops_collect_02": {
+"file": "assets/voice/pops_collect_02.mp3",
+"char": "pops",
+"cat": "collect",
+"text": "Night's over. Empty them pockets for Pops.",
+"dur": 2.664,
+"gen": 2
+},
+"pops_paid_01": {
+"file": "assets/voice/pops_paid_01.mp3",
+"char": "pops",
+"cat": "paid",
+"text": "Well, look at that. Paid in full. Pops is proud.",
+"dur": 2.976,
+"gen": 2
+},
+"pops_paid_02": {
+"file": "assets/voice/pops_paid_02.mp3",
+"char": "pops",
+"cat": "paid",
+"text": "We're square. Come see me when you need more.",
+"dur": 2.376,
+"gen": 2
+},
+"pops_short_01": {
+"file": "assets/voice/pops_short_01.mp3",
+"char": "pops",
+"cat": "short",
+"text": "Short? Oh, baby. That's gonna cost you.",
+"dur": 2.52,
+"gen": 2
+},
+"pops_short_02": {
+"file": "assets/voice/pops_short_02.mp3",
+"char": "pops",
+"cat": "short",
+"text": "Pops is disappointed. Disappointed is expensive.",
+"dur": 3.408,
+"gen": 2
+},
+"pops_burned_01": {
+"file": "assets/voice/pops_burned_01.mp3",
+"char": "pops",
+"cat": "burned",
+"text": "Ha! Look at him. Got his daddy's mouth.",
+"dur": 2.28,
+"gen": 2,
+"to": "you"
+},
+"pops_burned_02": {
+"file": "assets/voice/pops_burned_02.mp3",
+"char": "pops",
+"cat": "burned",
+"text": "That's funny. I'm putting that on your tab too.",
+"dur": 2.52,
+"gen": 2,
+"to": "you"
+},
+"pops_scuffle_01": {
+"file": "assets/voice/pops_scuffle_01.mp3",
+"char": "pops",
+"cat": "scuffle",
+"text": "Whoa, whoa! Nobody bleeds on my money!",
+"dur": 2.4,
+"gen": 2
+},
+"pops_scuffle_02": {
+"file": "assets/voice/pops_scuffle_02.mp3",
+"char": "pops",
+"cat": "scuffle",
+"text": "Sit down, young man, before you sit down permanent.",
+"dur": 3.216,
+"gen": 2,
+"to": "you"
+},
+"pops_sidebet_01": {
+"file": "assets/voice/pops_sidebet_01.mp3",
+"char": "pops",
+"cat": "sidebet",
+"text": "Little side action? Fifty says you crap.",
+"dur": 2.592,
+"gen": 2,
+"to": "you"
+},
+"smokey_talk_01": {
+"file": "assets/voice/smokey_talk_01.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Slow cook, slow roll. Everything good takes time.",
+"dur": 3.816,
+"gen": 2
+},
+"smokey_talk_02": {
+"file": "assets/voice/smokey_talk_02.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Tray, you got a motor mouth and lawnmower luck.",
+"dur": 2.952,
+"gen": 2,
+"to": "tray"
+},
+"smokey_talk_03": {
+"file": "assets/voice/smokey_talk_03.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "I smoked a brisket fourteen hours today. I can wait on you.",
+"dur": 4.248,
+"gen": 2
+},
+"smokey_talk_04": {
+"file": "assets/voice/smokey_talk_04.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Shades stay on. You don't need my eyes, just my money.",
+"dur": 3.552,
+"gen": 2
+},
+"smokey_talk_05": {
+"file": "assets/voice/smokey_talk_05.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Chuy, that Impala still leaking? Like your bankroll.",
+"dur": 3.84,
+"gen": 2,
+"to": "chuy"
+},
+"smokey_talk_06": {
+"file": "assets/voice/smokey_talk_06.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Mm-hm. Keep talking. Fire's hot.",
+"dur": 2.448,
+"gen": 2
+},
+"smokey_talk_07": {
+"file": "assets/voice/smokey_talk_07.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Toss 'em gentle, they come back mean.",
+"dur": 2.616,
+"gen": 2
+},
+"smokey_talk_08": {
+"file": "assets/voice/smokey_talk_08.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Big Mo, you eat my ribs every Sunday. Tonight you pay.",
+"dur": 3.936,
+"gen": 2,
+"to": "bigmo"
+},
+"smokey_talk_09": {
+"file": "assets/voice/smokey_talk_09.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Nobody rushes Smokey. Not the fire, not you.",
+"dur": 3.696,
+"gen": 2
+},
+"smokey_talk_10": {
+"file": "assets/voice/smokey_talk_10.mp3",
+"char": "smokey",
+"cat": "talk",
+"text": "Smell that? That's somebody about to get cooked.",
+"dur": 2.664,
+"gen": 2
+},
+"smokey_raise_01": {
+"file": "assets/voice/smokey_raise_01.mp3",
+"char": "smokey",
+"cat": "raise",
+"text": "Turn the heat up.",
+"dur": 1.176,
+"gen": 2
+},
+"smokey_raise_02": {
+"file": "assets/voice/smokey_raise_02.mp3",
+"char": "smokey",
+"cat": "raise",
+"text": "Raise. Let it simmer.",
+"dur": 1.584,
+"gen": 2
+},
+"smokey_raise_03": {
+"file": "assets/voice/smokey_raise_03.mp3",
+"char": "smokey",
+"cat": "raise",
+"text": "Little more wood on the fire.",
+"dur": 2.064,
+"gen": 2
+},
+"smokey_call_01": {
+"file": "assets/voice/smokey_call_01.mp3",
+"char": "smokey",
+"cat": "call",
+"text": "Mm. I'll call.",
+"dur": 1.32,
+"gen": 2
+},
+"smokey_call_02": {
+"file": "assets/voice/smokey_call_02.mp3",
+"char": "smokey",
+"cat": "call",
+"text": "Sure, I'll sit with it.",
+"dur": 1.584,
+"gen": 2
+},
+"smokey_call_03": {
+"file": "assets/voice/smokey_call_03.mp3",
+"char": "smokey",
+"cat": "call",
+"text": "Call. Low and slow.",
+"dur": 1.848,
+"gen": 2
+},
+"smokey_fold_01": {
+"file": "assets/voice/smokey_fold_01.mp3",
+"char": "smokey",
+"cat": "fold",
+"text": "Too hot for me.",
+"dur": 1.488,
+"gen": 2
+},
+"smokey_fold_02": {
+"file": "assets/voice/smokey_fold_02.mp3",
+"char": "smokey",
+"cat": "fold",
+"text": "Pull it off the grill. I'm out.",
+"dur": 2.184,
+"gen": 2
+},
+"smokey_fold_03": {
+"file": "assets/voice/smokey_fold_03.mp3",
+"char": "smokey",
+"cat": "fold",
+"text": "Fold. Smokey knows when.",
+"dur": 2.136,
+"gen": 2
+},
+"smokey_win_01": {
+"file": "assets/voice/smokey_win_01.mp3",
+"char": "smokey",
+"cat": "win",
+"text": "Fall off the bone.",
+"dur": 1.44,
+"gen": 2
+},
+"smokey_win_02": {
+"file": "assets/voice/smokey_win_02.mp3",
+"char": "smokey",
+"cat": "win",
+"text": "That's done. Pass the plate.",
+"dur": 1.968,
+"gen": 2
+},
+"smokey_win_03": {
+"file": "assets/voice/smokey_win_03.mp3",
+"char": "smokey",
+"cat": "win",
+"text": "Smokey eats tonight.",
+"dur": 1.632,
+"gen": 2
+},
+"smokey_lose_01": {
+"file": "assets/voice/smokey_lose_01.mp3",
+"char": "smokey",
+"cat": "lose",
+"text": "Burnt. Damn.",
+"dur": 1.2,
+"gen": 2
+},
+"smokey_lose_02": {
+"file": "assets/voice/smokey_lose_02.mp3",
+"char": "smokey",
+"cat": "lose",
+"text": "Undercooked. Run it back.",
+"dur": 1.848,
+"gen": 2
+},
+"smokey_lose_03": {
+"file": "assets/voice/smokey_lose_03.mp3",
+"char": "smokey",
+"cat": "lose",
+"text": "Hmph. Fire went out.",
+"dur": 2.592,
+"gen": 2
+},
+"smokey_broke_01": {
+"file": "assets/voice/smokey_broke_01.mp3",
+"char": "smokey",
+"cat": "broke",
+"text": "Kitchen's closed. I'm out.",
+"dur": 1.944,
+"gen": 2
+},
+"smokey_broke_02": {
+"file": "assets/voice/smokey_broke_02.mp3",
+"char": "smokey",
+"cat": "broke",
+"text": "Tapped. Back to the pit.",
+"dur": 1.608,
+"gen": 2
+},
+"smokey_fiveoh_01": {
+"file": "assets/voice/smokey_fiveoh_01.mp3",
+"char": "smokey",
+"cat": "fiveoh",
+"text": "Cops! Kill the fire!",
+"dur": 1.8,
+"gen": 2
+},
+"smokey_fiveoh_02": {
+"file": "assets/voice/smokey_fiveoh_02.mp3",
+"char": "smokey",
+"cat": "fiveoh",
+"text": "Lights coming. I'm gone.",
+"dur": 1.824,
+"gen": 2
+},
+"smokey_burned_01": {
+"file": "assets/voice/smokey_burned_01.mp3",
+"char": "smokey",
+"cat": "burned",
+"text": "Mm. That's some low-and-slow disrespect right there.",
+"dur": 3.192,
+"gen": 2,
+"to": "you"
+},
+"smokey_burned_02": {
+"file": "assets/voice/smokey_burned_02.mp3",
+"char": "smokey",
+"cat": "burned",
+"text": "You got a mouth on you, young man. Keep it on simmer.",
+"dur": 3.648,
+"gen": 2,
+"to": "you"
+},
+"smokey_scuffle_01": {
+"file": "assets/voice/smokey_scuffle_01.mp3",
+"char": "smokey",
+"cat": "scuffle",
+"text": "Hey now. Hey now. Not over the dice.",
+"dur": 2.688,
+"gen": 2
+},
+"smokey_scuffle_02": {
+"file": "assets/voice/smokey_scuffle_02.mp3",
+"char": "smokey",
+"cat": "scuffle",
+"text": "Boy, I will sit on you.",
+"dur": 1.704,
+"gen": 2,
+"to": "you"
+},
+"smokey_sidebet_01": {
+"file": "assets/voice/smokey_sidebet_01.mp3",
+"char": "smokey",
+"cat": "sidebet",
+"text": "Twenty-five on Tray rolling garbage. Easy money.",
+"dur": 3.864,
+"gen": 2,
+"to": "you"
+},
+"tray_talk_01": {
+"file": "assets/voice/tray_talk_01.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Let's go, let's go, let's go! Shake something!",
+"dur": 1.896,
+"gen": 2
+},
+"tray_talk_02": {
+"file": "assets/voice/tray_talk_02.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Big Mo, you so big you blocking my light, man.",
+"dur": 2.28,
+"gen": 2,
+"to": "bigmo"
+},
+"tray_talk_03": {
+"file": "assets/voice/tray_talk_03.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Y'all ain't ready. I'm hot tonight. Feel my hand. Hot.",
+"dur": 2.496,
+"gen": 2
+},
+"tray_talk_04": {
+"file": "assets/voice/tray_talk_04.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Kat, I'm a take your money and your gum.",
+"dur": 1.68,
+"gen": 2,
+"to": "kat"
+},
+"tray_talk_05": {
+"file": "assets/voice/tray_talk_05.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Ain't nobody fast as me. Nobody!",
+"dur": 1.776,
+"gen": 2
+},
+"tray_talk_06": {
+"file": "assets/voice/tray_talk_06.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Smokey, take them shades off, it's midnight, man!",
+"dur": 2.352,
+"gen": 2,
+"to": "smokey"
+},
+"tray_talk_07": {
+"file": "assets/voice/tray_talk_07.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Throw it, throw it, I'm getting old over here!",
+"dur": 1.968,
+"gen": 2,
+"to": "you"
+},
+"tray_talk_08": {
+"file": "assets/voice/tray_talk_08.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Youngest at this table, richest by sunrise.",
+"dur": 2.304,
+"gen": 2
+},
+"tray_talk_09": {
+"file": "assets/voice/tray_talk_09.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Rook, you ain't scary. You just loud. Like me.",
+"dur": 2.016,
+"gen": 2,
+"to": "rook"
+},
+"tray_talk_10": {
+"file": "assets/voice/tray_talk_10.mp3",
+"char": "tray",
+"cat": "talk",
+"text": "Grill's shining, dice is shining. It's my night!",
+"dur": 2.016,
+"gen": 2
+},
+"tray_raise_01": {
+"file": "assets/voice/tray_raise_01.mp3",
+"char": "tray",
+"cat": "raise",
+"text": "Raise! Raise! Keep up!",
+"dur": 1.152,
+"gen": 2
+},
+"tray_raise_02": {
+"file": "assets/voice/tray_raise_02.mp3",
+"char": "tray",
+"cat": "raise",
+"text": "Put it on! Put it all on!",
+"dur": 1.224,
+"gen": 2
+},
+"tray_raise_03": {
+"file": "assets/voice/tray_raise_03.mp3",
+"char": "tray",
+"cat": "raise",
+"text": "Bump it, scared money!",
+"dur": 1.104,
+"gen": 2
+},
+"tray_call_01": {
+"file": "assets/voice/tray_call_01.mp3",
+"char": "tray",
+"cat": "call",
+"text": "I'm in, I'm in!",
+"dur": 0.864,
+"gen": 2
+},
+"tray_call_02": {
+"file": "assets/voice/tray_call_02.mp3",
+"char": "tray",
+"cat": "call",
+"text": "Call! Easy!",
+"dur": 0.84,
+"gen": 2
+},
+"tray_call_03": {
+"file": "assets/voice/tray_call_03.mp3",
+"char": "tray",
+"cat": "call",
+"text": "Yeah, call. Let's go!",
+"dur": 1.128,
+"gen": 2
+},
+"tray_fold_01": {
+"file": "assets/voice/tray_fold_01.mp3",
+"char": "tray",
+"cat": "fold",
+"text": "Aight, aight, this one's trash.",
+"dur": 1.44,
+"gen": 2
+},
+"tray_fold_02": {
+"file": "assets/voice/tray_fold_02.mp3",
+"char": "tray",
+"cat": "fold",
+"text": "Fold. But next one's mine!",
+"dur": 1.392,
+"gen": 2
+},
+"tray_fold_03": {
+"file": "assets/voice/tray_fold_03.mp3",
+"char": "tray",
+"cat": "fold",
+"text": "I'm out. Don't look at me.",
+"dur": 1.152,
+"gen": 2
+},
+"tray_win_01": {
+"file": "assets/voice/tray_win_01.mp3",
+"char": "tray",
+"cat": "win",
+"text": "What I tell y'all! What I tell y'all!",
+"dur": 1.608,
+"gen": 2
+},
+"tray_win_02": {
+"file": "assets/voice/tray_win_02.mp3",
+"char": "tray",
+"cat": "win",
+"text": "Hot hand! Hot hand!",
+"dur": 1.056,
+"gen": 2
+},
+"tray_win_03": {
+"file": "assets/voice/tray_win_03.mp3",
+"char": "tray",
+"cat": "win",
+"text": "Pay me, pay me, pay me!",
+"dur": 1.2,
+"gen": 2
+},
+"tray_lose_01": {
+"file": "assets/voice/tray_lose_01.mp3",
+"char": "tray",
+"cat": "lose",
+"text": "Nah! That's a re-roll, man!",
+"dur": 1.224,
+"gen": 2
+},
+"tray_lose_02": {
+"file": "assets/voice/tray_lose_02.mp3",
+"char": "tray",
+"cat": "lose",
+"text": "Come on! That ain't fair!",
+"dur": 1.128,
+"gen": 2
+},
+"tray_lose_03": {
+"file": "assets/voice/tray_lose_03.mp3",
+"char": "tray",
+"cat": "lose",
+"text": "Them dice hate me, I swear.",
+"dur": 1.32,
+"gen": 2
+},
+"tray_broke_01": {
+"file": "assets/voice/tray_broke_01.mp3",
+"char": "tray",
+"cat": "broke",
+"text": "I'm broke? I'm broke. Damn.",
+"dur": 1.32,
+"gen": 2
+},
+"tray_broke_02": {
+"file": "assets/voice/tray_broke_02.mp3",
+"char": "tray",
+"cat": "broke",
+"text": "Tapped out. Somebody spot me? No? Cold.",
+"dur": 2.016,
+"gen": 2
+},
+"tray_fiveoh_01": {
+"file": "assets/voice/tray_fiveoh_01.mp3",
+"char": "tray",
+"cat": "fiveoh",
+"text": "Five-oh! I'm faster than all y'all!",
+"dur": 1.584,
+"gen": 2
+},
+"tray_fiveoh_02": {
+"file": "assets/voice/tray_fiveoh_02.mp3",
+"char": "tray",
+"cat": "fiveoh",
+"text": "Cops! Run!",
+"dur": 0.864,
+"gen": 2
+},
+"tray_burned_01": {
+"file": "assets/voice/tray_burned_01.mp3",
+"char": "tray",
+"cat": "burned",
+"text": "What? WHAT? Say it louder!",
+"dur": 1.248,
+"gen": 2,
+"to": "you"
+},
+"tray_burned_02": {
+"file": "assets/voice/tray_burned_02.mp3",
+"char": "tray",
+"cat": "burned",
+"text": "Nah, nah, you don't talk to me like that!",
+"dur": 1.584,
+"gen": 2,
+"to": "you"
+},
+"tray_scuffle_01": {
+"file": "assets/voice/tray_scuffle_01.mp3",
+"char": "tray",
+"cat": "scuffle",
+"text": "Hold me back! Somebody hold me back!",
+"dur": 1.608,
+"gen": 2
+},
+"tray_scuffle_02": {
+"file": "assets/voice/tray_scuffle_02.mp3",
+"char": "tray",
+"cat": "scuffle",
+"text": "Run it! Run it right now!",
+"dur": 1.248,
+"gen": 2,
+"to": "you"
+},
+"tray_sidebet_01": {
+"file": "assets/voice/tray_sidebet_01.mp3",
+"char": "tray",
+"cat": "sidebet",
+"text": "Fifty I head crack this time. Bet!",
+"dur": 1.728,
+"gen": 2,
+"to": "you"
+},
+"bigmo_talk_01": {
+"file": "assets/voice/bigmo_talk_01.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "Roll.",
+"dur": 0.672,
+"gen": 2
+},
+"bigmo_talk_02": {
+"file": "assets/voice/bigmo_talk_02.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "I bench more than this pot.",
+"dur": 1.728,
+"gen": 2
+},
+"bigmo_talk_03": {
+"file": "assets/voice/bigmo_talk_03.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "Tray. Quiet.",
+"dur": 1.104,
+"gen": 2,
+"to": "tray"
+},
+"bigmo_talk_04": {
+"file": "assets/voice/bigmo_talk_04.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "I don't need luck. I need you to pay.",
+"dur": 2.136,
+"gen": 2,
+"to": "you"
+},
+"bigmo_talk_05": {
+"file": "assets/voice/bigmo_talk_05.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "Ox. Big man. You and me, later.",
+"dur": 2.088,
+"gen": 2,
+"to": "ox"
+},
+"bigmo_talk_06": {
+"file": "assets/voice/bigmo_talk_06.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "Keep looking at me like that.",
+"dur": 1.608,
+"gen": 2
+},
+"bigmo_talk_07": {
+"file": "assets/voice/bigmo_talk_07.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "Shake 'em. Don't drop 'em.",
+"dur": 1.56,
+"gen": 2
+},
+"bigmo_talk_08": {
+"file": "assets/voice/bigmo_talk_08.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "Rico. Button your shirt.",
+"dur": 1.584,
+"gen": 2,
+"to": "rico"
+},
+"bigmo_talk_09": {
+"file": "assets/voice/bigmo_talk_09.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "I got time. I got nothing but time.",
+"dur": 2.304,
+"gen": 2
+},
+"bigmo_talk_10": {
+"file": "assets/voice/bigmo_talk_10.mp3",
+"char": "bigmo",
+"cat": "talk",
+"text": "You're sweating. I can hear it.",
+"dur": 1.632,
+"gen": 2,
+"to": "you"
+},
+"bigmo_raise_01": {
+"file": "assets/voice/bigmo_raise_01.mp3",
+"char": "bigmo",
+"cat": "raise",
+"text": "Raise.",
+"dur": 0.672,
+"gen": 2
+},
+"bigmo_raise_02": {
+"file": "assets/voice/bigmo_raise_02.mp3",
+"char": "bigmo",
+"cat": "raise",
+"text": "More.",
+"dur": 0.672,
+"gen": 2
+},
+"bigmo_raise_03": {
+"file": "assets/voice/bigmo_raise_03.mp3",
+"char": "bigmo",
+"cat": "raise",
+"text": "Heavier.",
+"dur": 0.744,
+"gen": 2
+},
+"bigmo_call_01": {
+"file": "assets/voice/bigmo_call_01.mp3",
+"char": "bigmo",
+"cat": "call",
+"text": "Call.",
+"dur": 0.624,
+"gen": 2
+},
+"bigmo_call_02": {
+"file": "assets/voice/bigmo_call_02.mp3",
+"char": "bigmo",
+"cat": "call",
+"text": "I'm in.",
+"dur": 0.72,
+"gen": 2
+},
+"bigmo_call_03": {
+"file": "assets/voice/bigmo_call_03.mp3",
+"char": "bigmo",
+"cat": "call",
+"text": "Fine.",
+"dur": 0.648,
+"gen": 2
+},
+"bigmo_fold_01": {
+"file": "assets/voice/bigmo_fold_01.mp3",
+"char": "bigmo",
+"cat": "fold",
+"text": "No.",
+"dur": 0.648,
+"gen": 2
+},
+"bigmo_fold_02": {
+"file": "assets/voice/bigmo_fold_02.mp3",
+"char": "bigmo",
+"cat": "fold",
+"text": "Fold.",
+"dur": 0.72,
+"gen": 2
+},
+"bigmo_fold_03": {
+"file": "assets/voice/bigmo_fold_03.mp3",
+"char": "bigmo",
+"cat": "fold",
+"text": "Next.",
+"dur": 0.792,
+"gen": 2
+},
+"bigmo_win_01": {
+"file": "assets/voice/bigmo_win_01.mp3",
+"char": "bigmo",
+"cat": "win",
+"text": "Mine.",
+"dur": 0.672,
+"gen": 2
+},
+"bigmo_win_02": {
+"file": "assets/voice/bigmo_win_02.mp3",
+"char": "bigmo",
+"cat": "win",
+"text": "Good.",
+"dur": 0.648,
+"gen": 2
+},
+"bigmo_win_03": {
+"file": "assets/voice/bigmo_win_03.mp3",
+"char": "bigmo",
+"cat": "win",
+"text": "Pay.",
+"dur": 0.624,
+"gen": 2
+},
+"bigmo_lose_01": {
+"file": "assets/voice/bigmo_lose_01.mp3",
+"char": "bigmo",
+"cat": "lose",
+"text": "Hm.",
+"dur": 0.6,
+"gen": 2
+},
+"bigmo_lose_02": {
+"file": "assets/voice/bigmo_lose_02.mp3",
+"char": "bigmo",
+"cat": "lose",
+"text": "Again.",
+"dur": 0.744,
+"gen": 2
+},
+"bigmo_lose_03": {
+"file": "assets/voice/bigmo_lose_03.mp3",
+"char": "bigmo",
+"cat": "lose",
+"text": "Don't smile at me.",
+"dur": 1.416,
+"gen": 2
+},
+"bigmo_broke_01": {
+"file": "assets/voice/bigmo_broke_01.mp3",
+"char": "bigmo",
+"cat": "broke",
+"text": "Done.",
+"dur": 0.648,
+"gen": 2
+},
+"bigmo_broke_02": {
+"file": "assets/voice/bigmo_broke_02.mp3",
+"char": "bigmo",
+"cat": "broke",
+"text": "Tapped. I'll be outside.",
+"dur": 1.488,
+"gen": 2
+},
+"bigmo_fiveoh_01": {
+"file": "assets/voice/bigmo_fiveoh_01.mp3",
+"char": "bigmo",
+"cat": "fiveoh",
+"text": "Cops.",
+"dur": 0.672,
+"gen": 2
+},
+"bigmo_fiveoh_02": {
+"file": "assets/voice/bigmo_fiveoh_02.mp3",
+"char": "bigmo",
+"cat": "fiveoh",
+"text": "Move.",
+"dur": 0.624,
+"gen": 2
+},
+"bigmo_burned_01": {
+"file": "assets/voice/bigmo_burned_01.mp3",
+"char": "bigmo",
+"cat": "burned",
+"text": "Hm.",
+"dur": 0.6,
+"gen": 2,
+"to": "you"
+},
+"bigmo_burned_02": {
+"file": "assets/voice/bigmo_burned_02.mp3",
+"char": "bigmo",
+"cat": "burned",
+"text": "Careful.",
+"dur": 0.768,
+"gen": 2,
+"to": "you"
+},
+"bigmo_scuffle_01": {
+"file": "assets/voice/bigmo_scuffle_01.mp3",
+"char": "bigmo",
+"cat": "scuffle",
+"text": "Up.",
+"dur": 0.624,
+"gen": 2,
+"to": "you"
+},
+"bigmo_scuffle_02": {
+"file": "assets/voice/bigmo_scuffle_02.mp3",
+"char": "bigmo",
+"cat": "scuffle",
+"text": "Move.",
+"dur": 0.648,
+"gen": 2
+},
+"bigmo_sidebet_01": {
+"file": "assets/voice/bigmo_sidebet_01.mp3",
+"char": "bigmo",
+"cat": "sidebet",
+"text": "Fifty. Me.",
+"dur": 1.104,
+"gen": 2,
+"to": "you"
+},
+"chuy_talk_01": {
+"file": "assets/voice/chuy_talk_01.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "Easy, everybody. Dice don't care how loud you are.",
+"dur": 3.264,
+"gen": 2
+},
+"chuy_talk_02": {
+"file": "assets/voice/chuy_talk_02.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "Smokey, I'll still trade you a hydraulic pump for a rack of ribs.",
+"dur": 4.128,
+"gen": 2,
+"to": "smokey"
+},
+"chuy_talk_03": {
+"file": "assets/voice/chuy_talk_03.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "I build cars slow and right. Same way I take your money.",
+"dur": 3.768,
+"gen": 2
+},
+"chuy_talk_04": {
+"file": "assets/voice/chuy_talk_04.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "Tray, breathe, man. You're gonna pass out.",
+"dur": 2.808,
+"gen": 2,
+"to": "tray"
+},
+"chuy_talk_05": {
+"file": "assets/voice/chuy_talk_05.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "Calm hands. Clean throw. That's all it is.",
+"dur": 3.048,
+"gen": 2
+},
+"chuy_talk_06": {
+"file": "assets/voice/chuy_talk_06.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "My '64's parked right there. Don't lean on it.",
+"dur": 3.336,
+"gen": 2
+},
+"chuy_talk_07": {
+"file": "assets/voice/chuy_talk_07.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "Rook, take it easy. Nobody's impressed.",
+"dur": 2.808,
+"gen": 2,
+"to": "rook"
+},
+"chuy_talk_08": {
+"file": "assets/voice/chuy_talk_08.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "Low and slow, homie. Low and slow.",
+"dur": 2.64,
+"gen": 2
+},
+"chuy_talk_09": {
+"file": "assets/voice/chuy_talk_09.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "Pot's getting fat. Somebody's going home hungry.",
+"dur": 3.24,
+"gen": 2
+},
+"chuy_talk_10": {
+"file": "assets/voice/chuy_talk_10.mp3",
+"char": "chuy",
+"cat": "talk",
+"text": "I'm not here to fight. I'm here to win.",
+"dur": 2.424,
+"gen": 2
+},
+"chuy_raise_01": {
+"file": "assets/voice/chuy_raise_01.mp3",
+"char": "chuy",
+"cat": "raise",
+"text": "Let's raise it, real easy.",
+"dur": 1.8,
+"gen": 2
+},
+"chuy_raise_02": {
+"file": "assets/voice/chuy_raise_02.mp3",
+"char": "chuy",
+"cat": "raise",
+"text": "Raise. Nice and slow.",
+"dur": 1.8,
+"gen": 2
+},
+"chuy_raise_03": {
+"file": "assets/voice/chuy_raise_03.mp3",
+"char": "chuy",
+"cat": "raise",
+"text": "Little more.",
+"dur": 1.008,
+"gen": 2
+},
+"chuy_call_01": {
+"file": "assets/voice/chuy_call_01.mp3",
+"char": "chuy",
+"cat": "call",
+"text": "I'll call.",
+"dur": 1.08,
+"gen": 2
+},
+"chuy_call_02": {
+"file": "assets/voice/chuy_call_02.mp3",
+"char": "chuy",
+"cat": "call",
+"text": "Call. Smooth.",
+"dur": 1.32,
+"gen": 2
+},
+"chuy_call_03": {
+"file": "assets/voice/chuy_call_03.mp3",
+"char": "chuy",
+"cat": "call",
+"text": "Sure, I'm in.",
+"dur": 1.176,
+"gen": 2
+},
+"chuy_fold_01": {
+"file": "assets/voice/chuy_fold_01.mp3",
+"char": "chuy",
+"cat": "fold",
+"text": "Not this one.",
+"dur": 1.224,
+"gen": 2
+},
+"chuy_fold_02": {
+"file": "assets/voice/chuy_fold_02.mp3",
+"char": "chuy",
+"cat": "fold",
+"text": "I'll fold. No shame in it.",
+"dur": 1.92,
+"gen": 2
+},
+"chuy_fold_03": {
+"file": "assets/voice/chuy_fold_03.mp3",
+"char": "chuy",
+"cat": "fold",
+"text": "Pass. Next one.",
+"dur": 1.44,
+"gen": 2
+},
+"chuy_win_01": {
+"file": "assets/voice/chuy_win_01.mp3",
+"char": "chuy",
+"cat": "win",
+"text": "Clean. Like a fresh coat of paint.",
+"dur": 2.232,
+"gen": 2
+},
+"chuy_win_02": {
+"file": "assets/voice/chuy_win_02.mp3",
+"char": "chuy",
+"cat": "win",
+"text": "Thank you, everybody. Drive safe.",
+"dur": 2.256,
+"gen": 2
+},
+"chuy_win_03": {
+"file": "assets/voice/chuy_win_03.mp3",
+"char": "chuy",
+"cat": "win",
+"text": "That's how you do it. Smooth.",
+"dur": 2.064,
+"gen": 2
+},
+"chuy_lose_01": {
+"file": "assets/voice/chuy_lose_01.mp3",
+"char": "chuy",
+"cat": "lose",
+"text": "Eh. It's only money.",
+"dur": 1.464,
+"gen": 2
+},
+"chuy_lose_02": {
+"file": "assets/voice/chuy_lose_02.mp3",
+"char": "chuy",
+"cat": "lose",
+"text": "Okay. Okay. Next.",
+"dur": 1.752,
+"gen": 2
+},
+"chuy_lose_03": {
+"file": "assets/voice/chuy_lose_03.mp3",
+"char": "chuy",
+"cat": "lose",
+"text": "That one stung.",
+"dur": 1.32,
+"gen": 2
+},
+"chuy_broke_01": {
+"file": "assets/voice/chuy_broke_01.mp3",
+"char": "chuy",
+"cat": "broke",
+"text": "I'm tapped. Gotta sell a rim.",
+"dur": 2.016,
+"gen": 2
+},
+"chuy_broke_02": {
+"file": "assets/voice/chuy_broke_02.mp3",
+"char": "chuy",
+"cat": "broke",
+"text": "That's it for me. Drive safe.",
+"dur": 1.968,
+"gen": 2
+},
+"chuy_fiveoh_01": {
+"file": "assets/voice/chuy_fiveoh_01.mp3",
+"char": "chuy",
+"cat": "fiveoh",
+"text": "Cops! Don't run, walk fast.",
+"dur": 2.04,
+"gen": 2
+},
+"chuy_fiveoh_02": {
+"file": "assets/voice/chuy_fiveoh_02.mp3",
+"char": "chuy",
+"cat": "fiveoh",
+"text": "Five-oh. Everybody split.",
+"dur": 1.776,
+"gen": 2
+},
+"chuy_burned_01": {
+"file": "assets/voice/chuy_burned_01.mp3",
+"char": "chuy",
+"cat": "burned",
+"text": "Okay. Okay, homie. That one I felt.",
+"dur": 2.736,
+"gen": 2,
+"to": "you"
+},
+"chuy_burned_02": {
+"file": "assets/voice/chuy_burned_02.mp3",
+"char": "chuy",
+"cat": "burned",
+"text": "Tranquilo. You don't want to talk your way out of here.",
+"dur": 2.928,
+"gen": 2,
+"to": "you"
+},
+"chuy_scuffle_01": {
+"file": "assets/voice/chuy_scuffle_01.mp3",
+"char": "chuy",
+"cat": "scuffle",
+"text": "Hey, hey! Separate! It's just money!",
+"dur": 2.328,
+"gen": 2
+},
+"chuy_scuffle_02": {
+"file": "assets/voice/chuy_scuffle_02.mp3",
+"char": "chuy",
+"cat": "scuffle",
+"text": "Calm down, carnal. Nobody's doing this tonight.",
+"dur": 3.408,
+"gen": 2,
+"to": "you"
+},
+"chuy_sidebet_01": {
+"file": "assets/voice/chuy_sidebet_01.mp3",
+"char": "chuy",
+"cat": "sidebet",
+"text": "Twenty-five on Smokey. He's due.",
+"dur": 2.712,
+"gen": 2,
+"to": "you"
+},
+"ree_talk_01": {
+"file": "assets/voice/ree_talk_01.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Baby, I've seen better shakes at a bus stop.",
+"dur": 2.616,
+"gen": 2,
+"to": "you"
+},
+"ree_talk_02": {
+"file": "assets/voice/ree_talk_02.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Rico, you still owe me from '91. I keep books.",
+"dur": 3.552,
+"gen": 2,
+"to": "rico"
+},
+"ree_talk_03": {
+"file": "assets/voice/ree_talk_03.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Don't call me sweetheart. Call me when you can pay.",
+"dur": 3.096,
+"gen": 2
+},
+"ree_talk_04": {
+"file": "assets/voice/ree_talk_04.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Kat, you remind me of me. That's a warning.",
+"dur": 2.688,
+"gen": 2,
+"to": "kat"
+},
+"ree_talk_05": {
+"file": "assets/voice/ree_talk_05.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Y'all play like men who never got told no.",
+"dur": 2.52,
+"gen": 2
+},
+"ree_talk_06": {
+"file": "assets/voice/ree_talk_06.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Mm. I'll wait. I'm used to waiting on men.",
+"dur": 2.4,
+"gen": 2
+},
+"ree_talk_07": {
+"file": "assets/voice/ree_talk_07.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Tray, close your mouth. That grill's blinding me.",
+"dur": 3.024,
+"gen": 2,
+"to": "tray"
+},
+"ree_talk_08": {
+"file": "assets/voice/ree_talk_08.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "My earrings cost more than your car. Roll.",
+"dur": 3.0,
+"gen": 2
+},
+"ree_talk_09": {
+"file": "assets/voice/ree_talk_09.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Every man at this table bluffs the same way. Badly.",
+"dur": 3.744,
+"gen": 2
+},
+"ree_talk_10": {
+"file": "assets/voice/ree_talk_10.mp3",
+"char": "ree",
+"cat": "talk",
+"text": "Pretty dice. Ugly hands.",
+"dur": 1.776,
+"gen": 2
+},
+"ree_raise_01": {
+"file": "assets/voice/ree_raise_01.mp3",
+"char": "ree",
+"cat": "raise",
+"text": "Raise. Keep up, boys.",
+"dur": 1.416,
+"gen": 2
+},
+"ree_raise_02": {
+"file": "assets/voice/ree_raise_02.mp3",
+"char": "ree",
+"cat": "raise",
+"text": "Let's see who's real.",
+"dur": 1.296,
+"gen": 2
+},
+"ree_raise_03": {
+"file": "assets/voice/ree_raise_03.mp3",
+"char": "ree",
+"cat": "raise",
+"text": "Up it. I'm bored.",
+"dur": 1.176,
+"gen": 2
+},
+"ree_call_01": {
+"file": "assets/voice/ree_call_01.mp3",
+"char": "ree",
+"cat": "call",
+"text": "I'll see it.",
+"dur": 0.936,
+"gen": 2
+},
+"ree_call_02": {
+"file": "assets/voice/ree_call_02.mp3",
+"char": "ree",
+"cat": "call",
+"text": "Call, honey.",
+"dur": 0.96,
+"gen": 2
+},
+"ree_call_03": {
+"file": "assets/voice/ree_call_03.mp3",
+"char": "ree",
+"cat": "call",
+"text": "Fine. Show me.",
+"dur": 0.984,
+"gen": 2
+},
+"ree_fold_01": {
+"file": "assets/voice/ree_fold_01.mp3",
+"char": "ree",
+"cat": "fold",
+"text": "Not worth chipping a nail.",
+"dur": 1.536,
+"gen": 2
+},
+"ree_fold_02": {
+"file": "assets/voice/ree_fold_02.mp3",
+"char": "ree",
+"cat": "fold",
+"text": "Fold. I'll get it back.",
+"dur": 1.392,
+"gen": 2
+},
+"ree_fold_03": {
+"file": "assets/voice/ree_fold_03.mp3",
+"char": "ree",
+"cat": "fold",
+"text": "Pass. Don't get excited.",
+"dur": 1.488,
+"gen": 2
+},
+"ree_win_01": {
+"file": "assets/voice/ree_win_01.mp3",
+"char": "ree",
+"cat": "win",
+"text": "Thank you, gentlemen.",
+"dur": 1.272,
+"gen": 2
+},
+"ree_win_02": {
+"file": "assets/voice/ree_win_02.mp3",
+"char": "ree",
+"cat": "win",
+"text": "Ladies first. Always.",
+"dur": 1.704,
+"gen": 2
+},
+"ree_win_03": {
+"file": "assets/voice/ree_win_03.mp3",
+"char": "ree",
+"cat": "win",
+"text": "Mm-hm. Put it right here.",
+"dur": 1.296,
+"gen": 2
+},
+"ree_lose_01": {
+"file": "assets/voice/ree_lose_01.mp3",
+"char": "ree",
+"cat": "lose",
+"text": "Cute. Enjoy it.",
+"dur": 1.32,
+"gen": 2
+},
+"ree_lose_02": {
+"file": "assets/voice/ree_lose_02.mp3",
+"char": "ree",
+"cat": "lose",
+"text": "That's the last thing you'll ever take from me.",
+"dur": 2.304,
+"gen": 2
+},
+"ree_lose_03": {
+"file": "assets/voice/ree_lose_03.mp3",
+"char": "ree",
+"cat": "lose",
+"text": "Oh, you think you did something.",
+"dur": 1.68,
+"gen": 2
+},
+"ree_broke_01": {
+"file": "assets/voice/ree_broke_01.mp3",
+"char": "ree",
+"cat": "broke",
+"text": "I'm out. Lady Ree always comes back.",
+"dur": 2.352,
+"gen": 2
+},
+"ree_broke_02": {
+"file": "assets/voice/ree_broke_02.mp3",
+"char": "ree",
+"cat": "broke",
+"text": "Tapped. I'll get it back with interest.",
+"dur": 2.088,
+"gen": 2
+},
+"ree_fiveoh_01": {
+"file": "assets/voice/ree_fiveoh_01.mp3",
+"char": "ree",
+"cat": "fiveoh",
+"text": "Lights! A lady doesn't run. She leaves.",
+"dur": 2.304,
+"gen": 2
+},
+"ree_fiveoh_02": {
+"file": "assets/voice/ree_fiveoh_02.mp3",
+"char": "ree",
+"cat": "fiveoh",
+"text": "Cops. Bye, boys.",
+"dur": 1.296,
+"gen": 2
+},
+"ree_burned_01": {
+"file": "assets/voice/ree_burned_01.mp3",
+"char": "ree",
+"cat": "burned",
+"text": "Baby, I've been insulted by men with real money.",
+"dur": 3.024,
+"gen": 2,
+"to": "you"
+},
+"ree_burned_02": {
+"file": "assets/voice/ree_burned_02.mp3",
+"char": "ree",
+"cat": "burned",
+"text": "That's adorable. Write it down so you remember who said it.",
+"dur": 3.672,
+"gen": 2,
+"to": "you"
+},
+"ree_scuffle_01": {
+"file": "assets/voice/ree_scuffle_01.mp3",
+"char": "ree",
+"cat": "scuffle",
+"text": "Don't you put your hands near me.",
+"dur": 1.68,
+"gen": 2,
+"to": "you"
+},
+"ree_scuffle_02": {
+"file": "assets/voice/ree_scuffle_02.mp3",
+"char": "ree",
+"cat": "scuffle",
+"text": "Somebody get this man away from my table.",
+"dur": 2.472,
+"gen": 2
+},
+"ree_sidebet_01": {
+"file": "assets/voice/ree_sidebet_01.mp3",
+"char": "ree",
+"cat": "sidebet",
+"text": "Hundred on my roll, sugar. Unless your wallet's shy.",
+"dur": 3.456,
+"gen": 2,
+"to": "you"
 }
 }

@@ -11,7 +11,8 @@ const CURB_FRAC = 0.85;
 const GROUND_CZ = ARENA.curbZ - (CURB_FRAC - 0.5) * GROUND; // plane centre z
 const POOL = new THREE.Vector3((0.52 - 0.5) * GROUND, 0, GROUND_CZ + (0.40 - 0.5) * GROUND);
 const SEAT_Z = ARENA.zBack - 0.35;
-const PERSON_H = 3.3;
+const PERSON_H = 5.2;
+const ARC = { cz: -1.7, r: 4.35, maxDeg: 52 };
 
 // Camera presets. 'shoulder' = high over Andre's shoulder (default), 'low' = low and close to the asphalt.
 const CAMS = {
@@ -322,11 +323,11 @@ export class Stage {
     for (const s of this.rivalSprites) { this.scene.remove(s.group); s.mat.dispose(); if (s.tex) s.tex.dispose(); }
     this.rivalSprites = [];
     const n = list.length;
-    const span = Math.min(2.75, 0.9 + n * 0.45);
+    const half = n === 1 ? 0 : Math.min(ARC.maxDeg, 14 + n * 8) * Math.PI / 180;
     list.forEach((r, i) => {
-      const u = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
-      const x = u * span;
-      const z = SEAT_Z + 0.55 * u * u + (i % 2 ? -0.25 : 0);
+      const a = n === 1 ? 0 : -half + (2 * half * i) / (n - 1);
+      const x = Math.sin(a) * ARC.r;
+      const z = ARC.cz - Math.cos(a) * ARC.r - (i % 2 ? 0.25 : 0);
       const group = new THREE.Group();
       group.position.set(x, 0, z);
       const geo = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0);
@@ -365,7 +366,7 @@ export class Stage {
     const lean = Math.min(0.75, Math.max(0, Math.PI / 2 - elev - 0.05));
     for (const s of this.rivalSprites) {
       s.group.rotation.set(-lean, 0, 0);
-      s.group.rotation.y = Math.atan2(p.x - s.x, p.z - s.z) * 0.35;
+      s.group.rotation.y = Math.atan2(p.x - s.x, p.z - s.z) * 0.8;
     }
   }
 
@@ -480,8 +481,8 @@ export class Stage {
     const inv = cam.matrixWorldInverse;
     const A = ARENA;
     const pts = this.camMode === 'low'
-      ? [[-A.xWall + 0.4, 0, -1.5], [A.xWall - 0.4, 0, -1.5], [0, 3.6, A.zBack - 1], [0, A.curbH, A.curbZ + 0.5]]
-      : [[-A.xWall, 0, A.zBack], [A.xWall, 0, A.zBack], [0, 2.9, A.zBack - 1.6], [-A.xWall, A.curbH, A.curbZ + 1.5], [A.xWall, A.curbH, A.curbZ + 1.5]];
+      ? [[-A.xWall + 0.4, 0, -1.5], [A.xWall - 0.4, 0, -1.5], [0, PERSON_H * 0.9, ARC.cz - ARC.r - 0.6], [0, A.curbH, A.curbZ + 0.5]]
+      : [[-A.xWall, 0, A.zBack], [A.xWall, 0, A.zBack], [0, PERSON_H * 0.86, ARC.cz - ARC.r - PERSON_H * 0.5], [-A.xWall, A.curbH, A.curbZ + 1.5], [A.xWall, A.curbH, A.curbZ + 1.5]];
     let tv = 0, th = 0;
     const v = new THREE.Vector3();
     for (const p of pts) {

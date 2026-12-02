@@ -1,0 +1,44 @@
+{
+ "crowd_cheer_1": {
+  "file": "assets/sfx/crowd_cheer_1.mp3",
+  "desc": "small street crowd cheering",
+  "dur": 3.2,
+  "loop": false
+ },
+ "crowd_cheer_2": {
+  "file": "assets/sfx/crowd_cheer_2.mp3",
+  "desc": "small street crowd cheering",
+  "dur": 3.2,
+  "loop": false
+ },
+ "crowd_cheer_3": {
+  "file": "assets/sfx/crowd_cheer_3.mp3",
+  "desc": "small street crowd cheering",
+  "dur": 3.2,
+  "loop": false
+ },
+ "crowd_groan_1": {
+  "file": "assets/sfx/crowd_groan_1.mp3",
+  "desc": "small street crowd groaning",
+  "dur": 3.2,
+  "loop": false
+ },
+ "crowd_groan_2": {
+  "file": "assets/sfx/crowd_groan_2.mp3",
+  "desc": "small street crowd groaning",
+  "dur": 3.2,
+  "loop": false
+ },
+ "crowd_groan_3": {
+  "file": "assets/sfx/crowd_groan_3.mp3",
+  "desc": "small street crowd groaning",
+  "dur": 3.2,
+  "loop": false
+ },
+ "engine_idle_loop": {
+  "file": "assets/sfx/engine_idle_loop.mp3",
+  "desc": "lopey V8 lowrider idle, seamless loop",
+  "dur": 6.0,
+  "loop": true
+ }
+}

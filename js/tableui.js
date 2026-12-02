@@ -100,11 +100,20 @@ export class TableUI {
 
   layoutChips() {
     if (!this.table) return;
+    let i = 0, maxY = 0;
+    const W = window.innerWidth;
     for (const [id, c] of this.chips) {
       const s = this.stage.rivalScreen(id);
       if (!s) continue;
-      c.style.transform = `translate(${Math.round(s.x)}px, ${Math.round(s.y)}px) translate(-50%, 0)`;
-      c._top = s.top; c._x = s.x;
+      const x = Math.max(30, Math.min(W - 30, s.x));
+      const y = s.y + (i++ % 2 ? 18 : -6); // stagger so neighbours don't overlap
+      c.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, 0)`;
+      c._top = s.top; c._x = x;
+      maxY = Math.max(maxY, y + 40);
+    }
+    if (maxY && Math.abs(maxY - (this._bubTop || 0)) > 4) {
+      this._bubTop = maxY;
+      document.documentElement.style.setProperty('--bubble-top', Math.round(maxY + 12) + 'px');
     }
   }
 

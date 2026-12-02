@@ -1,0 +1,128 @@
+{
+ "alley": {
+  "file": "assets/ambience/alley.mp3",
+  "desc": "South Central back alley at night: distant freeway, drips, buzzing light, far dogs, a siren",
+  "dur": 40.0,
+  "loop": true
+ },
+ "backyard": {
+  "file": "assets/ambience/backyard.mp3",
+  "desc": "Carson backyard party: crickets, party walla, BBQ sizzle, muffled music",
+  "dur": 40.0,
+  "loop": true
+ },
+ "barbershop": {
+  "file": "assets/ambience/barbershop.mp3",
+  "desc": "barbershop back room: clippers buzzing, radio, murmuring",
+  "dur": 40.0,
+  "loop": true
+ },
+ "bingohall": {
+  "file": "assets/ambience/bingohall.mp3",
+  "desc": "church basement bingo hall: ceiling fans, chairs, murmuring, caller on the PA",
+  "dur": 40.0,
+  "loop": true
+ },
+ "boxinggym": {
+  "file": "assets/ambience/boxinggym.mp3",
+  "desc": "boxing gym: speed bag, heavy bag, jump rope, bell",
+  "dur": 40.0,
+  "loop": true
+ },
+ "carwash": {
+  "file": "assets/ambience/carwash.mp3",
+  "desc": "car wash bay: spraying water, brushes, drips",
+  "dur": 40.0,
+  "loop": true
+ },
+ "casino": {
+  "file": "assets/ambience/casino.mp3",
+  "desc": "back-room casino: slot jingles, coins, murmuring, chips",
+  "dur": 40.0,
+  "loop": true
+ },
+ "chopshop": {
+  "file": "assets/ambience/chopshop.mp3",
+  "desc": "chop shop bay: air ratchets, clanks, compressor, radio",
+  "dur": 40.0,
+  "loop": true
+ },
+ "clubhouse": {
+  "file": "assets/ambience/clubhouse.mp3",
+  "desc": "desert biker clubhouse: jukebox through the wall, pool balls, bikes revving outside, wind",
+  "dur": 40.0,
+  "loop": true
+ },
+ "dealership": {
+  "file": "assets/ambience/dealership.mp3",
+  "desc": "car dealership lot at night: flag pole rope clanks, pennants flapping, traffic",
+  "dur": 40.0,
+  "loop": true
+ },
+ "docks": {
+  "file": "assets/ambience/docks.mp3",
+  "desc": "Long Beach container yard: water lapping, foghorn, crane clanks and beepers, wind",
+  "dur": 40.0,
+  "loop": true
+ },
+ "hills": {
+  "file": "assets/ambience/hills.mp3",
+  "desc": "Hollywood Hills pool deck: crickets, pool filter trickle, distant city, wind in the trees",
+  "dur": 40.0,
+  "loop": true
+ },
+ "lariver": {
+  "file": "assets/ambience/lariver.mp3",
+  "desc": "LA River concrete channel: trickle of water, wind, freeway roar overhead",
+  "dur": 40.0,
+  "loop": true
+ },
+ "laundromat": {
+  "file": "assets/ambience/laundromat.mp3",
+  "desc": "laundromat back lot: tumbling dryers, fluorescent hum, washing machines",
+  "dur": 40.0,
+  "loop": true
+ },
+ "motel": {
+  "file": "assets/ambience/motel.mp3",
+  "desc": "motel parking lot: ice machine, AC units rattling, cars, TV through the walls",
+  "dur": 40.0,
+  "loop": true
+ },
+ "penthouse": {
+  "file": "assets/ambience/penthouse.mp3",
+  "desc": "penthouse: quiet HVAC, city far below, wind at the glass, ice clinking",
+  "dur": 40.0,
+  "loop": true
+ },
+ "poolhall": {
+  "file": "assets/ambience/poolhall.mp3",
+  "desc": "Koreatown pool hall: pool balls, murmuring, buzzing lights, radio",
+  "dur": 40.0,
+  "loop": true
+ },
+ "precinct": {
+  "file": "assets/ambience/precinct.mp3",
+  "desc": "precinct parking garage/hallway: fluorescent hum, phones, typewriters, radio dispatch",
+  "dur": 40.0,
+  "loop": true
+ },
+ "rooftop": {
+  "file": "assets/ambience/rooftop.mp3",
+  "desc": "downtown rooftop: wind, distant city, a helicopter, far sirens",
+  "dur": 40.0,
+  "loop": true
+ },
+ "tacolot": {
+  "file": "assets/ambience/tacolot.mp3",
+  "desc": "Boyle Heights taco truck lot: griddle sizzle, generator, string-light buzz, street walla",
+  "dur": 40.0,
+  "loop": true
+ },
+ "venice": {
+  "file": "assets/ambience/venice.mp3",
+  "desc": "Venice boardwalk at night: waves, wind, skateboards rolling past, voices",
+  "dur": 40.0,
+  "loop": true
+ }
+}
