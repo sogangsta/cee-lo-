@@ -1,6 +1,6 @@
-// CEE-LO-FI audio: music (mood crossfades + beat clock), per-level ambience, sfx from files with
-// synth fallback, voice lines (ducking, max 2 at once), master volume / mute, unlock on first tap.
-// Every file is optional: missing manifests / files simply fall back (synth sfx, silent music with
+// CEE-LO-FI audio: music (mood crossfades + beat clock), per-level ambience, sfx from custom files
+// (synth stand-ins only with ?synth=1), voice lines (ducking, max 2 at once), master volume / mute, unlock on first tap.
+// Every file is optional: missing manifests / files simply fall back (silent sfx, silent music with
 // a virtual 90 BPM beat clock, captions without voice).
 //
 // Files (all under site/):
@@ -27,7 +27,7 @@ const VIRTUAL_BPM = 90;
 const DUCK_MUSIC = 0.4;   // -8 dB
 const DUCK_AMB = 0.5;
 
-// synth fallbacks by sfx name (opts are passed through)
+// debug-only synth stand-ins by sfx name (?synth=1; opts are passed through)
 const SYNTH = {
   dice_rattle: (o) => synth.rattle(o.intensity ?? 0.5),
   dice_hit_cardboard: (o) => synth.hit('cardboard', o.v ?? 6),
@@ -48,13 +48,16 @@ const SYNTH = {
 };
 
 // engine name -> manifest names (first that exists wins; a function picks by opts).
-// gap: a file of this name plays at most every `gap` ms; in between the synth fills in (dice
-// clatter files are 1-2 s long: one per impact would turn into mush).
+// gap: a file of this name plays at most every `gap` ms (extra calls inside the gap are dropped).
 const ALIAS = {
-  dice_hit_cardboard: { names: (o) => ((o.v ?? 6) > 9 ? ['dice_cardboard_2', 'dice_cardboard_1'] : ['dice_cardboard_1', 'dice_cardboard_2']), gap: 260, vol: 0.85 },
-  dice_hit_concrete: { names: ['dice_concrete'], gap: 260, vol: 0.85 },
-  dice_hit_wall: { names: ['dice_concrete'], gap: 300, vol: 0.6 },
-  dice_rattle: { names: ['dice_shake'], gap: 900, vol: 0.9 },
+  // dice: every physics contact plays its own short custom one-shot (cardboard / concrete / dice-on-dice);
+  // gap only stops identical flams when several contacts land in the same few ms
+  dice_hit_cardboard: { names: ['dice_tap_cardboard', 'dice_cardboard_1'], gap: 22, vol: 0.9 },
+  dice_hit_concrete: { names: ['dice_tap_concrete', 'dice_concrete'], gap: 22, vol: 0.85 },
+  dice_hit_wall: { names: ['dice_tap_concrete', 'dice_concrete'], gap: 30, vol: 0.6 },
+  dice_hit_dice: { names: ['dice_clack'], gap: 22, vol: 0.75 },
+  dice_rattle: { names: ['dice_rattle_short', 'dice_shake'], gap: 60, vol: 0.9 },
+  throw: { names: ['dice_throw', 'bill_whoosh'] },
   broom_swish: { names: ['broom_swipe'] },
   cash_rain: { names: ['money_rain'] },
   chomp: { names: ['chip_crunch'] },
@@ -74,7 +77,20 @@ const ALIAS = {
   icecream: { names: ['ice_cream_truck'] },
   photo: { names: ['camera_flash'] },
   money: { names: ['cash_count'] },
+  beat_tick: { names: ['beat_tick'], vol: 0.7 },
+  pop: { names: ['pop'], gap: 400, vol: 0.6 },
+  // HUD / menu sounds (game/uisfx.js)
+  ui_tap: { names: ['ui_tap'], gap: 40, vol: 0.35 },
+  ui_bubble: { names: ['ui_bubble'], gap: 60, vol: 0.45 },
+  ui_point: { names: ['ui_point'], vol: 0.55 },
+  ui_ching: { names: ['ui_ching', 'cash_count'], gap: 120, vol: 0.6 },
+  ui_fanfare: { names: ['ui_fanfare'], vol: 0.85 },
+  ui_sad: { names: ['ui_sad'], vol: 0.8 },
+  ui_whoosh: { names: ['ui_whoosh', 'bill_whoosh'], gap: 80, vol: 0.45 },
 };
+// Every sound in the game is a custom recorded file. The old WebAudio synth stand-ins only play
+// when the page is opened with ?synth=1 (debugging without the audio files).
+const SYNTH_OK = typeof location !== 'undefined' && /[?&]synth=1\b/.test(location.search);
 
 const normCaption = (s) => String(s || '').replace(/\[[^\]]*\]/g, ' ').replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
   .replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -380,6 +396,7 @@ function createAudio() {
         let vol = (opts.vol ?? 1) * (al.vol ?? 1) * (st.norm.get(u) || 1) * (1 + (Math.random() - 0.5) * 2 * (opts.volJitter ?? 0.1));
         if (name.startsWith('dice_hit')) vol *= 0.35 + 0.65 * Math.min(1, (opts.v ?? 8) / 14);
         if (name === 'dice_rattle') vol *= 0.45 + 0.55 * Math.min(1, opts.intensity ?? 0.6);
+        if (name === 'beat_tick' && opts.accent) vol *= 1.6;
         if (al.crowd || name.startsWith('crowd_')) {
           // crowd sfx scale with the number of partygoers: louder, and a second layer for big crowds
           const n = Math.max(1, opts.n ?? 4);
@@ -394,10 +411,9 @@ function createAudio() {
         how = 'file';
       } else for (const u of f.list) loadSfx(u);
     }
-    if (!how) {
+    if (!how && SYNTH_OK && !f) {
       const fn = SYNTH[name];
-      // a file was just played for this name: the synth only fills in quietly (dice clatter)
-      if (fn) { try { fn(f && !gapOk ? { ...opts, v: Math.min(opts.v ?? 6, 6), intensity: (opts.intensity ?? 0.5) * 0.6 } : opts); } catch (_) {} how = 'synth'; }
+      if (fn) { try { fn(opts); } catch (_) {} how = 'synth'; }
     }
     if (how) { st.plays.push({ name, how, t: now }); if (st.plays.length > 40) st.plays.shift(); }
     return how;
@@ -509,7 +525,7 @@ function createAudio() {
       const a = A(); if (!a || !audioRunning()) return false;
       const def = st.musicById['sting_' + name] || st.musicById[name];
       const buf = def ? await loadBuffer(def.url) : null;
-      if (!buf) { if (name === 'win') synth.blessed(); else synth.jinx(); return false; }
+      if (!buf) return false;
       const s = a.ctx.createBufferSource(); s.buffer = buf; s.connect(a.bus.music);
       const t = a.ctx.currentTime;
       a.bus.musicDuck.gain.setTargetAtTime(0.25, t, 0.05);

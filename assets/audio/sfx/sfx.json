@@ -154,5 +154,102 @@
  "lighter_click": [
   "assets/audio/sfx/lighter_click_1.mp3",
   "assets/audio/sfx/lighter_click_2.mp3"
+ ],
+ "dice_tap_concrete": [
+  "assets/audio/sfx/dice_tap_concrete_1.mp3",
+  "assets/audio/sfx/dice_tap_concrete_2.mp3",
+  "assets/audio/sfx/dice_tap_concrete_3.mp3",
+  "assets/audio/sfx/dice_tap_concrete_4.mp3"
+ ],
+ "dice_clack": [
+  "assets/audio/sfx/dice_clack_1.mp3",
+  "assets/audio/sfx/dice_clack_2.mp3",
+  "assets/audio/sfx/dice_clack_3.mp3",
+  "assets/audio/sfx/dice_clack_4.mp3"
+ ],
+ "dice_tap_cardboard": [
+  "assets/audio/sfx/dice_tap_cardboard_1.mp3",
+  "assets/audio/sfx/dice_tap_cardboard_2.mp3",
+  "assets/audio/sfx/dice_tap_cardboard_3.mp3",
+  "assets/audio/sfx/dice_tap_cardboard_4.mp3",
+  "assets/audio/sfx/dice_tap_cardboard_5.mp3",
+  "assets/audio/sfx/dice_tap_cardboard_6.mp3"
+ ],
+ "dice_rattle_short": [
+  "assets/audio/sfx/dice_rattle_short_1.mp3",
+  "assets/audio/sfx/dice_rattle_short_2.mp3",
+  "assets/audio/sfx/dice_rattle_short_3.mp3",
+  "assets/audio/sfx/dice_rattle_short_4.mp3",
+  "assets/audio/sfx/dice_rattle_short_5.mp3"
+ ],
+ "dice_throw": [
+  "assets/audio/sfx/dice_throw_1.mp3",
+  "assets/audio/sfx/dice_throw_2.mp3",
+  "assets/audio/sfx/dice_throw_3.mp3"
+ ],
+ "pop": [
+  "assets/audio/sfx/pop_1.mp3",
+  "assets/audio/sfx/pop_2.mp3",
+  "assets/audio/sfx/pop_3.mp3"
+ ],
+ "poof": [
+  "assets/audio/sfx/poof_1.mp3",
+  "assets/audio/sfx/poof_2.mp3",
+  "assets/audio/sfx/poof_3.mp3"
+ ],
+ "blow": [
+  "assets/audio/sfx/blow_1.mp3",
+  "assets/audio/sfx/blow_2.mp3",
+  "assets/audio/sfx/blow_3.mp3"
+ ],
+ "beat_tick": [
+  "assets/audio/sfx/beat_tick_1.mp3",
+  "assets/audio/sfx/beat_tick_2.mp3"
+ ],
+ "on_beat": [
+  "assets/audio/sfx/on_beat_1.mp3",
+  "assets/audio/sfx/on_beat_2.mp3",
+  "assets/audio/sfx/on_beat_3.mp3"
+ ],
+ "footstep": [
+  "assets/audio/sfx/footstep_1.mp3",
+  "assets/audio/sfx/footstep_2.mp3",
+  "assets/audio/sfx/footstep_3.mp3"
+ ],
+ "zap": [
+  "assets/audio/sfx/zap_1.mp3",
+  "assets/audio/sfx/zap_2.mp3",
+  "assets/audio/sfx/zap_3.mp3"
+ ],
+ "ui_tap": [
+  "assets/audio/sfx/ui_tap_1.mp3",
+  "assets/audio/sfx/ui_tap_2.mp3",
+  "assets/audio/sfx/ui_tap_3.mp3"
+ ],
+ "ui_bubble": [
+  "assets/audio/sfx/ui_bubble_1.mp3",
+  "assets/audio/sfx/ui_bubble_2.mp3",
+  "assets/audio/sfx/ui_bubble_3.mp3"
+ ],
+ "ui_point": [
+  "assets/audio/sfx/ui_point_1.mp3",
+  "assets/audio/sfx/ui_point_2.mp3"
+ ],
+ "ui_ching": [
+  "assets/audio/sfx/ui_ching_1.mp3",
+  "assets/audio/sfx/ui_ching_2.mp3"
+ ],
+ "ui_fanfare": [
+  "assets/audio/sfx/ui_fanfare_1.mp3",
+  "assets/audio/sfx/ui_fanfare_2.mp3"
+ ],
+ "ui_sad": [
+  "assets/audio/sfx/ui_sad_1.mp3",
+  "assets/audio/sfx/ui_sad_2.mp3"
+ ],
+ "ui_whoosh": [
+  "assets/audio/sfx/ui_whoosh_1.mp3",
+  "assets/audio/sfx/ui_whoosh_2.mp3",
+  "assets/audio/sfx/ui_whoosh_3.mp3"
  ]
 }

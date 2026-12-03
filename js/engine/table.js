@@ -285,7 +285,7 @@ export async function createTable(container, { levelUrl = 'assets/levels/bbq_yar
       this.mat.map = tex; this.mat.needsUpdate = true;
       this.scaleK = POSE_SCALE[pose] || 1;
       this.mesh.visible = this.shadow.visible = true;
-      if (popIt) { this.pop = now(); sfxName('pop'); }
+      if (popIt) { this.pop = now(); if (pose !== 'idle') sfxName('pop', { vol: 0.5 }); } // settling back to idle bounces silently
     }
     update(t, dt) {
       const H = this.def.H * (this.scaleK || 1);
