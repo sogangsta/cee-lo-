@@ -11,12 +11,27 @@ TR={
  "sting_broke":("Short comedic sad trombone wah-wah failure sting",6),
  "sting_456":("Short hype hip hop stinger with air horn and big bass drop, celebration",4),
 }
-model=None; sr=None
+model=None; sr=None; errors=[]; sat=None
 try:
     from stable_audio_3 import StableAudioModel
-    model=StableAudioModel.from_pretrained("small-music"); print("model ok", type(model), flush=True)
-    print([a for a in dir(model) if not a.startswith('_')][:60], flush=True)
-except Exception: traceback.print_exc()
+    try: model=StableAudioModel.from_pretrained("small-music")
+    except Exception: model=StableAudioModel.from_pretrained("stabilityai/stable-audio-3-small-music")
+    print("model ok", type(model), flush=True)
+except Exception as e:
+    errors.append("sa3: "+traceback.format_exc()[-1500:]); traceback.print_exc()
+if model is None:
+    try:
+        from stable_audio_tools import get_pretrained_model
+        from stable_audio_tools.inference.generation import generate_diffusion_cond_inpaint
+        from einops import rearrange
+        m2,cfg=get_pretrained_model("stabilityai/stable-audio-3-small-music"); m2=m2.to("cuda").half(); sr=cfg["sample_rate"]
+        class W:
+            def generate(self,prompt,duration):
+                o=generate_diffusion_cond_inpaint(m2,steps=8,cfg_scale=1.0,conditioning=[{"prompt":prompt,"seconds_total":duration}],sample_size=cfg["sample_size"],sampler_type="pingpong",device="cuda")
+                o=rearrange(o,"b d n -> d (b n)").float().cpu().numpy(); return o[:, :int(duration*sr)]
+        model=W(); print("tools model ok",flush=True)
+    except Exception as e:
+        errors.append("tools: "+traceback.format_exc()[-1500:]); traceback.print_exc()
 meta=[]
 for name,(p,d) in TR.items():
     try:
@@ -37,6 +52,6 @@ for name,(p,d) in TR.items():
             info.update({"bpm":round(tempo,2),"beat_offset_s":round(st,4),"loop_start_s":round(st,4),"loop_end_s":round(st+bars*4*spb,4)})
         fn=f"{name}.wav"; sf.write(f"{OUT}/{fn}",a,sr); info["file"]="music3/"+fn; meta.append(info); print("ok",info,flush=True)
     except Exception: traceback.print_exc()
-json.dump(meta,open(f"{OUT}/meta.json","w"),indent=1)
+json.dump({"tracks":meta,"errors":errors},open(f"{OUT}/meta.json","w"),indent=1)
 HfApi().upload_folder(folder_path=OUT,path_in_repo="music3",repo_id="kylenb/ceelo-fi-audio",repo_type="dataset",commit_message="music sa3")
 print("UPLOADED",len(meta),flush=True)
