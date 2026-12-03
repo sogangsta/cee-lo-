@@ -1,0 +1,76 @@
+{
+ "boxcars": {
+  "files": [
+   "boxcars_v2_l1.wav",
+   "boxcars_v2_l2.wav"
+  ],
+  "ref_text": "Youngblood, you ain't got shit. Run it. Four, five, six, make me rich! Pay me, nephew."
+ },
+ "hot_hand": {
+  "files": [
+   "hot_hand_v2_l1.wav",
+   "hot_hand_v2_l2.wav"
+  ],
+  "ref_text": "Mm-mm. Baby, get the fuck outta here with that bullshit. Don't make me get this broom. Put your money down, sugar."
+ },
+ "glitch": {
+  "files": [
+   "glitch_v2_l1.wav",
+   "glitch_v2_l2.wav"
+  ],
+  "ref_text": "Chat! Chat, is this real? He's cooked! He's so cooked! Four-five-six! Clip that! Clip that right now!"
+ },
+ "snake_eyes": {
+  "files": [
+   "snake_eyes_v2_l1.wav",
+   "snake_eyes_v2_l2.wav"
+  ],
+  "ref_text": "Up the punx! I'll tattoo a one on your forehead, poser! No future! No refunds! Gimme that money!"
+ },
+ "professor": {
+  "files": [
+   "professor_v2_l1.wav",
+   "professor_v2_l2.wav"
+  ],
+  "ref_text": "Statistically speaking, young man, you are a dumbass. Pop quiz. What's the probability you go home broke? One hundred percent."
+ },
+ "big_sauce": {
+  "files": [
+   "big_sauce_v2_l1.wav",
+   "big_sauce_v2_l2.wav"
+  ],
+  "ref_text": "These ribs been in my family forty years, and so is your money now! You undercooked, boy. I'ma baste your ass."
+ },
+ "payday": {
+  "files": [
+   "payday_v2_l1.wav",
+   "payday_v2_l2.wav"
+  ],
+  "ref_text": "Check cleared, bitch! I'm outside! Don't touch the kicks. The tags still on, they still worth more than you."
+ },
+ "cloud": {
+  "files": [
+   "cloud_v2_l1.wav",
+   "cloud_v2_l2.wav"
+  ],
+  "ref_text": "Duuude... who ate my chips? ...Oh. It was me. That's deep, bro. You still broke though."
+ },
+ "coach_mac": {
+  "files": [
+   "coach_mac_v2_l1.wav",
+   "coach_mac_v2_l2.wav"
+  ],
+  "ref_text": "Hustle! Hustle! That's a penalty, you sorry sack of shit! Drop and give me twenty! Dollars! Right now!"
+ },
+ "miss_lucille": {
+  "files": [
+   "miss_lucille_v2_l1.wav",
+   "miss_lucille_v2_l2.wav"
+  ],
+  "ref_text": "Baby, I'ma pray for you... right after I take all your money. Hush. I've buried three husbands. I'm not scared of you."
+ },
+ "player": {
+  "instruct": "A confident, quick-witted young man in his mid-20s from Los Angeles, smooth and cocky, playful trash talk with attitude, expressive and natural.",
+  "ref_text": "Man, sit down. You been losing all day and you still talking? Run me my money."
+ }
+}

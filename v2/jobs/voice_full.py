@@ -10,7 +10,15 @@ design = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", d
 refs={}
 for ch in CHARS:
     p=PICKS[ch]
-    if p.get("file"):
+    if p.get("files"):
+        import numpy as np
+        parts=[];srr=None
+        for f in p["files"]:
+            a,srr=sf.read(hf_hub_download("kylenb/ceelo-fi-audio","audition/"+f,repo_type="dataset"),dtype="float32")
+            if a.ndim>1: a=a.mean(1)
+            parts+= [a, np.zeros(int(srr*0.35),dtype="float32")]
+        fn=f"/tmp/ref_{ch}.wav"; sf.write(fn,np.concatenate(parts[:-1]),srr)
+    elif p.get("file"):
         fn=hf_hub_download("kylenb/ceelo-fi-audio","audition/"+p["file"],repo_type="dataset")
     else:
         w,sr=design.generate_voice_design(text=p["ref_text"],language="English",instruct=p["instruct"])
