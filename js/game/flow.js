@@ -119,11 +119,14 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   }
 
   // ---------------------------------------------------------------- crowd
+  // Background partygoers are switched off for now (user: too many / distracting).
+  // Crowd count still drives crowd sound effects. Re-enable with ?crowd=1.
+  const SHOW_CROWD = /[?&]crowd=1\b/.test(location.search);
   let lastCrowd = 0;
   function updateCrowd(mood = null) {
     const n = Math.max(1, Math.min(10, 2 + Math.floor(pot / 15) + crowdHype));
-    tx.setCrowd(n, mood || undefined);
-    if (!tx.hasCrowd) hud.setCrowdMeter(n, mood || 'idle');
+    tx.setCrowd(SHOW_CROWD ? n : 0, mood || undefined);
+    if (SHOW_CROWD && !tx.hasCrowd) hud.setCrowdMeter(n, mood || 'idle');
     T.state.crowd = n;
     if (n - lastCrowd >= 3 && Math.random() < 0.5) speak(someRival(), 'crowd_hype', {}, { hold: false, pose: null, ms: 1100 });
     lastCrowd = n;
