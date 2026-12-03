@@ -3,7 +3,7 @@
 import { evaluate, rollRandom, toBills, KIND, effective, resolveRound, beatProb, nastiestDie, kindestDie } from './rules.js';
 import { chooseCall, respond, eggTarget, wantsToReact, thinkTime, callsDouble, MOVES, wantsMove } from './ai.js';
 import * as talk from './talk.js';
-import { createDeck } from './events.js';
+import { createDeck, RULE_CARDS } from './events.js';
 import { playVoice, setQuiet, prefetchVoice } from './voice.js';
 import { ITEMS } from './hud.js';
 import ui from './uisfx.js';
@@ -18,11 +18,29 @@ const ANTE_FROM = 12;
 const anteFor = r => (r < ANTE_FROM ? 0 : 5 * 2 ** Math.floor((r - ANTE_FROM) / 2));
 const MAX_WALKINS = 3;
 const SIDE_STAKE = 5;
+// ---- pacing (user: too much going on, too fast — keep it interesting, not a constant barrage) ----
+const PACE = {
+  happeningFirst: [3, 4], happeningGap: [4, 5], happeningMax: 3, // sprinklers, the dog, trains…: between rounds only
+  moveFrom: 3, moveGap: 3,                                        // rival special moves: from round 3, 3+ rounds apart
+  roastFirst: [5, 6], roastGap: [6, 7], roastMax: 2,               // roast battles: twice a match at most
+  sideBetFrom: 3, sideBetGap: 4, sideBetChance: 0.5,               // you betting on rivals: now and then
+  rivalSideFrom: 2, rivalSideChance: 0.15,                         // a rival backing / fading you
+  doubleFrom: 2, doubleGap: 2,                                     // DOUBLE DOWN: only on a strong hand
+  rerollFrom: 2, rerollGap: 3,                                     // RE-ROLL offer: only on a weak hand, every 3+ rounds
+  betweenRounds: 1100,                                             // breather after each round (ms)
+};
+// what a RULE card means once its round is on
+const RULE_NOW = { plates: 'House put $10 in the pot', icecream: 'Everybody in tosses an extra $1', sprinkler: 'Wet cardboard — slippery dice',
+  dj: 'Shake on the beat — twice the window', grandma_watching: 'No raises this round', lowball: 'Lowest hand wins — 1-2-3 is the boss',
+  neighbor: 'Quiet round — max bet $5', sauce_spill: 'Sticky sauce — a stuck die is cocked', double_or_nothing: 'Win with 4-5-6 or trips — house doubles the pot',
+  quirk_cannonball: 'Soaked cardboard — slippery dice' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const between = ([a, b]) => a + Math.floor(Math.random() * (b - a + 1));
 const HEAT_BONUS = [0, 2, 5, 10];   // house bonus for winning while already on heat 1/2/3
 const POWER_CHARGES = 3;
 const RIVAL_ITEMS = { boxcars: 'KEYS', hot_hand: 'APRON', glitch: 'HELMET', snake_eyes: 'TATTOO GUN', professor: 'TWEED JACKET', big_sauce: 'TONGS', payday: 'KICKS', cloud: 'BUCKET HAT', coach_mac: 'WHISTLE', miss_lucille: 'CHURCH HAT' };
 // event card reveal sound (engine audio: recorded file if present, else its synth; quirk cards get theirs from table.fx)
-const EVENT_SFX = { plates: ['money'], dog: ['dog'], dj: ['record_scratch'], grandma_watching: ['crowd_ooh', { n: 4 }],
+const EVENT_SFX = { plates: ['money'], dj: ['record_scratch'], grandma_watching: ['crowd_ooh', { n: 4 }],
   lowball: ['record_scratch'], sauce_spill: ['smoke_puff'], birthday: ['airhorn'], double_or_nothing: ['airhorn'], group_photo: ['crowd_cheer', { n: 4 }] };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const NONE_HAND = evaluate([1, 2, 4]);
@@ -51,7 +69,9 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   let callerIdx = Math.floor(Math.random() * players.length);
   let carry = 0, pot = 0;
   let crowdHype = 0;
-  let nextRoast = T.forceRoast ? 1 : 2 + Math.floor(Math.random() * 2);
+  let nextRoast = T.forceRoast ? 1 : between(PACE.roastFirst), roasts = 0;
+  let nextHappening = between(PACE.happeningFirst), happenings = 0, pendingRule = null;
+  let nextMoveRound = PACE.moveFrom, nextSideOffer = PACE.sideBetFrom, nextDouble = PACE.doubleFrom, nextReroll = PACE.rerollFrom, bigPotShown = 0;
   const deck = createDeck(quirks);
   T.state = { players, round: 0, pot: 0, event: null, phase: 'start' };
   T.stats = T.stats || { pots: 0 };
@@ -128,7 +148,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
     tx.setCrowd(SHOW_CROWD ? n : 0, mood || undefined);
     if (SHOW_CROWD && !tx.hasCrowd) hud.setCrowdMeter(n, mood || 'idle');
     T.state.crowd = n;
-    if (n - lastCrowd >= 3 && Math.random() < 0.5) speak(someRival(), 'crowd_hype', {}, { hold: false, pose: null, ms: 1100 });
+    if (SHOW_CROWD && n - lastCrowd >= 3 && Math.random() < 0.5) speak(someRival(), 'crowd_hype', {}, { hold: false, pose: null, ms: 1100 });
     lastCrowd = n;
   }
   function hype(n, mood = 'cheer') { crowdHype = Math.max(0, Math.min(6, crowdHype + n)); updateCrowd(mood); }
@@ -161,12 +181,13 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   let movesThisRound = 0;
   async function maybeMove(phase, ctx = {}) {
     if (movesThisRound >= 1 && !T.forceMove) return null;
+    if (!T.forceMove && T.state.round < nextMoveRound) return null; // pacing: moves are rare, spaced out
     const cands = rivalsIn().filter(r => r.cash > 0 && !r.moveUsed && MOVES[r.char] && MOVES[r.char].phase === phase);
     const forced = cands.find(r => T.forceMove === r.char);
     const r = forced || pick(cands.filter(c => wantsMove(c.char, phase, { round: T.state.round, pot, playerCharges: player.charges, playerLead: player.cash / Math.max(1, avgRivalCash()), ...ctx })));
     if (!r) return null;
     if (forced) T.forceMove = null;
-    r.moveUsed = true; movesThisRound++;
+    r.moveUsed = true; movesThisRound++; nextMoveRound = T.state.round + PACE.moveGap;
     const m = MOVES[r.char];
     T.lastMove = { char: r.char, id: m.id, round: T.state.round };
     prep(r, 'special_move');
@@ -207,6 +228,17 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   function handKind(hand, lowball) {
     const f = effective(hand, { lowball });
     return f.instantWin ? 'win' : f.instantLoss ? 'bad' : hand.kind === KIND.TRIPS ? 'good' : hand.value >= 5 ? 'good' : '';
+  }
+
+  // everybody's dice + score stay posted next to them until the round is over
+  const diceOf = new Map();
+  function scoreTag(p, hand, E, { note = '', kind = null, dice = null } = {}) {
+    const d = dice || diceOf.get(p) || null;
+    if (dice) diceOf.set(p, dice);
+    const label = handLabel(hand, E.lowball) + (note ? ' · ' + note : '');
+    const k = kind != null ? kind : handKind(hand, E.lowball);
+    if (p.isPlayer) hud.setPlayerScore(label, k, d);
+    else hud.handTag(p.id, label, k, d);
   }
 
   const HINT = '<b>YOUR ROLL</b> — Shake to mix · Flick to throw';
@@ -268,14 +300,15 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
       hud.banner(`<b>${label}</b>`, 900);
       let r;
       if (attempts >= MAX_VISIBLE_REROLLS) { let d; do { d = rollRandom(); } while (evaluate(d).reroll); r = { dice: d, offBoard: false, virtual: true }; }
-      else r = await playerThrow({ beat: E.dj ? { window: 0.18 } : true, allowBlow: true, energyScale: keys ? 0.5 : 1, quirk: attempts === 0 && tx.rollQuirks ? E.rollQuirk || null : null });
+      else r = await playerThrow({ beat: E.dj ? { window: 0.18 } : true, allowBlow: true, energyScale: keys ? 0.5 : 1 });
       if (T.forceDice && T.forceDice.player) r = { ...r, dice: [...T.forceDice.player], offBoard: false, cocked: false, sticky: [], pool: [], reason: '' };
       T.lastRoll = { id: 'player', ...r };
       const kind = classify(r, E);
       if (kind !== 'ok') {
         attempts++;
         const [st, why] = KIND_STAMP[kind];
-        if (kind !== 'cleared') await hud.stamp(st, { ms: 700, who: why || 'YOU' });
+        hud.setPlayerScore({ pool: 'IN THE POOL', sticky: 'STUCK', cocked: 'COCKED', off: 'OFF THE BOARD', cleared: 'AGAIN' }[kind] + ' — ROLL AGAIN', 'bad', null);
+        if (kind !== 'cleared') await hud.stamp(st, { ms: 900, who: why || 'YOU' });
         tx.clearDice(); continue;
       }
       let dice = [...r.dice];
@@ -309,7 +342,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
         tx.fx('jinx', { on: false });
         hud.showDice(dice, { changed: [hi] });
       }
-      if (hand.reroll) { attempts++; await hud.stamp('rollagain', { ms: 600, who: 'YOU' }); tx.clearDice(); continue; }
+      if (hand.reroll) { attempts++; hud.setPlayerScore('NO HAND — ROLL AGAIN', '', dice); await hud.stamp('rollagain', { ms: 800, who: 'YOU' }); tx.clearDice(); continue; }
       // rival moves that strike after your dice settle
       if (!postTried) {
         postTried = true;
@@ -334,6 +367,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
       }
       // blacktop: a die in the painted key = +$2
       if (keyBonus(r)) { pay(player, keyBonus(r), 'player'); tx.fx('key_bonus', { dice: r.zones && r.zones.key, amount: keyBonus(r) }); hud.banner('<b>IN THE PAINT</b> +$2', 900); }
+      diceOf.set(player, dice);
       return { hand, dice, smoke };
     }
   }
@@ -341,31 +375,31 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   async function showResult(p, hand, E, { quick = false } = {}) {
     const who = tName(p);
     const f = effective(hand, { lowball: E.lowball });
-    if (!p.isPlayer) hud.handTag(p.id, handLabel(hand, E.lowball), handKind(hand, E.lowball));
+    scoreTag(p, hand, E);
     if (f.instantWin) {
       vib(HAPTIC.celebrate, 'celebrate');
       if (p.isPlayer && !E.lowball) { try { const a = tx.audio; a && a.sting && a.sting('456'); } catch (_) {} }
       hype(2, 'cheer');
       if (!p.isPlayer) safePose(p.id, 'win');
-      const st = E.lowball ? hud.stamp('lowball', { ms: 1200, who: `${who} — 1-2-3 IS THE BOSS` }) : hud.stamp('456', { ms: 1200, who });
+      const st = E.lowball ? hud.stamp('lowball', { ms: 1500, who: `${who} — 1-2-3 IS THE BOSS` }) : hud.stamp('456', { ms: 1500, who });
       if (!p.isPlayer) { speak(p, E.lowball ? 'event_react' : 'r456', {}, { pose: 'win', hold: !quick }); await st; } else await st;
       return;
     }
     if (f.instantLoss) {
       vib(HAPTIC.sad, 'sad'); updateCrowd('gasp');
-      const st = E.lowball ? hud.stamp('lowball', { ms: 1000, who: `${who} — 4-5-6 IS OUT` }) : hud.stamp('123', { ms: 1000, who: `${who} — CRAPPED OUT` });
+      const st = E.lowball ? hud.stamp('lowball', { ms: 1300, who: `${who} — 4-5-6 IS OUT` }) : hud.stamp('123', { ms: 1300, who: `${who} — CRAPPED OUT` });
       if (!p.isPlayer) { speak(p, 'r123', {}, { pose: 'broke', ms: 1100, hold: false }); await st; }
       else { await st; rivalReact(p, 'react_bad', 1, false); }
       if (!p.isPlayer) safePose(p.id, 'idle');
       return;
     }
     if (hand.kind === KIND.TRIPS) {
-      const st = hud.stamp('trips', { ms: quick ? 800 : 1000, who: `${who} — TRIP ${hand.value}s` });
+      const st = hud.stamp('trips', { ms: quick ? 1000 : 1300, who: `${who} — TRIP ${hand.value}s` });
       if (!p.isPlayer) { speak(p, 'trips', {}, { pose: 'win', ms: 1100, hold: false }); await st; }
       else { await st; rivalReact(p, 'react_good', 0.8, false); }
       return;
     }
-    const pc = hud.pointCallout(hand.value, who, quick ? 650 : 850);
+    const pc = hud.pointCallout(hand.value, who, quick ? 900 : 1250);
     const good = E.lowball ? hand.value <= 2 : hand.value >= 5;
     const bad = E.lowball ? hand.value >= 5 : hand.value <= 2;
     if (!p.isPlayer) {
@@ -387,11 +421,11 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   async function rollRivals(list, E) {
     const res = new Map();
     let pending = [...list], attempts = 0;
-    for (const p of pending) if (Math.random() < 0.3) { speak(p, 'preroll', {}, { pose: null, hold: false, ms: 900 }); break; }
+    for (const p of pending) if (Math.random() < 0.2) { speak(p, 'preroll', {}, { pose: null, hold: false, ms: 900 }); break; }
     while (pending.length) {
       let rs;
       if (attempts >= MAX_VISIBLE_REROLLS) rs = pending.map(p => { let d; do { d = rollRandom(); } while (evaluate(d).reroll); return { seat: p.id, dice: d, offBoard: false, virtual: true }; });
-      else rs = await tx.rollMany(pending.map(p => p.id), { quirk: attempts === 0 && tx.rollQuirks ? E.rollQuirk || null : null });
+      else rs = await tx.rollMany(pending.map(p => p.id), {});
       const next = [], offs = new Set();
       for (let i = 0; i < pending.length; i++) {
         const p = pending[i];
@@ -401,14 +435,14 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
         const kind = classify(r, E);
         if (kind !== 'ok') { hud.handTag(p.id, { pool: 'IN THE POOL', sticky: 'STUCK IN SAUCE', cocked: 'COCKED — AGAIN', off: 'OFF THE BOARD', cleared: 'AGAIN' }[kind], 'bad'); next.push(p); if (kind === 'off' || kind === 'pool') offs.add(p); continue; }
         const hand = evaluate(r.dice);
-        if (hand.reroll) { hud.handTag(p.id, 'NO HAND — AGAIN', ''); next.push(p); continue; }
+        if (hand.reroll) { hud.handTag(p.id, 'NO HAND — AGAIN', '', r.dice); next.push(p); continue; }
         if (keyBonus(r)) { pay(p, keyBonus(r)); tx.fx('key_bonus', { dice: r.zones && r.zones.key, amount: keyBonus(r) }); }
-        res.set(p, { hand, dice: r.dice });
+        res.set(p, { hand, dice: r.dice }); diceOf.set(p, [...r.dice]);
       }
       attempts++;
       if (next.length) {
         if (attempts === 1 && Math.random() < 0.4) { const w = pick(next); speak(w, offs.has(w) ? 'offboard' : 'nohand', {}, { pose: null, hold: false, ms: 800 }); }
-        await wait(next.length === pending.length ? 300 : 450);
+        await wait(next.length === pending.length ? 700 : 900); // let you read who has to go again
         tx.clearDice();
       }
       pending = next;
@@ -417,30 +451,20 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   }
 
   // ---------------------------------------------------------------- events
+  // a RULE card drawn between rounds takes effect for the round after it (its fx already played)
   function applyEvent(ev) {
-    const E = { id: ev.id, card: ev };
+    const E = { id: ev ? ev.id : null, card: ev };
+    if (!ev) return E;
     switch (ev.id) {
       case 'plates': E.plates = 10; break;
-      case 'dog': E.dog = true; break;
       case 'icecream': E.icecream = true; break;
-      case 'sprinkler': case 'quirk_cannonball': E.slip = true; tx.setPhysics({ friction: 0.12, slip: 0.7 }); tx.fx(ev.id === 'sprinkler' ? 'sprinkler' : 'cannonball'); break;
+      case 'sprinkler': case 'quirk_cannonball': E.slip = true; tx.setPhysics({ friction: 0.12, slip: 0.7 }); break;
       case 'dj': E.dj = true; break;
       case 'grandma_watching': E.noRaise = true; break;
       case 'lowball': E.lowball = true; break;
       case 'neighbor': E.quiet = true; E.maxBet = 5; setQuiet(true); break;
       case 'sauce_spill': E.sticky = true; tx.setSticky(true); break;
-      case 'birthday': E.birthday = true; break;
-      case 'group_photo': E.photo = true; break;
       case 'double_or_nothing': E.doubleOrNothing = true; break;
-      default:
-        if (ev.quirk) {
-          E.quirk = ev.quirk;
-          if (['train', 'bus', 'hydraulics', 'ball', 'basketball', 'wind', 'pedestrian'].includes(ev.quirk)) {
-            if (tx.rollQuirks) E.rollQuirk = ev.quirk; // the engine shakes / knocks the dice mid-roll
-            else { E.rollFx = ev.fx || ev.quirk; if (ev.quirk === 'pedestrian') E.nudge = true; }
-          }
-          if (ev.quirk === 'pigeon' || ev.quirk === 'wind') E.potThief = ev.quirk;
-        }
     }
     return E;
   }
@@ -450,9 +474,57 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
     if (E.quiet) setQuiet(false);
   }
 
+  // ---------------------------------------------------------------- happenings (between rounds)
+  // Sprinklers, the dog, the train, pigeons… a couple of times a match, only after a round is done,
+  // so they never cut into betting or rolling. RULE cards set up the next round; the rest play out now.
+  const stackVictim = (min = 2) => pick(players.filter(p => p.cash > min)) || null;
+  async function happening() {
+    happenings++;
+    nextHappening = T.state.round + between(PACE.happeningGap);
+    const forced = T.forceEvent; if (T.forceEventOnce) T.forceEvent = null;
+    const ev = deck.draw(forced);
+    T.state.event = ev.id; T.state.phase = 'happening';
+    hud.clearHandTags(); hud.hideDice(); hud.setEventChip(null);
+    const isRule = RULE_CARDS.has(ev.id);
+    const evSfx = EVENT_SFX[ev.id];
+    if (evSfx) setTimeout(() => tx.sfx(evSfx[0], evSfx[1] || {}), 150);
+    // the spectacle runs while the card is up
+    const fxName = ev.id === 'quirk_cannonball' ? 'cannonball' : ev.id === 'group_photo' ? null : ev.quirk ? (ev.fx || ev.quirk) : ['dog', 'sprinkler', 'icecream'].includes(ev.id) ? ev.id : null;
+    const fxOpts = fxName === 'wind' || fxName === 'pigeon' ? { steal: false } : {};
+    const fxP = fxName ? timed(tx.fx(fxName, fxOpts), 3500) : Promise.resolve();
+    const reactor = Math.random() < 0.6 ? someRival() : null;
+    prep(reactor, 'event_react');
+    await hud.eventCard(ev, 2300);
+    if (reactor) speak(reactor, 'event_react', {}, { hold: false, pose: null, ms: 1500 });
+    if (isRule) {
+      pendingRule = ev;
+      hud.setEventChip({ ...ev, title: 'NEXT: ' + ev.title });
+    } else if (ev.id === 'dog') {
+      const v = stackVictim(2);
+      if (v) { await wait(500); pay(v, -2, v.isPlayer ? 'player' : v.id); hud.banner(`<b>THE DOG</b> ran off with ${v.isPlayer ? 'YOUR' : v.name + "'s"} $2`, 1800); }
+    } else if (ev.id === 'birthday') {
+      const bday = someRival();
+      if (bday) {
+        hud.banner(`<b>HAPPY BIRTHDAY ${bday.name.toUpperCase()}</b> — everybody gives $1`, 1900);
+        for (const p of players) if (p !== bday && p.cash > 1) { pay(p, -1, p.isPlayer ? 'player' : p.id); pay(bday, 1); }
+        await wait(600);
+      }
+    } else if (ev.id === 'group_photo') {
+      for (const r of rivalsIn()) safePose(r.id, 'win');
+      await timed(tx.fx('photo_flash'), 2500); hype(2, 'cheer');
+      for (const r of rivalsIn()) safePose(r.id, 'idle');
+    } else if (ev.quirk === 'wind' || ev.quirk === 'pigeon') {
+      const v = stackVictim(1);
+      if (v) { await wait(400); pay(v, -1, v.isPlayer ? 'player' : v.id); hud.banner(`<b>${ev.quirk === 'wind' ? 'GONE WITH THE WIND' : 'PIGEON THIEF'}</b> — ${v.isPlayer ? 'YOU lose' : v.name + ' loses'} $1`, 1700); }
+    }
+    await fxP;
+    await wait(900);
+    hud.clearBubbles();
+  }
+
   // ---------------------------------------------------------------- roast battle
   async function roastBattle() {
-    nextRoast = T.state.round + 2 + (Math.random() < 0.5 ? 1 : 0);
+    roasts++; nextRoast = T.state.round + between(PACE.roastGap);
     const r = pick(rivalsIn().filter(x => x.cash > 0 && !x.tilt)) || someRival();
     if (!r) return;
     T.state.phase = 'roast';
@@ -512,35 +584,22 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
       speak(someRival(), 'stakes_up', {}, { hold: false, ms: 1300 });
       await hud.stamp('stakes', { ms: 1100, who: `$${minBet} MINIMUM`, hold: 'stakes' });
     }
-    if (R === SHOWDOWN_ROUND) { hud.banner(`<b>SHOWDOWN!</b> no more sitting out`, 1600); await wait(900); }
+    if (R === SHOWDOWN_ROUND) { hud.banner(`<b>SHOWDOWN!</b> no more sitting out`, 1800); await wait(1100); }
+    else if (!(R > 1 && minBet !== minBetFor(R - 1))) { hud.banner(`<b>ROUND ${R}</b> · $${Math.min(minBet, 20)} minimum`, 1100); await wait(700); }
 
-    // --- event card ---
+    // --- this round's rule (set up by a happening between rounds; most rounds have none) ---
     T.state.phase = 'event';
-    const forced = T.forceEvent; if (T.forceEventOnce) T.forceEvent = null;
-    const ev = deck.draw(forced);
-    T.state.event = ev.id;
-    const evSfx = EVENT_SFX[ev.id];
-    if (evSfx) setTimeout(() => tx.sfx(evSfx[0], evSfx[1] || {}), 120);
-    const reactor = Math.random() < 0.45 ? someRival() : null;
-    prep(reactor, 'event_react');
-    await hud.eventCard(ev, 1300);
+    const ev = pendingRule; pendingRule = null;
+    T.state.event = ev ? ev.id : null;
     const E = applyEvent(ev);
     const maxBet = E.maxBet || 20;
-    if (reactor) speak(reactor, 'event_react', {}, { hold: false, pose: null, ms: 1300 });
-    if (E.plates) { setPot(pot + E.plates); hud.cashPop('pot', E.plates); ui.ching(); }
-    if (E.birthday) {
-      const bday = someRival();
-      if (bday) {
-        hud.banner(`<b>HAPPY BIRTHDAY ${bday.name.toUpperCase()}</b> — everybody pays $1`, 1500);
-        for (const p of players) if (p !== bday && p.cash > 1) { pay(p, -1); pay(bday, 1); }
-        await wait(700);
-      }
-    }
-    if (E.potThief && pot > 0) {
-      const got = await timed(tx.fx(E.potThief, { steal: true, value: 1 }), 2500);
-      const amt = Math.max(1, Math.min(pot, (got && +got.stolen) || 1));
-      setPot(pot - amt); hud.cashPop('pot', -amt);
-    }
+    if (ev) {
+      const now = RULE_NOW[ev.id] || ev.rule;
+      hud.setEventChip({ ...ev, rule: now });
+      hud.banner(`<b>${esc(ev.title)}</b> — ${esc(now)}`, 2200);
+      await wait(1300);
+    } else hud.setEventChip(null);
+    if (E.plates) { setPot(pot + E.plates); hud.cashPop('pot', E.plates); ui.ching(); await wait(500); }
 
     // --- showdown ante ---
     const ante = anteFor(R);
@@ -556,7 +615,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
     // --- start-of-round moves + roast battle ---
     const fan = await maybeMove('start');
     if (fan && fan.id === 'fan') { player.jammed = true; refreshDock(); hud.banner('<b>FAN SNAP</b> — your next power-up is canceled', 1400); }
-    if (R >= nextRoast && rivalsIn().length) await roastBattle();
+    if (R >= nextRoast && roasts < PACE.roastMax && rivalsIn().length) await roastBattle();
 
     // --- the call ---
     T.state.phase = 'betting';
@@ -576,7 +635,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
       speak(caller, 'call', { amount: bet }, { hold: false });
     }
     put.set(caller, await putIn(caller, bet));
-    await wait(200);
+    await wait(500);
 
     // --- going around ---
     const start = active.indexOf(caller);
@@ -611,9 +670,9 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
         hud.banner(`<b>${p.name}</b> raises to <em>$${bet}</em>`, 1300);
         ui.whoosh();
         speak(p, 'raise', { amount: bet, target: victim }, { hold: false });
-      } else if (Math.random() < 0.4) speak(p, 'match', { amount: bet }, { hold: false, pose: null, ms: 1000 });
+      } else if (Math.random() < 0.25) speak(p, 'match', { amount: bet }, { hold: false, pose: null, ms: 1100 });
       put.set(p, have + await putIn(p, bet - have));
-      await wait(180);
+      await wait(350);
     };
     for (const p of order) { if (!folded.has(p)) await decide(p, !raised); }
     if (raised) {
@@ -625,7 +684,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
     let inRound = active.filter(p => !folded.has(p) && put.has(p));
 
     // --- after the bets: ice cream, make-it-rain, fanum tax ---
-    if (E.icecream && inRound.length > 1) { hud.banner('<b>ICE CREAM TRUCK</b> — $1 each', 1100); tx.fx('icecream'); for (const p of inRound) await putIn(p, 1); }
+    if (E.icecream && inRound.length > 1) { hud.banner('<b>ICE CREAM MONEY</b> — $1 each in the pot', 1400); for (const p of inRound) await putIn(p, 1); }
     if (inRound.length > 1) {
       const m = await maybeMove('bets', {});
       if (m && m.id === 'rain' && m.rival.cash > 0) {
@@ -646,72 +705,82 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
         setPot(pot - amt); pay(m.rival, amt, 'pot');
       }
     }
-    if (pot >= 60) { hud.stamp('bigpot', { ms: 900 }); speak(pick(inRound.filter(p => !p.isPlayer)), 'bigpot', {}, { ms: 1000, hold: false }); hype(1); }
+    if (pot >= 60 && pot >= bigPotShown + 40) { bigPotShown = pot; hud.stamp('bigpot', { ms: 1100 }); speak(pick(inRound.filter(p => !p.isPlayer)), 'bigpot', {}, { ms: 1000, hold: false }); hype(1); }
     updateCrowd();
 
     if (inRound.length === 1) { endEvent(E); await payout(inRound[0], { uncontested: true, E, entries: [], put }); return; }
 
     // --- rolling: player first (so DOUBLE DOWN means something), then rivals together ---
     T.state.phase = 'rolling';
-    if (E.rollFx) tx.fx(E.rollFx);
     const entries = [];
     let instant = null, smokeHidden = null;
     const playerIn = inRound.includes(player);
     let rivalBet = null;
+    // side bets are occasional: decide now whether this round has one (yours on rivals, or a rival's on you)
+    const rivalCount = inRound.filter(p => !p.isPlayer).length;
+    const offerSide = !T.noSideBets && R >= nextSideOffer && rivalCount >= 2 && player.cash >= SIDE_STAKE * 2 && (T.forceSideBets || Math.random() < PACE.sideBetChance);
+    if (offerSide) nextSideOffer = R + PACE.sideBetGap;
     if (playerIn) {
-      // a rival side-bets on you
+      // a rival side-bets on you (now and then, never in a round you get your own side bets)
       const sb = pick(rivalsIn().filter(r => r.cash >= 10));
-      if (sb && Math.random() < 0.35) { rivalBet = { r: sb, back: Math.random() < 0.45 }; hud.banner(`<b>${sb.name}</b> ${rivalBet.back ? 'backs' : 'fades'} you — $${SIDE_STAKE}`, 1200); }
+      if (sb && !offerSide && R >= PACE.rivalSideFrom && Math.random() < PACE.rivalSideChance) {
+        rivalBet = { r: sb, back: Math.random() < 0.45 };
+        hud.banner(`<b>${sb.name}</b> ${rivalBet.back ? 'bets $' + SIDE_STAKE + ' you roll good' : 'bets $' + SIDE_STAKE + ' you roll trash'}`, 1800);
+        await wait(1200);
+      }
       const pt = await playerTurn(E);
       let { hand, dice } = pt;
       if (pt.smoke) {
         smokeHidden = { hand, dice };
         hud.showDice(dice, { hidden: true, label: 'SMOKED OUT' });
-        hud.stamp('smoke', { ms: 700, who: 'RESULT HIDDEN TILL THE RIVALS ROLL' });
+        hud.setPlayerScore('HIDDEN IN SMOKE', '', null);
+        hud.stamp('smoke', { ms: 900, who: 'RESULT HIDDEN TILL THE RIVALS ROLL' });
       } else {
         await showResult(player, hand, E);
-        // DOUBLE DOWN / MULLIGAN window
-        for (let guard = 0; guard < 3; guard++) {
-          const f = effective(hand, { lowball: E.lowball });
-          if (f.instantWin || f.instantLoss) break;
+        // ONE clear choice after your roll, and only when it matters:
+        //   strong hand -> DOUBLE DOWN?   weak hand + a power-up left -> RE-ROLL A DIE?
+        const f = effective(hand, { lowball: E.lowball });
+        if (!f.instantWin && !f.instantLoss) {
+          const strength = 1 - beatProb(hand, { lowball: E.lowball });
           const extra = Math.min(bet, player.cash);
-          const canDouble = extra > 0 && !E.noRaise && !T.state.doubled;
-          const canMull = player.charges > 0;
-          if (!canDouble && !canMull) break;
-          refreshDock({ mulligan: canMull });
-          const choice = await new Promise(res => { decisionResolver = res; hud.decision({ double: canDouble ? extra : null, mulligan: canMull, ms: 3000 }).then(res); });
-          decisionResolver = null; hud.closePrompts(); refreshDock();
-          if (choice === 'mulligan') {
-            const idx = await hud.pickDie(dice);
-            hud.showDice(dice);
-            if (idx == null) continue;
-            if (!spendCharge()) continue;
-            const rr = await tx.rerollDice([idx], { fx: 'mulligan', seat: 'player' }, dice);
-            dice = [...rr.dice]; hand = evaluate(dice);
-            if (rr.virtual) tx.clearDice();
-            hud.showDice(dice, { changed: [idx] });
-            if (hand.reroll) { await hud.stamp('rollagain', { ms: 600, who: 'YOU' }); tx.clearDice(); ({ hand, dice } = await playerTurn(E, { moves: false })); }
-            await showResult(player, hand, E, { quick: true });
-            continue;
-          }
-          if (choice === 'double') {
-            T.state.doubled = true;
-            await putIn(player, extra);
-            hud.stamp('double', { ms: 900, who: `+$${extra} — MATCH OR FOLD` });
-            hype(1);
-            speak(pick(inRound.filter(p => !p.isPlayer)), 'double_down', {}, { hold: false, ms: 1300 });
-            await wait(600);
-            for (const p of inRound.filter(x => !x.isPlayer)) {
-              const ok = callsDouble(p.char, hand, { extra, bankroll: p.cash, tilted: p.tilt > 0, lowball: E.lowball });
-              if (ok && p.cash > 0) { await putIn(p, extra); hud.handTag(p.id, 'MATCHED', ''); }
-              else { folded.add(p); hud.markRival(p.id, 'folded'); hud.handTag(p.id, 'FOLDED', 'bad'); speak(p, 'fold', {}, { hold: false, pose: 'idle', ms: 900 }); }
-            }
-            inRound = inRound.filter(p => !folded.has(p));
+          const othersIn = inRound.some(p => !p.isPlayer);
+          const canDouble = othersIn && extra > 0 && !E.noRaise && R >= nextDouble && strength >= 0.6;
+          const canMull = !canDouble && player.charges > 0 && R >= nextReroll && strength <= 0.36;
+          if (canDouble || canMull) {
             await wait(400);
+            refreshDock({ mulligan: canMull });
+            if (canMull) nextReroll = R + PACE.rerollGap;
+            const choice = await new Promise(res => { decisionResolver = res; hud.decision({ double: canDouble ? extra : null, mulligan: canMull, ms: 4500 }).then(res); });
+            decisionResolver = null; hud.closePrompts(); refreshDock();
+            if (choice === 'mulligan') {
+              const idx = await hud.pickDie(dice);
+              hud.showDice(dice);
+              if (idx != null && spendCharge()) {
+                const rr = await tx.rerollDice([idx], { fx: 'mulligan', seat: 'player' }, dice);
+                dice = [...rr.dice]; hand = evaluate(dice);
+                if (rr.virtual) tx.clearDice();
+                hud.showDice(dice, { changed: [idx] });
+                if (hand.reroll) { hud.setPlayerScore('NO HAND — ROLL AGAIN', '', dice); await hud.stamp('rollagain', { ms: 800, who: 'YOU' }); tx.clearDice(); ({ hand, dice } = await playerTurn(E, { moves: false })); }
+                await showResult(player, hand, E, { quick: true });
+              }
+            } else if (choice === 'double') {
+              nextDouble = R + PACE.doubleGap;
+              await putIn(player, extra);
+              hud.stamp('double', { ms: 1100, who: `+$${extra} — MATCH OR FOLD` });
+              hype(1);
+              speak(pick(inRound.filter(p => !p.isPlayer)), 'double_down', {}, { hold: false, ms: 1300 });
+              await wait(900);
+              for (const p of inRound.filter(x => !x.isPlayer)) {
+                const ok = callsDouble(p.char, hand, { extra, bankroll: p.cash, tilted: p.tilt > 0, lowball: E.lowball });
+                if (ok && p.cash > 0) { await putIn(p, extra); hud.handTag(p.id, 'MATCHED', ''); }
+                else { folded.add(p); hud.markRival(p.id, 'folded'); hud.handTag(p.id, 'FOLDED', 'bad'); speak(p, 'fold', {}, { hold: false, pose: 'idle', ms: 900 }); }
+                await wait(350);
+              }
+              inRound = inRound.filter(p => !folded.has(p));
+              await wait(500);
+            }
           }
-          break;
         }
-        T.state.doubled = false;
         // The Professor peeks and raises on a weak hand
         if (inRound.length > 1 && !effective(hand, { lowball: E.lowball }).instantWin) {
           const m = await maybeMove('reveal', { playerStrength: 1 - beatProb(hand, { lowball: E.lowball }) });
@@ -719,8 +788,8 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
             const extra = Math.min(10, m.rival.cash);
             await putIn(m.rival, extra);
             if (!inRound.includes(m.rival)) inRound.push(m.rival);
-            const a = await hud.matchOrFold({ title: `${m.rival.name.toUpperCase()} RAISES $${extra}`, sub: 'He peeked. Match or fold?', amount: Math.min(extra, player.cash), canMatch: player.cash > 0 });
-            if (a === 'match') await putIn(player, extra); else { folded.add(player); hud.banner('<b>YOU</b> fold', 900); }
+            const a = await hud.matchOrFold({ title: `${m.rival.name.toUpperCase()} RAISES $${extra}`, sub: 'He peeked at your dice. Match or fold?', amount: Math.min(extra, player.cash), canMatch: player.cash > 0 });
+            if (a === 'match') await putIn(player, extra); else { folded.add(player); hud.banner('<b>YOU</b> fold', 1100); }
             for (const p of inRound.filter(x => !x.isPlayer && x !== m.rival)) {
               if (callsDouble(p.char, hand, { extra, bankroll: p.cash, lowball: E.lowball }) && p.cash > 0) await putIn(p, extra);
               else { folded.add(p); hud.markRival(p.id, 'folded'); }
@@ -737,7 +806,8 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
         const good = hand.kind === KIND.WIN || hand.kind === KIND.TRIPS || (hand.kind === KIND.POINT && hand.value >= 5);
         const won = good === rivalBet.back;
         pay(rivalBet.r, won ? SIDE_STAKE : -Math.min(SIDE_STAKE, rivalBet.r.cash));
-        speak(rivalBet.r, won ? 'sidebet_win' : 'sidebet_lose', {}, { hold: false, ms: 1100 });
+        speak(rivalBet.r, won ? 'sidebet_win' : 'sidebet_lose', {}, { hold: false, ms: 1300 });
+        await wait(700);
       }
     }
 
@@ -746,22 +816,24 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
     const pEntry = entries.find(e => e.id === player);
     if (!instant && !smokeHidden && pEntry && rivalRollers.length === 1 && effective(pEntry.hand, { lowball: E.lowball }).instantLoss) instant = rivalRollers[0];
     if (!instant && rivalRollers.length && (inRound.length > 1)) {
+      if (playerIn) await wait(900); // let your result sink in before the rivals go
       tx.clearDice();
       if (smokeHidden) tx.fx('smoke', { on: false });
       let picks = new Map();
-      if (player.cash >= SIDE_STAKE && !T.noSideBets) {
+      if (offerSide && player.cash >= SIDE_STAKE) {
         T.state.phase = 'sidebets';
         picks = await hud.sideBets(rivalRollers.map(p => ({ seat: p.id, char: p.char, name: p.name })), { stake: SIDE_STAKE });
       }
       T.state.phase = 'rivals';
-      hud.banner(rivalRollers.length > 1 ? '<b>RIVALS ROLL</b>' : `<b>${rivalRollers[0].name}</b> rolls`, 900);
+      hud.banner(rivalRollers.length > 1 ? '<b>RIVALS ROLL</b>' : `<b>${rivalRollers[0].name}</b> rolls`, 1200);
       const res = await rollRivals(rivalRollers, E);
       // reveal: tags for everyone, one stamp for the loudest result, a line or two
       const ordered = rivalRollers.map(p => ({ p, ...res.get(p) }));
-      for (const o of ordered) hud.handTag(o.p.id, handLabel(o.hand, E.lowball), handKind(o.hand, E.lowball));
+      for (const o of ordered) scoreTag(o.p, o.hand, E, { dice: o.dice });
       const loud = ordered.slice().sort((a, b) => (effective(b.hand, E).instantWin ? 3 : b.hand.kind === KIND.TRIPS ? 2 : effective(b.hand, E).instantLoss ? 1 : 0) - (effective(a.hand, E).instantWin ? 3 : a.hand.kind === KIND.TRIPS ? 2 : effective(a.hand, E).instantLoss ? 1 : 0))[0];
       if (loud) await showResult(loud.p, loud.hand, E, { quick: true });
       for (const o of ordered) entries.push({ id: o.p, hand: o.hand });
+      await wait(900); // everybody's score is up: take it in
       // settle side bets
       let net = 0;
       for (const [seat, kind] of picks) {
@@ -771,40 +843,18 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
         const won = (kind === 'back') === good;
         const amt = won ? SIDE_STAKE : -Math.min(SIDE_STAKE, player.cash);
         net += amt; pay(player, amt, seat);
-        hud.handTag(seat, `${handLabel(h, E.lowball)} · ${won ? 'SIDE BET +$5' : 'SIDE BET -$5'}`, won ? 'good' : 'bad');
+        scoreTag(o.p, h, E, { note: won ? 'YOUR BET +$5' : 'YOUR BET -$5', kind: won ? 'good' : 'bad' });
       }
-      if (picks.size) { T.stats.sideBets = (T.stats.sideBets || 0) + picks.size; await wait(500); }
+      if (picks.size) { T.stats.sideBets = (T.stats.sideBets || 0) + picks.size; await wait(1100); }
       if (net < 0 && Math.random() < 0.5) speak(someRival(), 'react_bad', {}, { hold: false, ms: 1000 });
     }
 
     // smoke clears
     if (smokeHidden) {
       tx.fx('smoke', { on: false });
-            hud.showDice(smokeHidden.dice, { label: 'SMOKE CLEARS' });
+      hud.showDice(smokeHidden.dice, { label: 'SMOKE CLEARS' });
       await showResult(player, smokeHidden.hand, E, { quick: true });
       if (effective(smokeHidden.hand, E).instantWin && inRound.includes(player)) instant = player;
-    }
-
-    // dog / pedestrian: one roller gets bumped and re-rolls
-    if ((E.dog || E.nudge) && entries.length > 1 && !instant) {
-      const victim = pick(entries);
-      tx.fx(E.dog ? 'dog' : 'pedestrian', { seat: victim.id.id });
-      hud.banner(E.dog ? `<b>THE DOG</b> knocks ${tName(victim.id)}'s dice — re-roll!` : `<b>EXCUSE ME</b> — ${tName(victim.id)}'s die got nudged`, 1500);
-      await wait(700);
-      if (victim.id.isPlayer) {
-        if (E.nudge && smokeHidden == null) {
-          const d0 = T.lastRoll && T.lastRoll.id === 'player' && T.lastRoll.dice ? T.lastRoll.dice : rollRandom();
-          const i = Math.floor(Math.random() * 3);
-          const rr = await tx.rerollDice([i], { fx: 'auto', seat: 'player' }, d0);
-          const h2 = evaluate(rr.dice);
-          victim.hand = h2.reroll ? (await playerTurn(E, { moves: false })).hand : h2;
-        } else victim.hand = (await playerTurn(E, { moves: false, label: 'RE-ROLL' })).hand;
-        await showResult(player, victim.hand, E, { quick: true });
-      } else {
-        const res = await rollRivals([victim.id], E);
-        victim.hand = res.get(victim.id).hand;
-        await showResult(victim.id, victim.hand, E, { quick: true });
-      }
     }
 
     // --- resolve + shoot-offs ---
@@ -815,7 +865,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
     while (!winner && res && res.tie) {
       const tied = res.tie;
       if (++shootoffs > 4) { winner = pick(tied); hud.banner(`<b>COIN FLIP</b> — ${tName(winner)} takes it`, 1300); await wait(700); break; }
-      await hud.stamp('shootoff', { ms: 900, who: tied.map(tName).join(' vs ') });
+      await hud.stamp('shootoff', { ms: 1300, who: tied.map(tName).join(' vs ') });
       const loudT = tied.find(t => !t.isPlayer);
       if (loudT) await speak(loudT, 'shootoff', {}, { ms: 1000 });
       tx.clearDice();
@@ -828,7 +878,7 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
       const tr = tied.filter(t => !t.isPlayer);
       if (tr.length) {
         const rr = await rollRivals(tr, E);
-        for (const t of tr) { const h = rr.get(t).hand; again.push({ id: t, hand: h }); hud.handTag(t.id, handLabel(h, E.lowball), handKind(h, E.lowball)); }
+        for (const t of tr) { const h = rr.get(t).hand; again.push({ id: t, hand: h }); scoreTag(t, h, E, { dice: rr.get(t).dice }); }
         const best = again.filter(a => !a.id.isPlayer).sort((a, b) => (effective(b.hand, E).rank || 0) - (effective(a.hand, E).rank || 0))[0];
         if (best) await showResult(best.id, best.hand, E, { quick: true });
       }
@@ -839,8 +889,8 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
     endEvent(E);
     if (!winner) {
       carry = pot; pot = 0;
-      hud.banner('<b>EVERYBODY CRAPPED OUT</b> — pot rolls over!', 1600);
-      await wait(1300);
+      hud.banner('<b>EVERYBODY CRAPPED OUT</b> — pot rolls over!', 2000);
+      await wait(1800);
       tx.clearDice();
       return;
     }
@@ -863,7 +913,9 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
       setPot(pot * 2); hud.cashPop('pot', pot / 2); await wait(700);
     }
     const amount = pot;
-    hud.banner(`<b>${winner.isPlayer ? 'YOU TAKE' : winner.name + ' takes'}</b> the pot <em>$${amount}</em>${uncontested ? ' — nobody wanted it' : ''}`, 1500);
+    const how = winHand && !uncontested ? ` with ${handLabel(winHand, E.lowball)}` : '';
+    hud.winTag(winner.isPlayer ? 'player' : winner.id);
+    hud.banner(`<b>${winner.isPlayer ? 'YOU TAKE' : winner.name + ' takes'}</b> the pot <em>$${amount}</em>${how}${uncontested ? ' — nobody wanted it' : ''}`, 2400);
     if (!winner.isPlayer) { safePose(winner.id, 'win'); prep(winner, 'win'); }
     ui.ching();
     if (winner.isPlayer && tx.mock) vib(HAPTIC.potWin);
@@ -993,7 +1045,8 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
   await wait(300);
   for (;;) {
     await round();
-    hud.clearCallouts(); hud.clearHandTags(); hud.setEventChip(null);
+    await wait(PACE.betweenRounds); // the scores stay posted for a beat before the table resets
+    hud.clearCallouts(); hud.clearHandTags(); hud.hideDice(); hud.setEventChip(null);
     await checkBroke();
     if (player.cash <= 0 && !(await offerItems())) {
       hud.setPlaying(false);
@@ -1005,6 +1058,8 @@ export async function runGame({ tx, hud, cast, rivals, pool = [], quirks = [] })
       hud.setPlaying(false);
       return { result: 'won', rounds: T.state.round, cash: player.cash };
     }
-    await wait(300);
+    // a couple of times a match, something happens at the cookout — only here, between rounds
+    if ((T.state.round >= nextHappening || T.forceEvent) && happenings < PACE.happeningMax) await happening();
+    await wait(500);
   }
 }

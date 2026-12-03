@@ -62,7 +62,7 @@ export function eggTarget(char, candidates, chanceMul = 1) {
   return pick(candidates).id;
 }
 export function wantsToReact(char, mul = 1) { return Math.random() < pers(char).react * mul; }
-export function thinkTime(char) { return 140 + (1 - pers(char).aggro) * 200; }
+export function thinkTime(char) { return 450 + (1 - pers(char).aggro) * 450; } // slow enough to follow who does what
 
 // Player doubled (or a rival forced a raise) on `hand`: does this rival match the extra?
 export function callsDouble(char, hand, { extra, bankroll, tilted = false, lowball = false, rolled = null } = {}) {

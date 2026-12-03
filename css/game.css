@@ -355,6 +355,22 @@ body { font-family: var(--display); color: var(--ink); user-select: none; -webki
 .hand-tag.win { background: var(--mustard); color: var(--ink); border-color: var(--ink); font-size: 18px; }
 .hand-tag.bad { background: var(--grey); color: var(--ink); border-color: var(--ink); }
 .hand-tag.pop { animation: popin .25s cubic-bezier(.3,1.8,.5,1); }
+/* everybody's dice + score, posted by their seat until the round is over */
+.hand-tag { display: flex; align-items: center; gap: 6px; }
+.hand-tag .ht-dice { display: inline-flex; gap: 3px; }
+.hand-tag .md { width: 17px; height: 17px; background: var(--cream); border: 2px solid var(--ink); border-radius: 22%; display: grid;
+  grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 1px; box-sizing: border-box; }
+.hand-tag .md b { display: block; margin: 12%; border-radius: 50%; }
+.hand-tag .md b.on { background: var(--ink); }
+.hand-tag.win { box-shadow: 0 0 0 3px var(--ink), 0 0 18px 4px var(--mustard); }
+.hand-tag.win .md { width: 19px; height: 19px; }
+.dice-strip .p-score { font: 18px var(--comic); letter-spacing: 1px; background: var(--ink); color: var(--cream); border: 2px solid var(--cream);
+  padding: 1px 10px; margin-top: 3px; box-shadow: 3px 3px 0 rgba(17,17,17,.6); white-space: nowrap; transform: rotate(1.5deg); }
+.dice-strip .p-score.good { background: var(--mint); color: var(--ink); border-color: var(--ink); }
+.dice-strip .p-score.bad { background: var(--grey); color: var(--ink); border-color: var(--ink); }
+.dice-strip .p-score.win { background: var(--mustard); color: var(--ink); border-color: var(--ink); font-size: 21px; box-shadow: 0 0 0 3px var(--ink), 0 0 18px 4px var(--mustard); }
+.dice-strip .p-score.pop { animation: popin .25s cubic-bezier(.3,1.8,.5,1); }
+.sidebets .sb-sub { font: 12px var(--comic); letter-spacing: .5px; opacity: .85; margin: -2px 0 4px; text-align: center; }
 
 /* ---------- player bubble ---------- */
 .bubble.player { background: var(--mustard); }

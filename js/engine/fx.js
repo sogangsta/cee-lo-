@@ -904,7 +904,7 @@ export function createFX(T) {
       P.glow.spawn({ x: p.x, y: p.y, z: p.z, size: 0.2, size1: 0.35, life: 0.35, alpha: 0.6, color: lin(kind === 'auto' ? '#FFD84A' : '#FFFFFF') });
     }
     if (kind === 'auto') burstAt('LUCKY!', at(idx[0] ?? 0).add(V(0, 0.2, 0)), { bg: '#FFD84A', color: '#111', size: 0.75 });
-    if (kind === 'mulligan') burstAt('MULLIGAN!', at(idx[0] ?? 0).add(V(0, 0.2, 0)), { bg: '#6FD3B4', color: '#111', size: 0.75 });
+    if (kind === 'mulligan') burstAt('RE-ROLL!', at(idx[0] ?? 0).add(V(0, 0.2, 0)), { bg: '#6FD3B4', color: '#111', size: 0.75 });
     startPhysics({ style: 'hop' });
   }
 

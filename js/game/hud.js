@@ -14,7 +14,7 @@ const STAMP_ART = { stakes: 'stakesup', double: 'doubledown', heat: 'onfire', wa
 const SMALL_STAMPS = new Set(['rollagain', 'offboard', 'cocked', 'fizzle', 'blocked', 'jinx', 'penalty', 'smoke', 'bonus', 'heat', 'roasted']);
 const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 export const ITEMS = { chain: { name: 'CHAIN', value: 20 }, kicks: { name: 'KICKS', value: 15 }, watch: { name: 'WATCH', value: 10 }, shades: { name: 'SHADES', value: 5 } };
-const POWERS = { mulligan: 'MULLIGAN', block: 'BLOCK', hype: 'HYPE' };
+const POWERS = { mulligan: 'RE-ROLL', block: 'BLOCK', hype: 'HYPE' };
 
 const probeCache = new Map();
 export function probe(url) {
@@ -271,14 +271,22 @@ export function createHud(root, { speed = 1 } = {}) {
     for (const it of list) { const c = h('span', 'item-chip txt ' + it.state, ITEMS[it.id] ? ITEMS[it.id].name : it.id); el.appendChild(c); }
   }
   // hand result tags above rival badges
-  function handTag(seat, text, kind = '') {
+  const miniDie = v => `<i class="md">${Array.from({ length: 9 }, (_, i) => `<b class="${PIPS[v] && PIPS[v].includes(i) ? 'on' : ''}"></b>`).join('')}</i>`;
+  // result tag over a rival's badge: their three dice + the score (stays up until the round is over)
+  function handTag(seat, text, kind = '', dice = null) {
     const s = seats.get(seat); if (!s) return;
     if (!s.tag) { s.tag = h('div', 'hand-tag'); tagsEl.appendChild(s.tag); }
-    s.tag.className = 'hand-tag ' + kind; s.tag.textContent = text;
+    s.tag.className = 'hand-tag ' + kind + (dice ? ' has-dice' : '');
+    s.tag.innerHTML = (dice ? `<span class="ht-dice">${dice.map(miniDie).join('')}</span>` : '') + `<span class="ht-txt">${esc(text)}</span>`;
     s.tag.classList.remove('pop'); void s.tag.offsetWidth; s.tag.classList.add('pop');
     layoutHud();
   }
-  function clearHandTags() { for (const s of seats.values()) if (s.tag) { s.tag.remove(); s.tag = null; } }
+  function clearHandTags() { for (const s of seats.values()) if (s.tag) { s.tag.remove(); s.tag = null; } setPlayerScore(null); }
+  // the winner's score lights up
+  function winTag(seat) {
+    if (seat === 'player') { if (pScore) { pScore.kind = 'win'; paintScore(); } return; }
+    const s = seats.get(seat); if (s && s.tag) { s.tag.classList.add('win'); s.tag.classList.remove('pop'); void s.tag.offsetWidth; s.tag.classList.add('pop'); }
+  }
 
   // ---------- speech bubbles ----------
   function say(seat, text, ms) {
@@ -452,11 +460,26 @@ export function createHud(root, { speed = 1 } = {}) {
 
   // ---------- dice strip (player's dice; tap a die to pick it) ----------
   function dieHtml(v) { return `<div class="sd" data-v="${v}">${Array.from({ length: 9 }, (_, i) => `<i class="${PIPS[v] && PIPS[v].includes(i) ? 'on' : ''}"></i>`).join('')}</div>`; }
+  let pScore = null; // {text, kind}: your score, posted by your dice
+  function paintScore() {
+    let el = $('.p-score', stripEl);
+    if (!pScore) { if (el) el.remove(); return; }
+    if (!el) { el = h('div', 'p-score'); stripEl.appendChild(el); }
+    el.className = 'p-score ' + (pScore.kind || '');
+    el.textContent = pScore.text;
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  }
+  function setPlayerScore(text, kind = '', dice = null) {
+    pScore = text ? { text, kind } : null;
+    if (text && dice && stripEl.classList.contains('hidden')) showDice(dice);
+    else paintScore();
+  }
   function showDice(dice, { label = 'YOUR DICE', changed = [], hidden = false } = {}) {
     stripEl.className = 'dice-strip' + (hidden ? ' smoke' : '');
     stripEl.innerHTML = `<small>${esc(label)}</small><div class="sd-row">${dice.map((v, i) => `<button type="button" class="sd-btn${changed.includes(i) ? ' changed' : ''}" data-i="${i}">${hidden ? '<div class="sd q">?</div>' : dieHtml(v)}</button>`).join('')}</div>`;
+    paintScore();
   }
-  function hideDice() { stripEl.className = 'dice-strip hidden'; stripEl.innerHTML = ''; }
+  function hideDice() { stripEl.className = 'dice-strip hidden'; stripEl.innerHTML = ''; pScore = null; }
   function pickDie(dice, label = 'TAP A DIE TO RE-ROLL') {
     showDice(dice, { label });
     stripEl.classList.add('pick');
@@ -504,34 +527,35 @@ export function createHud(root, { speed = 1 } = {}) {
   function decision({ double = null, mulligan = false, ms = 3000 }) {
     const buttons = [];
     if (double != null) buttons.push({ value: 'double', cls: 'raise dbl', html: `<span>DOUBLE</span><b>+$${double}</b>` });
-    if (mulligan) buttons.push({ value: 'mulligan', cls: 'mull', html: '<span>MULLIGAN</span>' });
-    buttons.push({ value: null, cls: 'sit', label: 'ROLL ON', isDefault: true });
-    return promptCard({ title: double != null ? 'DOUBLE DOWN?' : 'MULLIGAN?', sub: double != null ? 'Everybody still in must match the extra or fold' : 'Re-roll one die you pick', buttons, ms, timer: 'skippable', pauseName: 'double', cls: 'decision',
+    if (mulligan) buttons.push({ value: 'mulligan', cls: 'mull', html: '<span>RE-ROLL</span><b>1 DIE</b>' });
+    buttons.push({ value: null, cls: 'sit', label: double != null ? 'NO THANKS' : 'KEEP IT', isDefault: true });
+    return promptCard({ title: double != null ? 'STRONG HAND — DOUBLE DOWN?' : 'WEAK HAND — RE-ROLL A DIE?',
+      sub: double != null ? `Throw in $${double} more. Everybody still in has to match it or fold.` : 'Uses 1 power-up. Tap the die you want to throw again.', buttons, ms, timer: 'skippable', pauseName: 'double', cls: 'decision',
       auto: () => { const r = Math.random(); return double != null && r < 0.4 ? 'double' : mulligan && r > 0.85 ? 'mulligan' : null; } });
   }
-  function matchOrFold({ title, sub = '', amount, ms = 4000, canMatch = true }) {
+  function matchOrFold({ title, sub = '', amount, ms = 5000, canMatch = true }) {
     return promptCard({ title, sub, ms, timer: 'plain', pauseName: 'matchfold', cls: 'matchfold',
       buttons: [{ value: 'match', cls: 'match', html: `<span>MATCH</span><b>$${amount}</b>`, isDefault: canMatch, disabled: !canMatch }, { value: 'fold', cls: 'sit', label: 'FOLD', isDefault: !canMatch }],
       auto: () => (canMatch && Math.random() < 0.8 ? 'match' : 'fold') });
   }
-  function blockPrompt(moveName, ms = 2200) {
-    return promptCard({ title: `BLOCK ${moveName}?`, sub: 'Spend a power-up charge', ms, timer: 'plain', pauseName: 'block', cls: 'blockp',
+  function blockPrompt(moveName, ms = 3200) {
+    return promptCard({ title: `BLOCK ${moveName}?`, sub: 'Uses 1 power-up to stop it', ms, timer: 'plain', pauseName: 'block', cls: 'blockp',
       buttons: [{ value: true, cls: 'raise', html: '<span>BLOCK!</span>' }, { value: false, cls: 'sit', label: 'TAKE IT', isDefault: true }],
       auto: () => Math.random() < 0.5 });
   }
 
   // ---------- roast battle ----------
-  function roastBattle({ rivalName, options, ms = 4000 }) { // options: [{tier, caption}]
+  function roastBattle({ rivalName, options, ms = 6000 }) { // options: [{tier, caption}]
     return promptCard({ title: `COMEBACK ON ${rivalName.toUpperCase()}!`, ms, timer: 'plain', pauseName: 'roast', cls: 'roast',
       buttons: options.map(o => ({ value: o, cls: 'cb', label: o.caption })),
       auto: () => options[Math.floor(Math.random() * options.length)] });
   }
 
   // ---------- side bets ----------
-  function sideBets(list, { stake = 5, ms = 3000 } = {}) { // list: [{seat, char, name}] -> Map seat -> 'back'|'fade'
+  function sideBets(list, { stake = 5, ms = 5500 } = {}) { // list: [{seat, char, name}] -> Map seat -> 'back'|'fade'
     return new Promise(async resolve => {
       const picks = new Map();
-      sideEl.innerHTML = `<div class="sb-title">SIDE BETS · $${stake} · 1:1</div><div class="sb-list"></div><div class="pc-timer"><i></i></div>`;
+      sideEl.innerHTML = `<div class="sb-title">SIDE BET? · $${stake} each</div><div class="sb-sub">BACK = they roll point 5+, trips or 4-5-6 · FADE = they don't</div><div class="sb-list"></div><div class="pc-timer"><i></i></div>`;
       for (const r of list) {
         const pill = h('div', 'sb-pill');
         pill.style.setProperty('--accent', (cast[r.char] && cast[r.char].accent) || '#E3A92B');
@@ -738,7 +762,7 @@ export function createHud(root, { speed = 1 } = {}) {
   const hud = {
     attach(t, c) { table = t; cast = c || {}; },
     wait, skip, setCash, cashPop, setRivals, addRival, setRivalCash, markRival, removeRival, setHeat, setTilt, giveItem, setPlayerItems,
-    handTag, clearHandTags, say, sayPlayer, clearBubbles,
+    handTag, clearHandTags, winTag, setPlayerScore, say, sayPlayer, clearBubbles,
     setPot, banner, hideBanner, stamp, pointCallout, clearCallouts, eventCard, setEventChip, moveSplash, coachMark,
     setPower, showDice, hideDice, pickDie, decision, matchOrFold, blockPrompt, roastBattle, sideBets, putUp, closePrompts,
     setCrowdMeter, fxFallback, askCall, askBet, hideBetbar, showHand,
