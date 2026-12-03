@@ -1,58 +1,76 @@
 [
  {
   "id": "lofi_day_1",
-  "bpm": 85.22,
-  "beat_offset_s": 0.16,
+  "bpm": 85.0,
+  "beat_offset_s": 10.6115,
   "mood": "lofi_day_1",
-  "loop_start_s": 0.528,
-  "loop_end_s": 28.6888,
+  "loop_start_s": 10.6115,
+  "loop_end_s": 100.9644,
   "file": "assets/audio/music/lofi_day_1.mp3",
-  "duration_s": 30.02
+  "duration_s": 120.03
  },
  {
   "id": "lofi_day_2",
-  "bpm": 89.29,
-  "beat_offset_s": 0.912,
+  "bpm": 90.0,
+  "beat_offset_s": 0.685,
   "mood": "lofi_day_2",
-  "loop_start_s": 1.568,
-  "loop_end_s": 28.4467,
+  "loop_start_s": 0.685,
+  "loop_end_s": 107.3517,
   "file": "assets/audio/music/lofi_day_2.mp3",
-  "duration_s": 30.02
+  "duration_s": 120.03
  },
  {
   "id": "lofi_tension",
-  "bpm": 93.75,
-  "beat_offset_s": 0.496,
+  "bpm": 95.0,
+  "beat_offset_s": 12.0163,
   "mood": "lofi_tension",
-  "loop_start_s": 0.848,
-  "loop_end_s": 29.008,
+  "loop_start_s": 12.0163,
+  "loop_end_s": 113.0689,
   "file": "assets/audio/music/lofi_tension.mp3",
-  "duration_s": 30.02
+  "duration_s": 120.03
  },
  {
   "id": "lofi_sunset",
-  "bpm": 79.79,
-  "beat_offset_s": 0.688,
+  "bpm": 80.0,
+  "beat_offset_s": 11.2733,
   "mood": "lofi_sunset",
-  "loop_start_s": 1.44,
-  "loop_end_s": 28.5111,
+  "loop_start_s": 11.2733,
+  "loop_end_s": 95.2733,
   "file": "assets/audio/music/lofi_sunset.mp3",
-  "duration_s": 30.02
+  "duration_s": 120.03
  },
  {
   "id": "sting_win",
-  "bpm": 110.29,
-  "beat_offset_s": 0.832,
+  "bpm": 99.38,
+  "beat_offset_s": 0.65,
   "mood": "sting_win",
   "file": "assets/audio/music/sting_win.mp3",
-  "duration_s": 8.02
+  "duration_s": 8.05
  },
  {
   "id": "sting_broke",
-  "bpm": 75.0,
-  "beat_offset_s": 1.808,
+  "bpm": 80.75,
+  "beat_offset_s": 0.116,
   "mood": "sting_broke",
   "file": "assets/audio/music/sting_broke.mp3",
-  "duration_s": 6.02
+  "duration_s": 6.03
+ },
+ {
+  "id": "lofi_lights",
+  "bpm": 88.0,
+  "beat_offset_s": 2.0666,
+  "mood": "lofi_lights",
+  "loop_start_s": 2.0666,
+  "loop_end_s": 100.2484,
+  "file": "assets/audio/music/lofi_lights.mp3",
+  "duration_s": 120.03
+ },
+ {
+  "id": "sting_456",
+  "bpm": 92.29,
+  "beat_offset_s": 0.07,
+  "mood": "sting_456",
+  "file": "assets/audio/music/sting_456.mp3",
+  "duration_s": 4.05
  }
 ]
