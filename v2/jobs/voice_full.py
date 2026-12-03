@@ -33,7 +33,23 @@ def tts_text(t):
     t=re.sub(r"\$(\d+)", lambda m: f"{m.group(1)} dollar" + ("" if m.group(1)=="1" else "s"), t)
     return re.sub(r"\s+"," ",t).strip()
 index={}
+import requests
+try:
+    tree=requests.get("https://huggingface.co/api/datasets/kylenb/ceelo-fi-audio/tree/main/voice",timeout=30).json()
+    for t in tree if isinstance(tree,list) else []:
+        if t.get("path","").endswith(".json") and "index_" in t["path"]:
+            ix=requests.get("https://huggingface.co/datasets/kylenb/ceelo-fi-audio/resolve/main/"+t["path"],timeout=30).json()
+            for c,v in ix.items():
+                if c in CHARS: index.setdefault(c,{}).update(v)
+except Exception: traceback.print_exc()
+print("already done:",{c:len(v) for c,v in index.items()},flush=True)
+api=HfApi(); TAG="_".join(CHARS)
+def push(msg):
+    json.dump(index,open(f"{OUT}/index_{TAG}.json","w"),indent=0)
+    api.upload_folder(folder_path=OUT,path_in_repo="voice",repo_id="kylenb/ceelo-fi-audio",repo_type="dataset",commit_message=msg)
+n_new=0
 for i,l in enumerate(LINES):
+    if l["caption"] in index.get(l["char"],{}): continue
     ch=l["char"]; ref,rt=refs[ch]; txt=tts_text(l["text_tts"])
     if not txt: continue
     h=hashlib.sha1((ch+"|"+l["caption"]).encode()).hexdigest()[:12]
@@ -43,9 +59,9 @@ for i,l in enumerate(LINES):
         w,sr=base.generate_voice_clone(**{k:v for k,v in kw.items() if k in sig.parameters} )
         sf.write(wav,w[0],sr)
         subprocess.run(["ffmpeg","-y","-loglevel","error","-i",wav,"-af","silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5","-ac","1","-b:a","64k",mp3],check=True)
-        index.setdefault(ch,{})[l["caption"]]=f"assets/audio/voice/{ch}/{h}.mp3"
+        index.setdefault(ch,{})[l["caption"]]=f"assets/audio/voice/{ch}/{h}.mp3"; n_new+=1
         if i%25==0: print(i,len(LINES),ch,txt[:40],flush=True)
+        if n_new%50==0: push(f"voice {TAG} partial {n_new}")
     except Exception: traceback.print_exc()
-json.dump(index,open(f"{OUT}/index_{'_'.join(CHARS)}.json","w"),indent=0)
-HfApi().upload_folder(folder_path=OUT,path_in_repo="voice",repo_id="kylenb/ceelo-fi-audio",repo_type="dataset",commit_message="voice "+",".join(CHARS))
+push(f"voice {TAG} final")
 print("UPLOADED",sum(len(v) for v in index.values()),flush=True)
