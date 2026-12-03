@@ -1,0 +1,13 @@
+{
+  "image": "js/engine/placeholder/bbq_yard.webp",
+  "width": 2576, "height": 1437,
+  "cardboard": { "corners_px": [[890, 828], [1700, 836], [2070, 1295], [530, 1290]], "size_m": [1.4, 1.0] },
+  "seats": [
+    { "id": "far",       "anchor_px": [1300, 790], "scale_hint": 1.0 },
+    { "id": "left",      "anchor_px": [420, 1060], "scale_hint": 1.0 },
+    { "id": "right",     "anchor_px": [2180, 1060], "scale_hint": 1.0 },
+    { "id": "far_left",  "anchor_px": [960, 785],  "scale_hint": 1.0 },
+    { "id": "far_right", "anchor_px": [1640, 790], "scale_hint": 1.0 }
+  ],
+  "_note": "ENGINE placeholder used only until assets/levels/bbq_yard.json exists"
+}

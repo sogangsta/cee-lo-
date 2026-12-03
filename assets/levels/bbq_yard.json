@@ -1,0 +1,97 @@
+{
+ "image": "assets/levels/bbq_yard.webp",
+ "width": 2576,
+ "height": 1437,
+ "cardboard": {
+  "corners_px": [
+   [
+    900.9,
+    828.6
+   ],
+   [
+    1692.5,
+    824.6
+   ],
+   [
+    2072.0,
+    1289.0
+   ],
+   [
+    508.7,
+    1297.9
+   ]
+  ],
+  "size_m": [
+   1.4,
+   1.0
+  ]
+ },
+ "seats": [
+  {
+   "id": "far",
+   "anchor_px": [
+    1294,
+    780
+   ],
+   "height_px": 557,
+   "scale_hint": 0.97,
+   "ground_m": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "id": "left",
+   "anchor_px": [
+    779,
+    850
+   ],
+   "height_px": 651,
+   "scale_hint": 1.133,
+   "ground_m": [
+    -0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "right",
+   "anchor_px": [
+    1814,
+    842
+   ],
+   "height_px": 663,
+   "scale_hint": 1.154,
+   "ground_m": [
+    0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "far_left",
+   "anchor_px": [
+    1040,
+    782
+   ],
+   "height_px": 557,
+   "scale_hint": 0.969,
+   "ground_m": [
+    -0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "far_right",
+   "anchor_px": [
+    1550,
+    778
+   ],
+   "height_px": 562,
+   "scale_hint": 0.977,
+   "ground_m": [
+    0.5,
+    1.22
+   ]
+  }
+ ],
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height)."
+}

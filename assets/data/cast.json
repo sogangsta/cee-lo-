@@ -1,0 +1,262 @@
+{
+ "snake_eyes": {
+  "name": "Snake Eyes",
+  "accent": "#6FD3B4",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/snake_eyes_idle.webp",
+    "w": 667,
+    "h": 1024,
+    "foot_px": [
+     337,
+     1019
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/snake_eyes_shake.webp",
+    "w": 686,
+    "h": 1024,
+    "foot_px": [
+     341,
+     1019
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/snake_eyes_trash.webp",
+    "w": 605,
+    "h": 1024,
+    "foot_px": [
+     378,
+     1019
+    ]
+   },
+   "win": {
+    "src": "assets/chars/snake_eyes_win.webp",
+    "w": 552,
+    "h": 1024,
+    "foot_px": [
+     250,
+     1019
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/snake_eyes_broke.webp",
+    "w": 398,
+    "h": 1024,
+    "foot_px": [
+     199,
+     1019
+    ]
+   }
+  },
+  "face": "assets/chars/snake_eyes_face.webp"
+ },
+ "glitch": {
+  "name": "Glitch",
+  "accent": "#FF3E9A",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/glitch_idle.webp",
+    "w": 646,
+    "h": 1024,
+    "foot_px": [
+     338,
+     1019
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/glitch_shake.webp",
+    "w": 693,
+    "h": 1024,
+    "foot_px": [
+     336,
+     1019
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/glitch_trash.webp",
+    "w": 728,
+    "h": 1024,
+    "foot_px": [
+     333,
+     1019
+    ]
+   },
+   "win": {
+    "src": "assets/chars/glitch_win.webp",
+    "w": 528,
+    "h": 1024,
+    "foot_px": [
+     264,
+     1019
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/glitch_broke.webp",
+    "w": 537,
+    "h": 1024,
+    "foot_px": [
+     269,
+     1019
+    ]
+   }
+  },
+  "face": "assets/chars/glitch_face.webp"
+ },
+ "professor": {
+  "name": "The Professor",
+  "accent": "#E3A92B",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/professor_idle.webp",
+    "w": 665,
+    "h": 1024,
+    "foot_px": [
+     320,
+     1019
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/professor_shake.webp",
+    "w": 654,
+    "h": 1024,
+    "foot_px": [
+     324,
+     1019
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/professor_trash.webp",
+    "w": 719,
+    "h": 1024,
+    "foot_px": [
+     436,
+     1019
+    ]
+   },
+   "win": {
+    "src": "assets/chars/professor_win.webp",
+    "w": 413,
+    "h": 1024,
+    "foot_px": [
+     206,
+     1019
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/professor_broke.webp",
+    "w": 470,
+    "h": 1024,
+    "foot_px": [
+     234,
+     1019
+    ]
+   }
+  },
+  "face": "assets/chars/professor_face.webp"
+ },
+ "boxcars": {
+  "name": "Boxcars",
+  "accent": "#8F9098",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/boxcars_idle.webp",
+    "w": 703,
+    "h": 1024,
+    "foot_px": [
+     352,
+     1019
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/boxcars_shake.webp",
+    "w": 708,
+    "h": 1024,
+    "foot_px": [
+     356,
+     1019
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/boxcars_trash.webp",
+    "w": 633,
+    "h": 1024,
+    "foot_px": [
+     256,
+     1019
+    ]
+   },
+   "win": {
+    "src": "assets/chars/boxcars_win.webp",
+    "w": 672,
+    "h": 1024,
+    "foot_px": [
+     334,
+     1019
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/boxcars_broke.webp",
+    "w": 519,
+    "h": 1024,
+    "foot_px": [
+     262,
+     1019
+    ]
+   }
+  },
+  "face": "assets/chars/boxcars_face.webp"
+ },
+ "hot_hand": {
+  "name": "Hot Hand",
+  "accent": "#8C6A7A",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/hot_hand_idle.webp",
+    "w": 598,
+    "h": 1024,
+    "foot_px": [
+     298,
+     1019
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/hot_hand_shake.webp",
+    "w": 563,
+    "h": 1024,
+    "foot_px": [
+     275,
+     1019
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/hot_hand_trash.webp",
+    "w": 633,
+    "h": 1024,
+    "foot_px": [
+     326,
+     1019
+    ]
+   },
+   "win": {
+    "src": "assets/chars/hot_hand_win.webp",
+    "w": 535,
+    "h": 1024,
+    "foot_px": [
+     228,
+     1019
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/hot_hand_broke.webp",
+    "w": 499,
+    "h": 1024,
+    "foot_px": [
+     249,
+     1019
+    ]
+   }
+  },
+  "face": "assets/chars/hot_hand_face.webp"
+ }
+}

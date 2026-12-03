@@ -1,7 +1,7 @@
-# DEAD MONEY
-Photoreal 1994 LA street Cee-lo for phones: hold, shake, release to throw. Work in progress.
+# Win the BBQ
 
-- Game: index.html (Three.js + cannon-es)
-- Art: assets/ (Figma Weave: Nano Banana Pro stills, Kling clips)
-- Voices, SFX and music: open Hugging Face models run locally
-- _project/: asset specs and the generation queue
+Street Cee-lo for your phone. A backyard BBQ in daylight: squat around the cardboard, toss $1/$5/$10/$20 bills into the pot, hold the button, shake the phone and release to throw three 3D dice. The last one with cash wins the BBQ.
+
+- Play: https://kylenb-ceelo-debts.hf.space
+- Plain static site (Three.js + cannon-es vendored, no build step). Serve the repo root with any static server.
+- `old/` holds the previous version (DEAD MONEY).

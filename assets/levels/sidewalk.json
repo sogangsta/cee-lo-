@@ -1,0 +1,97 @@
+{
+ "image": "assets/levels/sidewalk.webp",
+ "width": 2752,
+ "height": 1536,
+ "cardboard": {
+  "corners_px": [
+   [
+    969.8,
+    887.9
+   ],
+   [
+    1820.7,
+    885.0
+   ],
+   [
+    2229.5,
+    1383.9
+   ],
+   [
+    547.5,
+    1392.3
+   ]
+  ],
+  "size_m": [
+   1.4,
+   1.0
+  ]
+ },
+ "seats": [
+  {
+   "id": "far",
+   "anchor_px": [
+    1390,
+    836
+   ],
+   "height_px": 598,
+   "scale_hint": 0.974,
+   "ground_m": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "id": "left",
+   "anchor_px": [
+    839,
+    912
+   ],
+   "height_px": 696,
+   "scale_hint": 1.133,
+   "ground_m": [
+    -0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "right",
+   "anchor_px": [
+    1951,
+    904
+   ],
+   "height_px": 715,
+   "scale_hint": 1.164,
+   "ground_m": [
+    0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "far_left",
+   "anchor_px": [
+    1118,
+    839
+   ],
+   "height_px": 596,
+   "scale_hint": 0.971,
+   "ground_m": [
+    -0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "far_right",
+   "anchor_px": [
+    1666,
+    834
+   ],
+   "height_px": 604,
+   "scale_hint": 0.983,
+   "ground_m": [
+    0.5,
+    1.22
+   ]
+  }
+ ],
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height)."
+}

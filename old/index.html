@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0806">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="DEAD MONEY: street Cee-lo, Los Angeles, 1994. Mature 17+.">
+<title>DEAD MONEY</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/ui/icon.png">
+<link rel="apple-touch-icon" href="assets/ui/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/": "./vendor/addons/",
+  "cannon-es": "./vendor/cannon-es.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vignette"></div>
+
+<div id="hud" class="off">
+  <div id="hud-top">
+    <div id="pager"><img src="assets/ui/pager.png" alt="" crossorigin="anonymous" draggable="false"><div class="lcd"><div class="l1">$0</div><div class="l2"></div></div></div>
+    <div id="potbox"><div class="lbl">POT</div><div id="pot-amt">$0</div><div id="pot-items"></div></div>
+    <div id="hud-btns"><button id="camBtn" class="icon" aria-label="Camera">◐</button><button id="menuBtn" class="icon" aria-label="Menu">≡</button></div>
+    <div id="rail"></div>
+  </div>
+  <div id="throwcard"><img alt="" crossorigin="anonymous" draggable="false"><div class="tc-label"></div></div>
+  <div id="ticker"></div>
+  <div id="chips"></div>
+  <div id="bubble" class="bubble"><img class="bubble-face" alt=""><div class="bubble-body"><div class="bubble-name"></div><div class="bubble-text"></div></div></div>
+  <div id="hud-bottom">
+    <div id="you-box"><img id="you-face" alt=""><div><div id="you-cash">$0</div><div id="you-items"></div><div id="you-status"></div></div></div>
+    <div id="panel" class="panel"></div>
+    <button id="throwBtn" style="display:none" aria-label="Hold, shake, release"><span class="ring"></span><span class="lbl">HOLD<br><small>SHAKE · LET GO</small></span></button>
+  </div>
+</div>
+<img id="hands" alt="">
+<div id="replay"><span>REPLAY</span></div>
+<div id="stamps"></div>
+<div id="scene"></div>
+
+<section id="title" class="screen">
+  <div class="title-bg"></div>
+  <img class="logo" src="assets/ui/logo.png" alt="DEAD MONEY" crossorigin="anonymous" onerror="this.style.display='none';document.getElementById('logo-text').style.display='block'">
+  <h1 id="logo-text" style="display:none">DEAD MONEY</h1>
+  <div class="tag">LOS ANGELES · 1994 · STREET CEE-LO</div>
+  <nav>
+    <button data-go="continue" id="t-continue" class="btn go">CONTINUE</button>
+    <button data-go="new" class="btn">NEW STORY</button>
+    <button data-go="quick" class="btn">QUICK GAME</button>
+    <button data-go="how" class="btn ghost">HOW TO PLAY</button>
+    <button data-go="settings" class="btn ghost">SETTINGS</button>
+  </nav>
+  <div class="rating">MATURE 17+ · strong language, gambling</div>
+</section>
+
+<div id="modals"></div>
+<div id="toasts"></div>
+<div id="grain"></div>
+<div id="fatal"></div>
+<noscript>DEAD MONEY needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
