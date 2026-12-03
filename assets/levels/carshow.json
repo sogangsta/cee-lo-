@@ -1,0 +1,173 @@
+{
+ "image": "assets/levels/carshow.webp",
+ "width": 2752,
+ "height": 1536,
+ "cardboard": {
+  "corners_px": [
+   [
+    962.5,
+    886.3
+   ],
+   [
+    1809.5,
+    883.4
+   ],
+   [
+    2214.0,
+    1380.3
+   ],
+   [
+    542.1,
+    1389.9
+   ]
+  ],
+  "size_m": [
+   1.4,
+   1.0
+  ]
+ },
+ "seats": [
+  {
+   "id": "far",
+   "anchor_px": [
+    1382,
+    835
+   ],
+   "height_px": 597,
+   "scale_hint": 0.972,
+   "ground_m": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "id": "left",
+   "anchor_px": [
+    831,
+    913
+   ],
+   "height_px": 684,
+   "scale_hint": 1.113,
+   "ground_m": [
+    -0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "right",
+   "anchor_px": [
+    1940,
+    900
+   ],
+   "height_px": 704,
+   "scale_hint": 1.145,
+   "ground_m": [
+    0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "far_left",
+   "anchor_px": [
+    1110,
+    838
+   ],
+   "height_px": 593,
+   "scale_hint": 0.965,
+   "ground_m": [
+    -0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "far_right",
+   "anchor_px": [
+    1656,
+    831
+   ],
+   "height_px": 601,
+   "scale_hint": 0.979,
+   "ground_m": [
+    0.5,
+    1.22
+   ]
+  }
+ ],
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height). crowd = background partygoer spots: anchor_px = where a standing crowd cut-out's foot_px is planted, height_px = on-image pixel height of the whole crowd sprite there (hand-matched to the painted scale, not the cardboard camera). fx rect_px = [x,y,w,h] in image px. key_poly_px / pool_poly_px = ground-plane polygons in image px.",
+ "name": "carshow",
+ "quirks": [
+  "hydraulics"
+ ],
+ "fx": [
+  {
+   "type": "heat_shimmer",
+   "rect_px": [
+    400,
+    740,
+    2000,
+    140
+   ]
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    0,
+    0,
+    2752,
+    300
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "anchor_px": [
+    344,
+    894
+   ],
+   "height_px": 705
+  },
+  {
+   "anchor_px": [
+    900,
+    770
+   ],
+   "height_px": 550
+  },
+  {
+   "anchor_px": [
+    1120,
+    760
+   ],
+   "height_px": 538
+  },
+  {
+   "anchor_px": [
+    1376,
+    720
+   ],
+   "height_px": 488
+  },
+  {
+   "anchor_px": [
+    1650,
+    750
+   ],
+   "height_px": 525
+  },
+  {
+   "anchor_px": [
+    1950,
+    760
+   ],
+   "height_px": 538
+  },
+  {
+   "anchor_px": [
+    2600,
+    965
+   ],
+   "height_px": 794
+  }
+ ],
+ "loop": "assets/levels/carshow_loop.mp4"
+}

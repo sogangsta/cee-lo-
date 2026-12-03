@@ -2,8 +2,8 @@
 // Used only when the real engine is missing or fails to start. Same API as SPEC.
 import { billSrc } from './bills.js';
 
-const CAST_KEYS = ['snake_eyes', 'glitch', 'professor', 'boxcars', 'hot_hand'];
-const NAMES = { snake_eyes: 'Snake Eyes', glitch: 'Glitch', professor: 'The Professor', boxcars: 'Boxcars', hot_hand: 'Hot Hand' };
+const CAST_KEYS = ['snake_eyes', 'glitch', 'professor', 'boxcars', 'hot_hand', 'big_sauce', 'payday', 'cloud', 'coach_mac', 'miss_lucille'];
+const NAMES = { snake_eyes: 'Snake Eyes', glitch: 'Glitch', professor: 'The Professor', boxcars: 'Boxcars', hot_hand: 'Hot Hand', big_sauce: 'Big Sauce', payday: 'Payday', cloud: 'Cloud', coach_mac: 'Coach Mac', miss_lucille: 'Miss Lucille' };
 const DEFAULT_LEVEL = {
   image: 'assets/levels/bbq_yard.webp', width: 2576, height: 1437,
   cardboard: { corners_px: [[880, 830], [1740, 830], [2060, 1290], [530, 1290]], size_m: [1.4, 1.0] },
@@ -43,7 +43,7 @@ export async function createTable(container, { levelUrl, castUrl } = {}) {
   const root = document.createElement('div');
   root.className = 'mock-table';
   root.innerHTML = `<div class="mt-world"><img class="mt-bg" alt=""><div class="mt-board"></div><div class="mt-sprites"></div><div class="mt-pot"></div><div class="mt-dice"></div></div>
-    <div class="mt-label">MOCK TABLE</div><button class="mt-hold" type="button"><span>HOLD</span><small>shake &amp; let go</small></button>`;
+    <div class="mt-label">MOCK TABLE</div><button class="mt-hold" type="button"><span>SHAKE</span><small>then flick</small></button>`;
   container.appendChild(root);
   const world = root.querySelector('.mt-world');
   const bg = root.querySelector('.mt-bg');
@@ -155,18 +155,21 @@ export async function createTable(container, { levelUrl, castUrl } = {}) {
   function setDie(d, v) { d.querySelectorAll('i').forEach((p, i) => p.className = PIPS[v].includes(i) ? 'on' : ''); }
   function clearDice() { diceEl.innerHTML = ''; dice = []; }
 
-  async function throwDice(from) {
-    clearDice();
+  let lastSet = null; // player's last dice (for rerollDice)
+  async function throwDice(from, { clear = true, tint = null } = {}) {
+    if (clear) clearDice();
     const vals = [0, 0, 0].map(() => 1 + Math.floor(Math.random() * 6));
     const off = Math.random() < 0.07;
     const els = vals.map(() => dieEl(1));
     const ds = Math.max(22, Math.min(W, H) * 0.075);
+    const lane = tint ? rnd(-0.2, 0.2) : 0;
     const targets = vals.map((_, i) => {
       if (off && i === 0) { const p = boardPoint(Math.random() < 0.5 ? -0.25 : 1.25, rnd(0.2, 0.8)); return p; }
-      return boardPoint(0.3 + i * 0.2 + rnd(-0.06, 0.06), rnd(0.3, 0.7));
+      return boardPoint(0.3 + i * 0.2 + rnd(-0.06, 0.06) + lane * 0.5, rnd(0.3, 0.7) + lane);
     });
     els.forEach((d, i) => {
       d.style.width = d.style.height = ds + 'px';
+      if (tint) d.style.borderColor = tint;
       d.style.left = from.x + 'px'; d.style.top = from.y + 'px';
       d.style.transition = 'none';
       diceEl.appendChild(d);
@@ -185,7 +188,8 @@ export async function createTable(container, { levelUrl, castUrl } = {}) {
       await sleep(70);
     }
     els.forEach((d, i) => { setDie(d, vals[i]); d.style.transform = `translate(-50%,-50%) rotate(${rnd(-20, 20)}deg)`; });
-    dice = els;
+    dice = clear ? els : dice.concat(els);
+    lastSet = { els, vals };
     const offBoard = targets.some(t => !inBoard(t.x, t.y));
     els.forEach((d, i) => d.classList.toggle('off', !inBoard(targets[i].x, targets[i].y)));
     await sleep(280);
@@ -204,7 +208,7 @@ export async function createTable(container, { levelUrl, castUrl } = {}) {
     return r;
   }
 
-  function playerRoll() {
+  function playerRoll(opts = {}) {
     return new Promise(resolve => {
       clearDice();
       holdBtn.classList.add('show');
@@ -221,7 +225,10 @@ export async function createTable(container, { levelUrl, castUrl } = {}) {
         holdBtn.removeEventListener('pointerdown', down);
         window.removeEventListener('pointerup', up);
         emit('shakeEnd', { duration: performance.now() - t0 });
-        resolve(await throwDice({ x: W / 2, y: H + 20 }));
+        const r = await throwDice({ x: W / 2, y: H + 20 });
+        const T = window.__ceelo || {};
+        r.onBeat = Math.random() < 0.15; r.blessed = r.onBeat || !!T.mockBlessed; r.blown = !!(opts.allowBlow && T.mockBlown);
+        resolve(r);
       };
       holdBtn.addEventListener('pointerdown', down);
       window.addEventListener('pointerup', up);
@@ -263,6 +270,58 @@ export async function createTable(container, { levelUrl, castUrl } = {}) {
     pile.forEach(i => i.remove()); pile = [];
   }
 
+  // ---- pass-1 API (mock versions) ----
+  async function rollMany(list) {
+    clearDice();
+    const tints = ['#FF3E9A', '#6FD3B4', '#E3A92B', '#8C6A7A'];
+    const outs = await Promise.all(list.map(async ({ seat }, i) => {
+      setPose(seat, 'shake');
+      await sleep(200 + i * 90);
+      const a = anchorOnScreen(seat), st = seats.get(seat);
+      const r = await throwDice({ x: a.x, y: a.y + (st ? st.h * 0.5 : 60) }, { clear: false, tint: tints[i % tints.length] });
+      setPose(seat, 'idle');
+      return { seat, ...r };
+    }));
+    return outs;
+  }
+  async function rerollDice(indices, opts = {}) {
+    if (!lastSet) return { dice: [1, 2, 4].map(() => 1 + Math.floor(Math.random() * 6)), offBoard: false };
+    const vals = [...lastSet.vals];
+    for (const i of indices) {
+      const d = lastSet.els[i]; if (!d) continue;
+      for (let k = 0; k < 6; k++) { setDie(d, 1 + Math.floor(Math.random() * 6)); d.style.transform = `translate(-50%,-50%) rotate(${rnd(-180, 180)}deg)`; await sleep(60); }
+      vals[i] = 1 + Math.floor(Math.random() * 6); setDie(d, vals[i]);
+      d.style.outline = '4px solid #FF3E9A';
+    }
+    lastSet.vals = vals;
+    await sleep(200);
+    return { dice: vals, offBoard: false };
+  }
+  const fxLog = [];
+  function fx(name, opts = {}) { fxLog.push(name); return { unsupported: true }; }
+  const heat = {}; let crowd = { n: 0, mood: 'idle' };
+  function setHeat(seat, n) { heat[seat] = n; }
+  function setCrowd(n, mood) { crowd = { n, mood }; }
+  async function arrive(seat, char) {
+    const img = document.createElement('img');
+    img.className = 'mt-sprite'; img.alt = char;
+    const st = { char, img, pose: 'idle' };
+    seats.set(seat, st);
+    img.src = poseSrc(char, 'idle');
+    img.style.opacity = '0';
+    spritesEl.appendChild(img);
+    placeSprite(seat, st);
+    img.style.transform = `translate(${seat.includes('left') ? -120 : 120}vw, 0)`;
+    void img.offsetWidth;
+    img.style.transition = 'transform .8s cubic-bezier(.2,.8,.3,1), opacity .3s';
+    img.style.opacity = '1'; img.style.transform = '';
+    await sleep(850);
+    img.style.transition = '';
+  }
+  const physics = {}; let sticky = null;
+  function setPhysics(o) { Object.assign(physics, o || {}); }
+  function setSticky(z) { sticky = z; }
+
   addEventListener('resize', layout);
   layout();
   bg.onload = layout;
@@ -270,6 +329,8 @@ export async function createTable(container, { levelUrl, castUrl } = {}) {
   return {
     mock: true,
     setSeats, setPose, leaveSeat, rollFor, playerRoll, tossBill, payPot, clearDice, anchorOnScreen, feetOnScreen,
+    rollMany, rerollDice, fx, setHeat, setCrowd, arrive, setPhysics, setSticky,
+    get _mockState() { return { fxLog, heat, crowd, physics, sticky }; },
     on(ev, fn) { (listeners[ev] = listeners[ev] || []).push(fn); },
     off(ev, fn) { listeners[ev] = (listeners[ev] || []).filter(f => f !== fn); },
     get hasBackdrop() { return bgOk; },

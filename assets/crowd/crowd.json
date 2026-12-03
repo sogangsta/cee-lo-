@@ -1,0 +1,155 @@
+[
+ {
+  "id": "crowd_1",
+  "src": "assets/crowd/crowd_1.webp",
+  "w": 204,
+  "h": 600,
+  "foot_px": [
+   102,
+   596
+  ],
+  "idle": {
+   "src": "assets/crowd/crowd_1.webp",
+   "w": 204,
+   "h": 600,
+   "foot_px": [
+    102,
+    596
+   ]
+  }
+ },
+ {
+  "id": "crowd_2",
+  "src": "assets/crowd/crowd_2.webp",
+  "w": 331,
+  "h": 600,
+  "foot_px": [
+   182,
+   596
+  ],
+  "idle": {
+   "src": "assets/crowd/crowd_2.webp",
+   "w": 331,
+   "h": 600,
+   "foot_px": [
+    182,
+    596
+   ]
+  }
+ },
+ {
+  "id": "crowd_3",
+  "src": "assets/crowd/crowd_3.webp",
+  "w": 310,
+  "h": 600,
+  "foot_px": [
+   161,
+   596
+  ],
+  "idle": {
+   "src": "assets/crowd/crowd_3.webp",
+   "w": 310,
+   "h": 600,
+   "foot_px": [
+    161,
+    596
+   ]
+  }
+ },
+ {
+  "id": "crowd_4",
+  "src": "assets/crowd/crowd_4.webp",
+  "w": 197,
+  "h": 600,
+  "foot_px": [
+   88,
+   596
+  ],
+  "idle": {
+   "src": "assets/crowd/crowd_4.webp",
+   "w": 197,
+   "h": 600,
+   "foot_px": [
+    88,
+    596
+   ]
+  }
+ },
+ {
+  "id": "crowd_5",
+  "src": "assets/crowd/crowd_5.webp",
+  "w": 236,
+  "h": 600,
+  "foot_px": [
+   92,
+   596
+  ],
+  "idle": {
+   "src": "assets/crowd/crowd_5.webp",
+   "w": 236,
+   "h": 600,
+   "foot_px": [
+    92,
+    596
+   ]
+  }
+ },
+ {
+  "id": "crowd_6",
+  "src": "assets/crowd/crowd_6.webp",
+  "w": 357,
+  "h": 600,
+  "foot_px": [
+   170,
+   599
+  ],
+  "cropped": true,
+  "idle": {
+   "src": "assets/crowd/crowd_6.webp",
+   "w": 357,
+   "h": 600,
+   "foot_px": [
+    170,
+    599
+   ]
+  }
+ },
+ {
+  "id": "crowd_7",
+  "src": "assets/crowd/crowd_7.webp",
+  "w": 239,
+  "h": 600,
+  "foot_px": [
+   119,
+   596
+  ],
+  "idle": {
+   "src": "assets/crowd/crowd_7.webp",
+   "w": 239,
+   "h": 600,
+   "foot_px": [
+    119,
+    596
+   ]
+  }
+ },
+ {
+  "id": "crowd_8",
+  "src": "assets/crowd/crowd_8.webp",
+  "w": 327,
+  "h": 600,
+  "foot_px": [
+   161,
+   596
+  ],
+  "idle": {
+   "src": "assets/crowd/crowd_8.webp",
+   "w": 327,
+   "h": 600,
+   "foot_px": [
+    161,
+    596
+   ]
+  }
+ }
+]

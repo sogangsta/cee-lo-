@@ -74,3 +74,19 @@ t('rollRandom', () => {
   for (let i = 0; i < 200; i++) { const r = rollRandom(); assert.equal(r.length, 3); r.forEach(v => assert.ok(v >= 1 && v <= 6)); }
 });
 console.log(`rules: ${n} tests passed`);
+
+// ---- pass 1 additions ----
+{
+  const { effective, resolveRound, beatProb, nastiestDie, kindestDie, evaluate: ev } = await import('./rules.js');
+  const ok = (c, m) => { if (!c) { console.error('FAIL', m); process.exitCode = 1; } else console.log('ok', m); };
+  ok(effective(ev([1, 2, 3]), { lowball: true }).instantWin, 'lowball 123 wins');
+  ok(effective(ev([4, 5, 6]), { lowball: true }).instantLoss, 'lowball 456 out');
+  ok(resolveRound([{ id: 'a', hand: ev([2, 2, 1]) }, { id: 'b', hand: ev([3, 3, 3]) }], { lowball: true }).winner === 'a', 'lowball point beats trips');
+  ok(resolveRound([{ id: 'a', hand: ev([2, 2, 1]) }, { id: 'b', hand: ev([2, 2, 6]) }]).winner === 'b', 'normal point 6 beats 1');
+  ok(resolveRound([{ id: 'a', hand: ev([4, 5, 6]) }, { id: 'b', hand: ev([6, 5, 4]) }]).tie.length === 2, 'double 456 tie');
+  const p6 = beatProb(ev([2, 2, 6])), p1 = beatProb(ev([2, 2, 1]));
+  ok(p6 < 0.2 && p1 > 0.8, `beatProb point6=${p6.toFixed(2)} point1=${p1.toFixed(2)}`);
+  ok(beatProb(ev([4, 5, 6])) < 0.05, 'only a tie with 456');
+  ok([0, 1, 2].includes(nastiestDie([5, 5, 6])), 'nastiest die index');
+  ok(kindestDie([2, 2, 1]) === 2, 'kindest die on point 1 is the point die');
+}

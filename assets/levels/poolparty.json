@@ -1,0 +1,277 @@
+{
+ "image": "assets/levels/poolparty.webp",
+ "width": 2752,
+ "height": 1536,
+ "cardboard": {
+  "corners_px": [
+   [
+    970.1,
+    887.3
+   ],
+   [
+    1819.8,
+    884.5
+   ],
+   [
+    2226.5,
+    1382.8
+   ],
+   [
+    549.2,
+    1390.5
+   ]
+  ],
+  "size_m": [
+   1.4,
+   1.0
+  ]
+ },
+ "seats": [
+  {
+   "id": "far",
+   "anchor_px": [
+    1389,
+    836
+   ],
+   "height_px": 599,
+   "scale_hint": 0.975,
+   "ground_m": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "id": "left",
+   "anchor_px": [
+    839,
+    915
+   ],
+   "height_px": 682,
+   "scale_hint": 1.11,
+   "ground_m": [
+    -0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "right",
+   "anchor_px": [
+    1951,
+    900
+   ],
+   "height_px": 710,
+   "scale_hint": 1.155,
+   "ground_m": [
+    0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "far_left",
+   "anchor_px": [
+    1117,
+    840
+   ],
+   "height_px": 593,
+   "scale_hint": 0.965,
+   "ground_m": [
+    -0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "far_right",
+   "anchor_px": [
+    1665,
+    832
+   ],
+   "height_px": 605,
+   "scale_hint": 0.984,
+   "ground_m": [
+    0.5,
+    1.22
+   ]
+  }
+ ],
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height). crowd = background partygoer spots: anchor_px = where a standing crowd cut-out's foot_px is planted, height_px = on-image pixel height of the whole crowd sprite there (hand-matched to the painted scale, not the cardboard camera). fx rect_px = [x,y,w,h] in image px. key_poly_px / pool_poly_px = ground-plane polygons in image px.",
+ "name": "poolparty",
+ "quirks": [
+  "pool",
+  "cannonball"
+ ],
+ "fx": [
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    0,
+    160,
+    2150,
+    140
+   ]
+  },
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    550,
+    500,
+    1450,
+    250
+   ],
+   "density": 0.6
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    570,
+    0,
+    1580,
+    200
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "anchor_px": [
+    224,
+    722
+   ],
+   "height_px": 490
+  },
+  {
+   "anchor_px": [
+    344,
+    808
+   ],
+   "height_px": 598
+  },
+  {
+   "anchor_px": [
+    450,
+    600
+   ],
+   "height_px": 338
+  },
+  {
+   "anchor_px": [
+    1120,
+    800
+   ],
+   "height_px": 588
+  },
+  {
+   "anchor_px": [
+    1650,
+    790
+   ],
+   "height_px": 575
+  },
+  {
+   "anchor_px": [
+    2300,
+    640
+   ],
+   "height_px": 388
+  },
+  {
+   "anchor_px": [
+    1204,
+    439
+   ],
+   "height_px": 136
+  },
+  {
+   "anchor_px": [
+    2236,
+    464
+   ],
+   "height_px": 168
+  }
+ ],
+ "pool_poly_px": [
+  [
+   2068,
+   588
+  ],
+  [
+   2053,
+   571
+  ],
+  [
+   1994,
+   545
+  ],
+  [
+   1887,
+   522
+  ],
+  [
+   1711,
+   498
+  ],
+  [
+   1453,
+   488
+  ],
+  [
+   1107,
+   497
+  ],
+  [
+   855,
+   539
+  ],
+  [
+   647,
+   597
+  ],
+  [
+   507,
+   664
+  ],
+  [
+   478,
+   705
+  ],
+  [
+   509,
+   729
+  ],
+  [
+   557,
+   748
+  ],
+  [
+   684,
+   773
+  ],
+  [
+   838,
+   784
+  ],
+  [
+   1076,
+   781
+  ],
+  [
+   1329,
+   747
+  ],
+  [
+   1626,
+   654
+  ],
+  [
+   1737,
+   639
+  ],
+  [
+   1972,
+   623
+  ],
+  [
+   2031,
+   609
+  ]
+ ],
+ "loop": "assets/levels/poolparty_loop.mp4"
+}

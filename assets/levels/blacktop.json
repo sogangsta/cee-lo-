@@ -1,0 +1,223 @@
+{
+ "image": "assets/levels/blacktop.webp",
+ "width": 2752,
+ "height": 1536,
+ "cardboard": {
+  "corners_px": [
+   [
+    962.8,
+    886.2
+   ],
+   [
+    1810.0,
+    883.3
+   ],
+   [
+    2216.4,
+    1381.0
+   ],
+   [
+    541.4,
+    1389.8
+   ]
+  ],
+  "size_m": [
+   1.4,
+   1.0
+  ]
+ },
+ "seats": [
+  {
+   "id": "far",
+   "anchor_px": [
+    1382,
+    835
+   ],
+   "height_px": 597,
+   "scale_hint": 0.972,
+   "ground_m": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "id": "left",
+   "anchor_px": [
+    831,
+    912
+   ],
+   "height_px": 684,
+   "scale_hint": 1.114,
+   "ground_m": [
+    -0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "right",
+   "anchor_px": [
+    1941,
+    900
+   ],
+   "height_px": 704,
+   "scale_hint": 1.146,
+   "ground_m": [
+    0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "far_left",
+   "anchor_px": [
+    1111,
+    838
+   ],
+   "height_px": 593,
+   "scale_hint": 0.966,
+   "ground_m": [
+    -0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "far_right",
+   "anchor_px": [
+    1657,
+    831
+   ],
+   "height_px": 602,
+   "scale_hint": 0.979,
+   "ground_m": [
+    0.5,
+    1.22
+   ]
+  }
+ ],
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height). crowd = background partygoer spots: anchor_px = where a standing crowd cut-out's foot_px is planted, height_px = on-image pixel height of the whole crowd sprite there (hand-matched to the painted scale, not the cardboard camera). fx rect_px = [x,y,w,h] in image px. key_poly_px / pool_poly_px = ground-plane polygons in image px.",
+ "name": "blacktop",
+ "quirks": [
+  "basketball",
+  "key_bonus"
+ ],
+ "fx": [
+  {
+   "type": "leaves",
+   "rect_px": [
+    1806,
+    0,
+    946,
+    560
+   ]
+  },
+  {
+   "type": "leaves",
+   "rect_px": [
+    843,
+    172,
+    258,
+    224
+   ],
+   "density": 0.5
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    560,
+    0,
+    1330,
+    220
+   ]
+  },
+  {
+   "type": "heat_shimmer",
+   "rect_px": [
+    860,
+    650,
+    1030,
+    160
+   ],
+   "density": 0.7
+  }
+ ],
+ "crowd": [
+  {
+   "anchor_px": [
+    396,
+    791
+   ],
+   "height_px": 576
+  },
+  {
+   "anchor_px": [
+    722,
+    740
+   ],
+   "height_px": 512
+  },
+  {
+   "anchor_px": [
+    1032,
+    705
+   ],
+   "height_px": 469
+  },
+  {
+   "anchor_px": [
+    1307,
+    679
+   ],
+   "height_px": 436
+  },
+  {
+   "anchor_px": [
+    1514,
+    688
+   ],
+   "height_px": 448
+  },
+  {
+   "anchor_px": [
+    1823,
+    722
+   ],
+   "height_px": 490
+  },
+  {
+   "anchor_px": [
+    1978,
+    774
+   ],
+   "height_px": 555
+  },
+  {
+   "anchor_px": [
+    2350,
+    800
+   ],
+   "height_px": 588
+  }
+ ],
+ "key_poly_px": [
+  [
+   0,
+   1275
+  ],
+  [
+   490,
+   1030
+  ],
+  [
+   1330,
+   1030
+  ],
+  [
+   995,
+   1536
+  ],
+  [
+   0,
+   1536
+  ]
+ ],
+ "loop": "assets/levels/blacktop_loop.mp4"
+}

@@ -1,0 +1,9 @@
+{
+ "bbq_yard": "assets/audio/ambience/bbq_yard.mp3",
+ "driveway": "assets/audio/ambience/driveway.mp3",
+ "sidewalk": "assets/audio/ambience/sidewalk.mp3",
+ "blacktop": "assets/audio/ambience/blacktop.mp3",
+ "rooftop": "assets/audio/ambience/rooftop.mp3",
+ "carshow": "assets/audio/ambience/carshow.mp3",
+ "poolparty": "assets/audio/ambience/poolparty.mp3"
+}

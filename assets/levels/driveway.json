@@ -93,5 +93,107 @@
    ]
   }
  ],
- "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height)."
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height). crowd = background partygoer spots: anchor_px = where a standing crowd cut-out's foot_px is planted, height_px = on-image pixel height of the whole crowd sprite there (hand-matched to the painted scale, not the cardboard camera). fx rect_px = [x,y,w,h] in image px. key_poly_px / pool_poly_px = ground-plane polygons in image px.",
+ "name": "driveway",
+ "quirks": [
+  "sprinkler"
+ ],
+ "fx": [
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    0,
+    60,
+    720,
+    240
+   ]
+  },
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    2060,
+    30,
+    692,
+    240
+   ]
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    0,
+    0,
+    2752,
+    150
+   ]
+  },
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    2250,
+    820,
+    500,
+    120
+   ],
+   "density": 0.5
+  }
+ ],
+ "crowd": [
+  {
+   "anchor_px": [
+    300,
+    820
+   ],
+   "height_px": 612
+  },
+  {
+   "anchor_px": [
+    640,
+    800
+   ],
+   "height_px": 588
+  },
+  {
+   "anchor_px": [
+    1000,
+    790
+   ],
+   "height_px": 575
+  },
+  {
+   "anchor_px": [
+    1260,
+    780
+   ],
+   "height_px": 562
+  },
+  {
+   "anchor_px": [
+    1560,
+    790
+   ],
+   "height_px": 575
+  },
+  {
+   "anchor_px": [
+    1800,
+    800
+   ],
+   "height_px": 588
+  },
+  {
+   "anchor_px": [
+    2150,
+    780
+   ],
+   "height_px": 562
+  },
+  {
+   "anchor_px": [
+    2450,
+    760
+   ],
+   "height_px": 538
+  }
+ ],
+ "loop": "assets/levels/driveway_loop.mp4"
 }

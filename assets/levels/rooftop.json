@@ -1,0 +1,194 @@
+{
+ "image": "assets/levels/rooftop.webp",
+ "width": 2752,
+ "height": 1536,
+ "cardboard": {
+  "corners_px": [
+   [
+    974.5,
+    883.8
+   ],
+   [
+    1831.2,
+    882.2
+   ],
+   [
+    2244.6,
+    1387.4
+   ],
+   [
+    545.0,
+    1397.7
+   ]
+  ],
+  "size_m": [
+   1.4,
+   1.0
+  ]
+ },
+ "seats": [
+  {
+   "id": "far",
+   "anchor_px": [
+    1395,
+    832
+   ],
+   "height_px": 605,
+   "scale_hint": 0.985,
+   "ground_m": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "id": "left",
+   "anchor_px": [
+    841,
+    914
+   ],
+   "height_px": 686,
+   "scale_hint": 1.117,
+   "ground_m": [
+    -0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "right",
+   "anchor_px": [
+    1964,
+    895
+   ],
+   "height_px": 722,
+   "scale_hint": 1.175,
+   "ground_m": [
+    0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "far_left",
+   "anchor_px": [
+    1121,
+    838
+   ],
+   "height_px": 598,
+   "scale_hint": 0.973,
+   "ground_m": [
+    -0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "far_right",
+   "anchor_px": [
+    1673,
+    827
+   ],
+   "height_px": 613,
+   "scale_hint": 0.998,
+   "ground_m": [
+    0.5,
+    1.22
+   ]
+  }
+ ],
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height). crowd = background partygoer spots: anchor_px = where a standing crowd cut-out's foot_px is planted, height_px = on-image pixel height of the whole crowd sprite there (hand-matched to the painted scale, not the cardboard camera). fx rect_px = [x,y,w,h] in image px. key_poly_px / pool_poly_px = ground-plane polygons in image px.",
+ "name": "rooftop",
+ "quirks": [
+  "wind",
+  "pigeon"
+ ],
+ "fx": [
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    0,
+    100,
+    2752,
+    300
+   ]
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    0,
+    0,
+    2752,
+    300
+   ]
+  },
+  {
+   "type": "smoke",
+   "rect_px": [
+    2560,
+    450,
+    192,
+    380
+   ],
+   "density": 0.6
+  },
+  {
+   "type": "heat_shimmer",
+   "rect_px": [
+    600,
+    700,
+    1600,
+    150
+   ],
+   "density": 0.5
+  }
+ ],
+ "crowd": [
+  {
+   "anchor_px": [
+    344,
+    929
+   ],
+   "height_px": 749
+  },
+  {
+   "anchor_px": [
+    654,
+    808
+   ],
+   "height_px": 598
+  },
+  {
+   "anchor_px": [
+    963,
+    808
+   ],
+   "height_px": 598
+  },
+  {
+   "anchor_px": [
+    1238,
+    757
+   ],
+   "height_px": 534
+  },
+  {
+   "anchor_px": [
+    1514,
+    774
+   ],
+   "height_px": 555
+  },
+  {
+   "anchor_px": [
+    1720,
+    757
+   ],
+   "height_px": 534
+  },
+  {
+   "anchor_px": [
+    2030,
+    774
+   ],
+   "height_px": 555
+  }
+ ],
+ "loop": "assets/levels/rooftop_loop.mp4"
+}

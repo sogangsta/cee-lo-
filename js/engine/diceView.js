@@ -86,33 +86,61 @@ export function blobTexture() {
   return t;
 }
 
+let _shared = null;
+function shared() {
+  if (_shared) return _shared;
+  const geo = roundedBox(1, 0.17);
+  const grad = toonGradient();
+  // FACE_VALUES lists the value on each BoxGeometry face (+x,-x,+y,-y,+z,-z)
+  const mats = FACE_VALUES.map((v) => new THREE.MeshToonMaterial({ map: faceTexture(v), gradientMap: grad }));
+  const hullMat = new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.BackSide });
+  _shared = { geo, mats, hullMat, blobTex: blobTexture() };
+  return _shared;
+}
+
+// One set of three dice. Several sets can be on the table at once (rollMany).
 export class DiceView {
   // scale: metres per physics unit (= die edge in metres)
   constructor(scene, scale) {
     this.scale = scale;
-    const geo = roundedBox(1, 0.17);
-    const grad = toonGradient();
-    // FACE_VALUES lists the value on each BoxGeometry face (+x,-x,+y,-y,+z,-z)
-    const mats = FACE_VALUES.map((v) => new THREE.MeshToonMaterial({ map: faceTexture(v), gradientMap: grad }));
-    const hullMat = new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.BackSide });
-    const blobTex = blobTexture();
+    const sh = shared();
+    this.baseMats = sh.mats;
+    this.tint = null;
     this.dice = [];
     for (let i = 0; i < 3; i++) {
       const g = new THREE.Group();
-      const body = new THREE.Mesh(geo, mats);
-      const hull = new THREE.Mesh(geo, hullMat);
+      const body = new THREE.Mesh(sh.geo, sh.mats);
+      const hull = new THREE.Mesh(sh.geo, sh.hullMat);
       hull.scale.setScalar(1.11);
       g.add(hull, body);
       g.scale.setScalar(scale);
       g.visible = false;
       scene.add(g);
-      const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
+      const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sh.blobTex, transparent: true, depthWrite: false }));
       blob.rotation.x = -Math.PI / 2;
       blob.renderOrder = 1;
       blob.visible = false;
       scene.add(blob);
-      this.dice.push({ g, blob });
+      this.dice.push({ g, blob, body });
     }
+  }
+
+  // tint the dice towards a roller's accent colour (null = classic cream)
+  setTint(color, amount = 0.5) {
+    const key = color ? color + ':' + amount : null;
+    if (key === this.tint) return;
+    this.tint = key;
+    if (this.tintMats) { this.tintMats.forEach((m) => m.dispose()); this.tintMats = null; }
+    let mats = this.baseMats;
+    if (color) {
+      // low-saturation accents (greys, mauves) get a saturation boost so sets stay tellable apart
+      const acc = new THREE.Color(color), hsl = {};
+      acc.getHSL(hsl);
+      acc.setHSL(hsl.h || 0.6, Math.max(hsl.s, 0.55), Math.min(0.62, Math.max(0.45, hsl.l)));
+      const c = new THREE.Color(0xffffff).lerp(acc, amount);
+      mats = this.tintMats = this.baseMats.map((m) => { const k = m.clone(); k.color.copy(c); return k; });
+    }
+    for (const d of this.dice) d.body.material = mats;
   }
 
   sync(bodies) {

@@ -93,5 +93,106 @@
    ]
   }
  ],
- "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height)."
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height). crowd = background partygoer spots: anchor_px = where a standing crowd cut-out's foot_px is planted, height_px = on-image pixel height of the whole crowd sprite there (hand-matched to the painted scale, not the cardboard camera). fx rect_px = [x,y,w,h] in image px. key_poly_px / pool_poly_px = ground-plane polygons in image px.",
+ "name": "bbq_yard",
+ "quirks": [
+  "train"
+ ],
+ "fx": [
+  {
+   "type": "smoke",
+   "rect_px": [
+    380,
+    60,
+    280,
+    540
+   ]
+  },
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    2000,
+    0,
+    576,
+    170
+   ]
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    1240,
+    10,
+    760,
+    160
+   ]
+  },
+  {
+   "type": "flies",
+   "rect_px": [
+    0,
+    780,
+    320,
+    160
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "anchor_px": [
+    190,
+    810
+   ],
+   "height_px": 627
+  },
+  {
+   "anchor_px": [
+    600,
+    760
+   ],
+   "height_px": 564
+  },
+  {
+   "anchor_px": [
+    800,
+    730
+   ],
+   "height_px": 527
+  },
+  {
+   "anchor_px": [
+    1030,
+    750
+   ],
+   "height_px": 552
+  },
+  {
+   "anchor_px": [
+    1280,
+    700
+   ],
+   "height_px": 489
+  },
+  {
+   "anchor_px": [
+    1540,
+    744
+   ],
+   "height_px": 544
+  },
+  {
+   "anchor_px": [
+    1960,
+    615
+   ],
+   "height_px": 383
+  },
+  {
+   "anchor_px": [
+    2060,
+    690
+   ],
+   "height_px": 477
+  }
+ ],
+ "loop": "assets/levels/bbq_yard_loop.mp4"
 }

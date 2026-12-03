@@ -93,5 +93,99 @@
    ]
   }
  ],
- "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height)."
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height). crowd = background partygoer spots: anchor_px = where a standing crowd cut-out's foot_px is planted, height_px = on-image pixel height of the whole crowd sprite there (hand-matched to the painted scale, not the cardboard camera). fx rect_px = [x,y,w,h] in image px. key_poly_px / pool_poly_px = ground-plane polygons in image px.",
+ "name": "sidewalk",
+ "quirks": [
+  "pedestrian",
+  "bus"
+ ],
+ "fx": [
+  {
+   "type": "leaves",
+   "rect_px": [
+    840,
+    0,
+    400,
+    360
+   ]
+  },
+  {
+   "type": "leaves",
+   "rect_px": [
+    2560,
+    120,
+    192,
+    380
+   ],
+   "density": 0.6
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    2000,
+    0,
+    750,
+    220
+   ]
+  }
+ ],
+ "crowd": [
+  {
+   "anchor_px": [
+    560,
+    830
+   ],
+   "height_px": 625
+  },
+  {
+   "anchor_px": [
+    1000,
+    790
+   ],
+   "height_px": 575
+  },
+  {
+   "anchor_px": [
+    1200,
+    760
+   ],
+   "height_px": 538
+  },
+  {
+   "anchor_px": [
+    1560,
+    780
+   ],
+   "height_px": 562
+  },
+  {
+   "anchor_px": [
+    1780,
+    790
+   ],
+   "height_px": 575
+  },
+  {
+   "anchor_px": [
+    2100,
+    760
+   ],
+   "height_px": 538
+  },
+  {
+   "anchor_px": [
+    2300,
+    700
+   ],
+   "height_px": 462
+  },
+  {
+   "anchor_px": [
+    2500,
+    690
+   ],
+   "height_px": 450
+  }
+ ],
+ "loop": "assets/levels/sidewalk_loop.mp4"
 }

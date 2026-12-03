@@ -258,5 +258,265 @@
    }
   },
   "face": "assets/chars/hot_hand_face.webp"
+ },
+ "big_sauce": {
+  "name": "Big Sauce",
+  "accent": "#D8432E",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/big_sauce_idle.webp",
+    "w": 787,
+    "h": 1024,
+    "foot_px": [
+     397,
+     1018
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/big_sauce_shake.webp",
+    "w": 810,
+    "h": 1024,
+    "foot_px": [
+     405,
+     1018
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/big_sauce_trash.webp",
+    "w": 864,
+    "h": 1024,
+    "foot_px": [
+     413,
+     1017
+    ]
+   },
+   "win": {
+    "src": "assets/chars/big_sauce_win.webp",
+    "w": 608,
+    "h": 1024,
+    "foot_px": [
+     321,
+     1018
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/big_sauce_broke.webp",
+    "w": 655,
+    "h": 1024,
+    "foot_px": [
+     325,
+     1019
+    ]
+   }
+  },
+  "face": "assets/chars/big_sauce_face.webp"
+ },
+ "payday": {
+  "name": "Payday",
+  "accent": "#7CC243",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/payday_idle.webp",
+    "w": 691,
+    "h": 1024,
+    "foot_px": [
+     345,
+     1018
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/payday_shake.webp",
+    "w": 734,
+    "h": 1024,
+    "foot_px": [
+     366,
+     1018
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/payday_trash.webp",
+    "w": 626,
+    "h": 1024,
+    "foot_px": [
+     263,
+     1018
+    ]
+   },
+   "win": {
+    "src": "assets/chars/payday_win.webp",
+    "w": 580,
+    "h": 1024,
+    "foot_px": [
+     242,
+     1018
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/payday_broke.webp",
+    "w": 541,
+    "h": 1024,
+    "foot_px": [
+     271,
+     1019
+    ]
+   }
+  },
+  "face": "assets/chars/payday_face.webp"
+ },
+ "cloud": {
+  "name": "Cloud",
+  "accent": "#5BB8E8",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/cloud_idle.webp",
+    "w": 799,
+    "h": 1024,
+    "foot_px": [
+     399,
+     1018
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/cloud_shake.webp",
+    "w": 738,
+    "h": 1024,
+    "foot_px": [
+     369,
+     1018
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/cloud_trash.webp",
+    "w": 683,
+    "h": 1024,
+    "foot_px": [
+     374,
+     1018
+    ]
+   },
+   "win": {
+    "src": "assets/chars/cloud_win.webp",
+    "w": 512,
+    "h": 1024,
+    "foot_px": [
+     238,
+     1018
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/cloud_broke.webp",
+    "w": 565,
+    "h": 1024,
+    "foot_px": [
+     282,
+     1018
+    ]
+   }
+  },
+  "face": "assets/chars/cloud_face.webp"
+ },
+ "coach_mac": {
+  "name": "Coach Mac",
+  "accent": "#8A5A44",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/coach_mac_idle.webp",
+    "w": 711,
+    "h": 1024,
+    "foot_px": [
+     345,
+     1018
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/coach_mac_shake.webp",
+    "w": 729,
+    "h": 1024,
+    "foot_px": [
+     364,
+     1018
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/coach_mac_trash.webp",
+    "w": 719,
+    "h": 1024,
+    "foot_px": [
+     391,
+     1018
+    ]
+   },
+   "win": {
+    "src": "assets/chars/coach_mac_win.webp",
+    "w": 562,
+    "h": 1024,
+    "foot_px": [
+     312,
+     1018
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/coach_mac_broke.webp",
+    "w": 602,
+    "h": 1024,
+    "foot_px": [
+     301,
+     1018
+    ]
+   }
+  },
+  "face": "assets/chars/coach_mac_face.webp"
+ },
+ "miss_lucille": {
+  "name": "Miss Lucille",
+  "accent": "#B05FD6",
+  "poses": {
+   "idle": {
+    "src": "assets/chars/miss_lucille_idle.webp",
+    "w": 726,
+    "h": 1024,
+    "foot_px": [
+     363,
+     1018
+    ]
+   },
+   "shake": {
+    "src": "assets/chars/miss_lucille_shake.webp",
+    "w": 717,
+    "h": 1024,
+    "foot_px": [
+     372,
+     1018
+    ]
+   },
+   "trash": {
+    "src": "assets/chars/miss_lucille_trash.webp",
+    "w": 623,
+    "h": 1024,
+    "foot_px": [
+     294,
+     1018
+    ]
+   },
+   "win": {
+    "src": "assets/chars/miss_lucille_win.webp",
+    "w": 624,
+    "h": 1024,
+    "foot_px": [
+     284,
+     1018
+    ]
+   },
+   "broke": {
+    "src": "assets/chars/miss_lucille_broke.webp",
+    "w": 635,
+    "h": 1024,
+    "foot_px": [
+     332,
+     1011
+    ]
+   }
+  },
+  "face": "assets/chars/miss_lucille_face.webp"
  }
 }

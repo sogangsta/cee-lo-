@@ -1,0 +1,200 @@
+{
+ "image": "assets/levels/bbq_yard.webp",
+ "width": 2576,
+ "height": 1437,
+ "cardboard": {
+  "corners_px": [
+   [
+    900.9,
+    828.6
+   ],
+   [
+    1692.5,
+    824.6
+   ],
+   [
+    2072.0,
+    1289.0
+   ],
+   [
+    508.7,
+    1297.9
+   ]
+  ],
+  "size_m": [
+   1.4,
+   1.0
+  ]
+ },
+ "seats": [
+  {
+   "id": "far",
+   "anchor_px": [
+    1294,
+    780
+   ],
+   "height_px": 557,
+   "scale_hint": 0.97,
+   "ground_m": [
+    0,
+    1.22
+   ]
+  },
+  {
+   "id": "left",
+   "anchor_px": [
+    779,
+    850
+   ],
+   "height_px": 651,
+   "scale_hint": 1.133,
+   "ground_m": [
+    -0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "right",
+   "anchor_px": [
+    1814,
+    842
+   ],
+   "height_px": 663,
+   "scale_hint": 1.154,
+   "ground_m": [
+    0.88,
+    0.92
+   ]
+  },
+  {
+   "id": "far_left",
+   "anchor_px": [
+    1040,
+    782
+   ],
+   "height_px": 557,
+   "scale_hint": 0.969,
+   "ground_m": [
+    -0.5,
+    1.22
+   ]
+  },
+  {
+   "id": "far_right",
+   "anchor_px": [
+    1550,
+    778
+   ],
+   "height_px": 562,
+   "scale_hint": 0.977,
+   "ground_m": [
+    0.5,
+    1.22
+   ]
+  }
+ ],
+ "notes": "height_px = on-image pixel height of the whole idle sprite (feet to top of headwear, ~1.0 m squatting adult) with its foot_px planted at anchor_px. ground_m = seat position on the cardboard plane in metres (x right from cardboard centre, z from near edge toward far edge). scale_hint = height_px/(0.4*image height).",
+ "name": "bbq_yard",
+ "video": "js/engine/placeholder/test_loop.mp4",
+ "quirks": [
+  "train"
+ ],
+ "fx": [
+  {
+   "type": "smoke",
+   "rect_px": [
+    330,
+    40,
+    420,
+    560
+   ]
+  },
+  {
+   "type": "birds",
+   "rect_px": [
+    1300,
+    30,
+    1250,
+    260
+   ]
+  },
+  {
+   "type": "lights_twinkle",
+   "rect_px": [
+    2020,
+    60,
+    540,
+    150
+   ]
+  },
+  {
+   "type": "flies",
+   "rect_px": [
+    120,
+    760,
+    380,
+    240
+   ]
+  },
+  {
+   "type": "heat_shimmer",
+   "rect_px": [
+    260,
+    560,
+    200,
+    140
+   ]
+  },
+  {
+   "type": "leaves",
+   "rect_px": [
+    0,
+    0,
+    700,
+    600
+   ]
+  }
+ ],
+ "pool_poly_px": [
+  [
+   2090,
+   1060
+  ],
+  [
+   2560,
+   1060
+  ],
+  [
+   2560,
+   1430
+  ],
+  [
+   2150,
+   1430
+  ]
+ ],
+ "key_poly_px": [
+  [
+   1120,
+   960
+  ],
+  [
+   1480,
+   960
+  ],
+  [
+   1540,
+   1160
+  ],
+  [
+   1060,
+   1160
+  ]
+ ],
+ "arena_margin_m": {
+  "x": 0.45,
+  "far": 0.1,
+  "near": 0.18
+ },
+ "_note": "ENGINE test level (bbq_yard + fx/pool/key/video) \u2014 harness only"
+}

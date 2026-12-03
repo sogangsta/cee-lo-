@@ -72,3 +72,71 @@ export function toBills(amount) {
   for (const d of DENOMS) while (left >= d) { out.push(d); left -= d; }
   return out;
 }
+
+// ---- pass 1: lowball + odds helpers ----
+// Effective ranking for a round. In LOWBALL the order flips: 1-2-3 is the instant win, 4-5-6 crapped out,
+// any point beats any trips, point 1 is the best point.
+export function effective(hand, { lowball = false } = {}) {
+  if (!hand || hand.rank == null) return { rank: null, instantWin: false, instantLoss: false };
+  if (!lowball) return { rank: hand.rank, instantWin: hand.kind === KIND.WIN, instantLoss: hand.kind === KIND.LOSS };
+  let rank;
+  if (hand.kind === KIND.LOSS) rank = 1000;
+  else if (hand.kind === KIND.WIN) rank = 0;
+  else if (hand.kind === KIND.TRIPS) rank = 100 - hand.value; // 94..99 -> below every point
+  else rank = 200 - hand.value; // point 1 = 199 (best)
+  return { rank, instantWin: hand.kind === KIND.LOSS, instantLoss: hand.kind === KIND.WIN };
+}
+
+// entries: [{id, hand}] -> {winner} | {tie:[ids]} | {none:true}, honouring lowball.
+export function resolveRound(entries, opts = {}) {
+  const live = entries.map(e => ({ e, f: effective(e.hand, opts) })).filter(x => x.f.rank != null && !x.f.instantLoss);
+  const inst = live.filter(x => x.f.instantWin);
+  if (inst.length === 1) return { winner: inst[0].e.id };
+  if (inst.length > 1) return { tie: inst.map(x => x.e.id) };
+  if (!live.length) return { none: true };
+  const best = Math.max(...live.map(x => x.f.rank));
+  const top = live.filter(x => x.f.rank === best).map(x => x.e.id);
+  return top.length === 1 ? { winner: top[0] } : { tie: top };
+}
+
+// Distribution of a "roll until you have a hand" result (108 hand outcomes of 216).
+const HAND_OUTCOMES = (() => {
+  const out = [];
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) {
+    const h = evaluate([a, b, c]); if (!h.reroll) out.push(h);
+  }
+  return out;
+})();
+// Probability that a fresh roller beats `hand` (ties count half).
+export function beatProb(hand, opts = {}) {
+  const mine = effective(hand, opts);
+  if (mine.rank == null) return 0.5;
+  let s = 0;
+  for (const h of HAND_OUTCOMES) {
+    const f = effective(h, opts);
+    if (f.instantLoss) continue;
+    if (f.rank > mine.rank) s += 1; else if (f.rank === mine.rank) s += 0.5;
+  }
+  return s / HAND_OUTCOMES.length;
+}
+// Expected strength (0..1) of a hand after re-rolling die `i` (a no-hand counts as a fresh roll ~0.45).
+export function rerollValue(dice, i, opts = {}) {
+  let s = 0;
+  for (let v = 1; v <= 6; v++) {
+    const d = [...dice]; d[i] = v; const h = evaluate(d);
+    s += h.reroll ? 0.45 : 1 - beatProb(h, opts);
+  }
+  return s / 6;
+}
+// The die whose re-roll hurts this hand the most (for broom / lag).
+export function nastiestDie(dice, opts = {}) {
+  let best = 0, bv = Infinity;
+  for (let i = 0; i < 3; i++) { const v = rerollValue(dice, i, opts); if (v < bv) { bv = v; best = i; } }
+  return best;
+}
+// The die whose re-roll helps the most (for blessed / auto re-roll).
+export function kindestDie(dice, opts = {}) {
+  let best = 0, bv = -Infinity;
+  for (let i = 0; i < 3; i++) { const v = rerollValue(dice, i, opts); if (v > bv) { bv = v; best = i; } }
+  return best;
+}

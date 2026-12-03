@@ -1,5 +1,11 @@
 // Synthesised UI sounds (WebAudio, no files). The ENGINE owns dice/physics sounds; these are HUD sounds.
-let ctx = null, out = null, noiseBuf = null, muted = false;
+let ctx = null, out = null, noiseBuf = null, muted = false, eng = null;
+// engine audio (table.audio) with a recorded file for this sfx name -> play that instead of the synth
+function viaEngine(name, kind, opts) {
+  if (muted || !eng) return false;
+  try { if (eng.has && eng.has('sfx', kind) && eng.unlocked !== false) { eng.sfx(name, opts || {}); return true; } } catch (_) {}
+  return false;
+}
 
 function ensure() {
   if (ctx) return ctx;
@@ -47,6 +53,7 @@ export const ui = {
     const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0);
   },
   setMuted(m) { muted = !!m; },
+  useEngine(a) { eng = a && typeof a.sfx === 'function' ? a : null; },
   get muted() { return muted; },
   tap() { if (!ok()) return; const t = ctx.currentTime; tone(t, 0.07, { freq: 620, f2: 980, type: 'square', gain: 0.05 }); },
   bubble() { if (!ok()) return; const t = ctx.currentTime; tone(t, 0.09, { freq: 300 + Math.random() * 120, f2: 720, type: 'sine', gain: 0.12 }); },
@@ -56,6 +63,7 @@ export const ui = {
     noise(t + 0.16, 0.05, { type: 'highpass', freq: 3500, gain: 0.07 });
   },
   stamp() {
+    if (viaEngine('stamp', 'stamp_slam', { vol: 0.8 })) return;
     if (!ok()) return; const t = ctx.currentTime;
     tone(t, 0.22, { freq: 140, f2: 45, type: 'sine', gain: 0.5 });
     noise(t, 0.12, { type: 'lowpass', freq: 900, gain: 0.35 });
@@ -83,6 +91,7 @@ export const ui = {
     [392, 370, 349, 262].forEach((f, i) => tone(t + i * 0.28, i === 3 ? 0.8 : 0.26, { freq: f, f2: i === 3 ? f * 0.85 : null, type: 'sawtooth', gain: 0.06 }));
   },
   boo() {
+    if (viaEngine('crowd_boo', 'crowd_groan', { n: 5 })) return;
     if (!ok()) return; const t = ctx.currentTime;
     tone(t, 0.4, { freq: 220, f2: 140, type: 'sawtooth', gain: 0.06 });
   },
