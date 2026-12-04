@@ -1,6 +1,7 @@
 // CEE-LO-FI comic-panel HUD over the engine canvas: wallet, rival badges (heat/tilt/items), speech bubbles,
 // pot starburst, stamps, callouts, betting controls, event cards, move splashes, power-ups, side bets,
 // roast battles, decision windows, put-up-your-stuff, dice strip, crowd meter, FX fallbacks, title + splash.
+import { fullscreenSupported, installed, isFull, toggleFull, onFullChange } from './fullscreen.js';
 import { billSrc } from './bills.js';
 import { toBills } from './rules.js';
 import ui from './uisfx.js';
@@ -50,6 +51,7 @@ export function createHud(root, { speed = 1 } = {}) {
     <div class="event-layer"></div>
     <div class="move-splash hidden"></div>
     <button class="mute-btn" type="button" aria-label="mute">♪</button>
+    <button class="fs-btn hidden" type="button" aria-label="full screen"></button>
     <canvas class="confetti"></canvas>
     <div class="screen title-screen hidden"></div>
     <div class="screen splash-screen hidden"></div>
@@ -64,6 +66,13 @@ export function createHud(root, { speed = 1 } = {}) {
   handEl.onerror = () => handEl.remove();
   const muteBtn = $('.mute-btn', root);
   muteBtn.onclick = e => { e.stopPropagation(); ui.setMuted(!ui.muted); muteBtn.classList.toggle('off', ui.muted); if (hud.onMute) hud.onMute(ui.muted); };
+  // full-screen toggle (hidden when the game runs as an installed app, or the browser can't do it)
+  const fsBtn = $('.fs-btn', root);
+  const FS_IN = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
+  const FS_OUT = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
+  const paintFs = () => { fsBtn.innerHTML = isFull() ? FS_OUT : FS_IN; fsBtn.classList.toggle('hidden', !fullscreenSupported || installed()); };
+  fsBtn.onclick = e => { e.stopPropagation(); ui.tap(); toggleFull().then(paintFs); };
+  onFullChange(paintFs); paintFs();
 
   let table = null, cast = {};
   const seats = new Map(); // seat -> {badge, bubble, tag, char, name, rot}

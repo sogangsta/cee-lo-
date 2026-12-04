@@ -202,6 +202,13 @@ body { font-family: var(--display); color: var(--ink); user-select: none; -webki
   border: 3px solid var(--ink); background: var(--cream); font-size: 20px; box-shadow: 3px 3px 0 var(--ink); padding: 0;
 }
 .mute-btn.off { background: var(--grey); text-decoration: line-through; }
+.fs-btn {
+  position: absolute; top: calc(8px + var(--sat)); right: calc(62px + var(--sar)); width: 44px; height: 44px; border-radius: 50%;
+  border: 3px solid var(--ink); background: var(--cream); box-shadow: 3px 3px 0 var(--ink); padding: 9px; pointer-events: auto;
+}
+.fs-btn svg { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.fs-btn.hidden { display: none; }
+#hud:not(.playing) .fs-btn { opacity: 0; pointer-events: none; }
 
 /* ---------------- screens ---------------- */
 .screen { position: absolute; inset: 0; pointer-events: auto; z-index: 30; }

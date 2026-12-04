@@ -1,4 +1,5 @@
 // Boot: title screen (CLEAN / UNCUT), level + cast pick, engine (or mock) table, game loop.
+import { enterFull, installed } from './fullscreen.js';
 import { createHud } from './hud.js';
 import { runGame } from './flow.js';
 import { refreshBills } from './bills.js';
@@ -116,9 +117,8 @@ async function boot() {
 
   await hud.showTitle({ mode: getMode(), onMode: m => { setMode(m); T.mode = m; } });
   unlockAudio(null); requestMotion();
-  if (!T.autoBet && document.documentElement.requestFullscreen && matchMedia('(pointer: coarse)').matches) {
-    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-  }
+  // phones: go full screen (and landscape) on that first tap; the ⛶ button brings it back if it drops out
+  if (!T.autoBet && !installed() && matchMedia('(pointer: coarse)').matches) enterFull();
   hud.titleLoading(true);
   const { table, cast, playable, quirks } = await tableP;
   unlockAudio(table);
